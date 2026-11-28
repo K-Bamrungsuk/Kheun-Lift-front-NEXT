@@ -51,13 +51,13 @@ export default async function LeaderboardPage({
             classLabel={classLabel}
           />
           {entries.length > 0 && (
-            <p className="ml-auto flex items-center gap-2 text-sm text-muted">
-              <Icon name="users" className="size-4 text-accent" />
+            <p className="ml-auto flex min-h-11 items-center gap-2 rounded-full bg-surface-low/50 px-4 text-sm text-muted">
+              <Icon name="users" className="size-5 text-accent" />
               <span>
                 <span className="font-semibold tabular-nums text-accent">
                   {entries.length}
                 </span>{" "}
-                lifters in this class
+                lifters
               </span>
             </p>
           )}
