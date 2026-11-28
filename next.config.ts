@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
     agentUpgrade: "security",
     turbopackFileSystemCacheForDev: true,
-    staleTimes: {dynamic: 30}
   },
   cacheComponents: true,
   partialPrefetching: true,
