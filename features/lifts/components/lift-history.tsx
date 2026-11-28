@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
-import { formatLiftDate } from "../format-date";
+import { formatLiftDate } from "../utils/format-date";
 import type { LiftRecord } from "../types";
 import { LiftDetail } from "./lift-detail";
 import { LiftStatusBadge } from "./lift-status-badge";

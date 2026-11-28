@@ -1,4 +1,4 @@
-import { getPersonalRecords } from "../personal-record";
+import { getPersonalRecords } from "../utils/personal-record";
 import type { LiftRecord } from "../types";
 
 export function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {

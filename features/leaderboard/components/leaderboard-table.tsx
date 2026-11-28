@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { LiftDetail } from "@/features/lifts/components/lift-detail";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { formatLiftDate } from "@/features/lifts/format-date";
+import { formatLiftDate } from "@/features/lifts/utils/format-date";
 import type { LeaderboardEntry } from "../types";
 
 const medals = [

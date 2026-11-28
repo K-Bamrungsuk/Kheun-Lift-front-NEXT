@@ -1,4 +1,4 @@
-import type { LiftRecord } from "./types";
+import type { LiftRecord } from "../types";
 
 // Names must match the spelling in the Exercise table of the database.
 const EXERCISES = ["Squat", "Bench Press", "Deadlift"];

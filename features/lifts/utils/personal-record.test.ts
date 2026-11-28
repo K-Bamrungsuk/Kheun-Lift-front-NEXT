@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { getPersonalRecords } from "./personal-record";
-import type { LiftRecord, LiftStatus } from "./types";
+import type { LiftRecord, LiftStatus } from "../types";
 
 let nextId = 1;
 const lift = (name: string, weight: number, reps: number, status: LiftStatus = "verified"): LiftRecord => ({

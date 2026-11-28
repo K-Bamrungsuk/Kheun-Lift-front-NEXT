@@ -9,7 +9,7 @@ import { useCloseModal } from "@/components/ui/modal";
 import { errorMessage } from "@/lib/api";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { updateLiftCaption } from "../api";
-import { formatLiftDate } from "../format-date";
+import { formatLiftDate } from "../utils/format-date";
 import type { LiftRecord } from "../types";
 import { DeleteLiftDialog } from "./delete-lift-dialog";
 import { LiftMenu } from "./lift-menu";
