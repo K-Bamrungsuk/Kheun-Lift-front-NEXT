@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
 import {
@@ -10,7 +9,6 @@ import { LeaderboardTable } from "@/features/leaderboard/components/leaderboard-
 import { MyRank } from "@/features/leaderboard/components/my-rank";
 import { loadLeaderboard } from "@/features/leaderboard/load-leaderboard";
 import { getMe } from "@/features/user/api-server";
-import { isNotFound } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Leaderboard | Kheun Lift" };
 
@@ -23,7 +21,6 @@ export default async function LeaderboardPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const [params, me] = await Promise.all([searchParams, getMe()]);
-  // Go answers 400 or 404 for a bad gender, an unknown class, or a class of the other gender.
   const { exercises, exercise, gender, classes, weightClass, entries } =
     await loadLeaderboard(
       {
@@ -32,10 +29,7 @@ export default async function LeaderboardPage({
         weightClass: first(params.weightClass),
       },
       me,
-    ).catch((error: unknown) => {
-      if (isNotFound(error)) notFound();
-      throw error;
-    });
+    );
   const classLabel = classes.find((item) => String(item.id) === weightClass)?.name;
 
   return (
