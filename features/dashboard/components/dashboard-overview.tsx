@@ -45,7 +45,13 @@ export function DashboardOverview({
             <h2 id="leaderboard-title" className="text-lg font-semibold">
               {board ? board[0].exercise.name : "No rankings yet"}
             </h2>
-            <Icon name="trophy" className="size-5 text-accent" />
+            <Link
+              href="/leaderboard"
+              className="-my-2 inline-flex items-center gap-1 py-2 text-xs text-accent transition-colors hover:text-foreground"
+            >
+              View all
+              <Icon name="arrowRight" className="size-3.5" />
+            </Link>
           </div>
           {board ? (
             <>
@@ -71,13 +77,6 @@ export function DashboardOverview({
           ) : (
             <p className="mt-4 text-sm text-muted">No verified lifts yet.</p>
           )}
-          <Link
-            href="/leaderboard"
-            className="mt-2 flex min-h-11 items-center justify-between rounded-lg bg-surface-high px-3 text-sm transition-colors hover:bg-border"
-          >
-            View leaderboard
-            <Icon name="arrowRight" className="size-4" />
-          </Link>
         </section>
         <AthleteCard user={user} label="Athlete overview" />
       </div>
