@@ -15,15 +15,13 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
     notFoundOnBadRequest,
   );
   if (user.id === me.id) redirect("/profile");
-  // shortcut: Go returns every status to any signed-in user, this only hides it; filter in Go (see PLAN.md).
-  const verified = lifts.filter((lift) => lift.status === "verified");
 
   return (
     <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
       <AthleteCard user={user} label="Athlete profile" heading="h1" />
       <div className="min-w-0 space-y-6">
-        <PersonalRecords lifts={verified} />
-        <LiftHistory lifts={verified} isOwner={false} empty="No verified lifts yet." />
+        <PersonalRecords lifts={lifts} />
+        <LiftHistory lifts={lifts} isOwner={false} empty="No verified lifts yet." />
       </div>
     </div>
   );

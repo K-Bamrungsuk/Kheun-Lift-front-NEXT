@@ -77,10 +77,8 @@
 
 ## ต้องแก้ที่ Go
 
-- [ ] `GET /lifts/:id` ส่ง lift ที่ไม่ใช่ `verified` ให้เฉพาะเจ้าของ (และ admin) คนอื่นได้ 404
-- [ ] `GET /lifts/users/:id` คนอื่นได้เฉพาะ `verified`
-  - ตอนนี้หน้าเว็บกรองให้ (comment `shortcut:` ใน `users/[id]/page.tsx`) แต่เรียก API ตรงยังเห็น pending / rejected + ลิงก์วิดีโอ
-  - แก้ Go แล้วลบ filter ฝั่งหน้าเว็บออกได้
+- [x] `GET /lifts/:id` ส่ง lift ที่ไม่ใช่ `verified` ให้เฉพาะเจ้าของ คนอื่นได้ 404
+- [x] `GET /lifts/users/:id` ส่งเฉพาะ `verified`
 
 ## Validate response จาก Go ด้วย zod ✅
 
