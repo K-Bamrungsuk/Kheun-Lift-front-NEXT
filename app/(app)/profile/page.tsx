@@ -3,6 +3,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { Panel } from "@/components/ui/panel";
+import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftHistory } from "@/features/lifts/components/lift-history";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
@@ -67,6 +68,18 @@ export default async function ProfilePage() {
           <LiftHistory lifts={lifts} isOwner />
         </div>
       </div>
+      <section aria-labelledby="account-title">
+        <h2 id="account-title" className="mb-2 text-sm font-semibold">
+          Account
+        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border p-4">
+          <div className="flex-1">
+            <h3 className="text-sm font-semibold">Log out</h3>
+            <p className="mt-0.5 text-sm text-muted">On this device only.</p>
+          </div>
+          <LogoutButton />
+        </div>
+      </section>
       <section aria-labelledby="danger-title">
         <h2 id="danger-title" className="mb-2 text-sm font-semibold">
           Danger zone

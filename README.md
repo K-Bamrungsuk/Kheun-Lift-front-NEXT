@@ -13,8 +13,8 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
   gender and body weight until they fill it in.
 - `/leaderboard` ranks verified lifts by exercise, gender and weight class.
   The URL holds the filters.
-- `/profile` shows details, records and the lift ledger, with a delete
-  account button. Log out is in the account menu in the header.
+- `/profile` shows details, records and the lift ledger, with log out and
+  delete account buttons. Log out is also in the account menu in the header.
 - `/users/[id]` shows another athlete's verified lifts.
 - Log lift, edit profile, profile picture and lift detail open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh

@@ -5,7 +5,12 @@ import { SpinnerIcon } from "@/components/ui/spinner";
 import { ApiError, errorMessage } from "@/lib/api";
 import { logout } from "../api";
 
-export function LogoutButton() {
+const menuItemClass =
+  "w-full justify-between px-4 text-left hover:bg-surface-high";
+const buttonClass =
+  "min-w-34 shrink-0 justify-center gap-2 rounded-xl border border-border px-4 font-medium hover:border-accent hover:bg-accent hover:text-background";
+
+export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -30,16 +35,16 @@ export function LogoutButton() {
     <>
       <button
         type="button"
-        role="menuitem"
+        role={inMenu ? "menuitem" : undefined}
         onClick={handleClick}
         disabled={pending}
-        className="flex min-h-11 w-full items-center justify-between px-4 text-left text-sm transition-colors hover:bg-surface-high disabled:opacity-60"
+        className={`flex min-h-11 items-center text-sm transition-colors disabled:opacity-60 ${inMenu ? menuItemClass : buttonClass}`}
       >
         Log out
         {pending && <SpinnerIcon label="Logging out" />}
       </button>
       {error && (
-        <p role="alert" className="px-4 pb-2 text-sm text-danger">
+        <p role="alert" className={`text-sm text-danger ${inMenu ? "px-4 pb-2" : "w-full"}`}>
           {error}
         </p>
       )}

@@ -18,7 +18,7 @@ export function DeleteAccountButton() {
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-danger transition-colors hover:border-danger hover:bg-danger hover:text-background"
+        className="flex min-h-11 min-w-34 shrink-0 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-danger transition-colors hover:border-danger hover:bg-danger hover:text-background"
       >
         Delete account
       </button>

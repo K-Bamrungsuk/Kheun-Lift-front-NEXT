@@ -34,7 +34,7 @@ export function UserMenu({ profileImage }: { profileImage: string | null }) {
           >
             Profile
           </Link>
-          <LogoutButton />
+          <LogoutButton inMenu />
         </div>
       )}
     </div>
