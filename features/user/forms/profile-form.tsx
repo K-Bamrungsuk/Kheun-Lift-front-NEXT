@@ -9,51 +9,52 @@ import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
 import type { UpdateMeInput, User } from "../types";
 
-const KEYS = [
-  "username",
-  "gender",
-  "bodyWeight",
-  "height",
-  "dateOfBirth",
-] as const;
-const NUMBER_KEYS = new Set(["bodyWeight", "height"]);
-
-// The form sends only fields that differ from these.
-const initial = (user: User) => ({
-  username: user.username,
-  gender: user.gender ?? "",
-  bodyWeight: user.bodyWeight?.toString() ?? "",
-  height: user.height?.toString() ?? "",
-  dateOfBirth: user.dateOfBirth?.slice(0, 10) ?? "",
-});
-
 export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
   const uid = useId();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const values = initial(user);
+  // The form sends only fields that differ from these.
+  const saved = {
+    username: user.username,
+    gender: user.gender ?? "",
+    bodyWeight: user.bodyWeight?.toString() ?? "",
+    height: user.height?.toString() ?? "",
+    dateOfBirth: user.dateOfBirth?.slice(0, 10) ?? "",
+  };
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const body: UpdateMeInput = {};
-    for (const key of KEYS) {
-      const value = String(form.get(key)).trim();
-      // Go rejects null, so the form skips an emptied optional field and Go keeps the old value.
-      if (value && value !== values[key])
-        body[key] = NUMBER_KEYS.has(key) ? Number(value) : value;
+    const username = String(form.get("username")).trim();
+    const gender = String(form.get("gender"));
+    const bodyWeight = String(form.get("bodyWeight"));
+    const height = String(form.get("height"));
+    const dateOfBirth = String(form.get("dateOfBirth"));
+
+    const changes: UpdateMeInput = {};
+    if (username !== saved.username) changes.username = username;
+    if (gender !== saved.gender) changes.gender = gender;
+    if (bodyWeight !== saved.bodyWeight) changes.bodyWeight = Number(bodyWeight);
+    // Go clears height and dateOfBirth when it gets null.
+    if (height !== saved.height) {
+      changes.height = height === "" ? null : Number(height);
     }
-    if (Object.keys(body).length === 0) return close?.();
+    if (dateOfBirth !== saved.dateOfBirth) {
+      changes.dateOfBirth = dateOfBirth === "" ? null : dateOfBirth;
+    }
+
+    if (Object.keys(changes).length === 0) {
+      close();
+      return;
+    }
 
     setPending(true);
     setError("");
     try {
-      await updateMe(body);
-      setPending(false);
-      close?.();
-      // Re-run server components so getMe() returns the new profile.
+      await updateMe(changes);
+      close();
       router.refresh();
     } catch (err) {
       setError(errorMessage(err));
@@ -68,7 +69,7 @@ export function ProfileForm({ user }: { user: User }) {
         name="username"
         label="Username"
         maxLength={20}
-        defaultValue={values.username}
+        defaultValue={saved.username}
       />
       <div>
         <label htmlFor={`${uid}gender`} className="text-sm text-muted">
@@ -78,7 +79,7 @@ export function ProfileForm({ user }: { user: User }) {
           id={`${uid}gender`}
           name="gender"
           required
-          defaultValue={values.gender}
+          defaultValue={saved.gender}
           className="mt-2 min-h-12 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-base appearance-none"
         >
           <option value="" disabled>
@@ -97,7 +98,7 @@ export function ProfileForm({ user }: { user: User }) {
         min={1}
         max={999}
         step={0.1}
-        defaultValue={values.bodyWeight}
+        defaultValue={saved.bodyWeight}
       />
       <Field
         id={`${uid}height`}
@@ -109,7 +110,7 @@ export function ProfileForm({ user }: { user: User }) {
         max={999}
         step={0.1}
         required={false}
-        defaultValue={values.height}
+        defaultValue={saved.height}
       />
       <Field
         id={`${uid}dateOfBirth`}
@@ -118,7 +119,7 @@ export function ProfileForm({ user }: { user: User }) {
         type="date"
         min="1900-01-01"
         required={false}
-        defaultValue={values.dateOfBirth}
+        defaultValue={saved.dateOfBirth}
       />
       {error && (
         <p role="alert" className="text-sm text-danger sm:col-span-2">

@@ -3,7 +3,7 @@ import { clientFetch } from "@/lib/api";
 import { liftRecordSchema, type CreateLiftInput } from "./types";
 
 export const createLift = (body: CreateLiftInput) =>
-  clientFetch("/lifts", liftRecordSchema, {
+  clientFetch("/lifts", z.unknown(), {
     method: "POST",
     body: JSON.stringify(body),
   });

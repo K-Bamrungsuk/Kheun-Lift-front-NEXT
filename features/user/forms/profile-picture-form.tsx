@@ -40,11 +40,10 @@ export function ProfilePictureForm({ user }: { user: User }) {
     if (!file) return;
     if (file.size > MAX_SIZE) return setError("Image must be 2 MB or smaller.");
     setError("");
-    if (picked) URL.revokeObjectURL(picked.url);
     setPicked({ file, url: URL.createObjectURL(file) });
   }
 
-  function run(action: () => Promise<unknown>, done = false) {
+  function run(action: () => Promise<unknown>, onDone?: () => void) {
     setError("");
     startTransition(async () => {
       try {
@@ -52,7 +51,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
         // Clear the pick in the same transition as the refresh, so the preview never flashes the old image.
         startTransition(() => {
           clearPick();
-          if (done) close?.();
+          onDone?.();
           router.refresh();
         });
       } catch (err) {
@@ -86,7 +85,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
           <>
             <button
               type="button"
-              onClick={() => run(() => uploadProfileImage(picked.file), true)}
+              onClick={() => run(() => uploadProfileImage(picked.file), close)}
               disabled={pending}
               className={primaryClass}
             >

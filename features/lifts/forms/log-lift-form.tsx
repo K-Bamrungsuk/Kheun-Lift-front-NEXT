@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { SpinnerIcon } from "@/components/ui/spinner";
 import { useCloseModal } from "@/components/ui/modal";
@@ -32,8 +33,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
         // Go stores what it gets, so the form does not send an empty caption.
         caption: caption || undefined,
       });
-      close?.();
-      // Re-run server components so the new lift shows up.
+      close();
       router.refresh();
     } catch (err) {
       setError(errorMessage(err));
@@ -103,19 +103,13 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           />
         </div>
       </div>
-      <div>
-        <label htmlFor={`${uid}video`} className="text-sm text-muted">
-          Verification video URL
-        </label>
-        <input
-          id={`${uid}video`}
-          name="videoUrl"
-          type="url"
-          required
-          placeholder="https://..."
-          className="mt-3 min-h-12 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-sm placeholder:text-muted/60"
-        />
-      </div>
+      <Field
+        id={`${uid}video`}
+        name="videoUrl"
+        label="Verification video URL"
+        type="url"
+        placeholder="https://..."
+      />
       <div>
         <label htmlFor={`${uid}caption`} className="text-sm text-muted">
           Notes &amp; context
@@ -126,7 +120,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           rows={3}
           maxLength={300}
           placeholder="How did it feel? Technique, equipment, or a new personal best."
-          className="mt-3 w-full resize-y rounded-lg border border-border bg-background p-4 text-sm leading-6 placeholder:text-muted/60"
+          className="mt-3 w-full resize-y rounded-lg border border-border bg-background p-4 text-base leading-6 placeholder:text-muted/60"
         />
       </div>
       <div className="border-t border-border pt-5">

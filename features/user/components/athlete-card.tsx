@@ -1,6 +1,6 @@
 import { Avatar } from "@/components/ui/avatar";
 import { Icon } from "@/components/ui/icon";
-import type { PublicUser, User } from "../types";
+import type { AthleteUser } from "../types";
 import { AthleteStats } from "./athlete-stats";
 
 export function AthleteCard({
@@ -10,7 +10,7 @@ export function AthleteCard({
   action,
   heading: Heading = "h2",
 }: {
-  user: PublicUser & Partial<Pick<User, "dateOfBirth">>;
+  user: AthleteUser;
   label: string;
   avatar?: React.ReactNode;
   action?: React.ReactNode;
