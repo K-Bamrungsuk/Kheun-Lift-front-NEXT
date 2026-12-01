@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/ui/icon";
-import { useMenu } from "@/components/ui/use-menu";
+import { useMenu } from "@/hooks/use-menu";
 
 export function LiftMenu({
   disabled,

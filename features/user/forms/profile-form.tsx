@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/field";
 import { SpinnerIcon } from "@/components/ui/spinner";
-import { useCloseModal } from "@/components/ui/modal";
+import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
 import type { UpdateMeInput, User } from "../types";

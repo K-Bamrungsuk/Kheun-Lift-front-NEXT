@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { SpinnerIcon } from "@/components/ui/spinner";
-import { useCloseModal } from "@/components/ui/modal";
+import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { createLift } from "../api";
 import type { Exercise } from "../types";

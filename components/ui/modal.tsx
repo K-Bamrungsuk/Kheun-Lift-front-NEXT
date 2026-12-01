@@ -1,11 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CloseModal } from "@/hooks/use-close-modal";
 import { Icon } from "./icon";
-
-const CloseModal = createContext(() => {});
-
-export const useCloseModal = () => useContext(CloseModal);
 
 type DialogProps = {
   labelledBy: string;

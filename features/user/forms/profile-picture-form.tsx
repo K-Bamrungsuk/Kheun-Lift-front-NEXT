@@ -4,7 +4,7 @@ import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { SpinnerIcon } from "@/components/ui/spinner";
-import { useCloseModal } from "@/components/ui/modal";
+import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { deleteProfileImage, uploadProfileImage } from "../api";
 import type { User } from "../types";

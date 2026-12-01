@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
-import { useCloseModal } from "@/components/ui/modal";
+import { useCloseModal } from "@/hooks/use-close-modal";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";

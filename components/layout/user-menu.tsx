@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
-import { useMenu } from "@/components/ui/use-menu";
+import { useMenu } from "@/hooks/use-menu";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 
 export function UserMenu({ profileImage }: { profileImage: string | null }) {
