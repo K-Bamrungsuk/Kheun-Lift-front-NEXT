@@ -4,14 +4,12 @@ import type { LiftRecord } from "../types";
 export function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
   return (
     <section aria-labelledby="records-title" className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="records-title"
-          className="text-xs font-semibold uppercase tracking-widest text-muted"
-        >
-          Personal records
-        </h2>
-      </div>
+      <h2
+        id="records-title"
+        className="text-xs font-semibold uppercase tracking-widest text-muted"
+      >
+        Personal records
+      </h2>
       <dl className="grid grid-cols-3 gap-2.5">
         {getPersonalRecords(lifts).map(({ name, best }) => (
           <div key={name} className="min-w-0 rounded-xl bg-surface p-3 md:p-5">

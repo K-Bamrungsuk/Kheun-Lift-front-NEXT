@@ -52,40 +52,44 @@ export function LiftHistory({
       ) : (
         <div className="grid gap-2">
           {lifts.map((lift) => (
-            <div key={lift.id}>
-              <ModalButton
-                label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}
-                labelledBy="lift-title"
-                wide
-                className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high md:p-5"
-                trigger={
-                  <>
-                    <span>
-                      <span className="block font-semibold">
-                        {lift.exercise.name}
-                      </span>
-                      <span className="mt-1 block text-xl">
-                        <LiftValue lift={lift} />
-                      </span>
-                    </span>
-                    <span className="flex flex-col items-end gap-2">
-                      <LiftStatusBadge status={lift.status} />
-                      <time
-                        dateTime={lift.createdAt}
-                        className="text-[10px] text-muted"
-                      >
-                        {formatLiftDate(lift.createdAt)}
-                      </time>
-                    </span>
-                  </>
-                }
-              >
-                <LiftDetail lift={lift} isOwner={isOwner} />
-              </ModalButton>
-            </div>
+            <LiftRow key={lift.id} lift={lift} isOwner={isOwner} />
           ))}
         </div>
       )}
     </section>
+  );
+}
+
+function LiftRow({ lift, isOwner }: { lift: LiftRecord; isOwner: boolean }) {
+  return (
+    <ModalButton
+      label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}
+      labelledBy="lift-title"
+      wide
+      className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high md:p-5"
+      trigger={
+        <>
+          <span>
+            <span className="block font-semibold">
+              {lift.exercise.name}
+            </span>
+            <span className="mt-1 block text-xl">
+              <LiftValue lift={lift} />
+            </span>
+          </span>
+          <span className="flex flex-col items-end gap-2">
+            <LiftStatusBadge status={lift.status} />
+            <time
+              dateTime={lift.createdAt}
+              className="text-[10px] text-muted"
+            >
+              {formatLiftDate(lift.createdAt)}
+            </time>
+          </span>
+        </>
+      }
+    >
+      <LiftDetail lift={lift} isOwner={isOwner} />
+    </ModalButton>
   );
 }
