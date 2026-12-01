@@ -93,8 +93,8 @@ The goal is code a new developer can read quickly. Keep each change small.
   `utils/` only once it would hold two files.
 - **Nesting.** Use early returns instead of nested `if`. When JSX nests more
   than about 5 levels, or one component holds several jobs, split out a
-  component. Example: `lift-detail.tsx` keeps `CaptionForm`, `LiftMenu` and
-  `DeleteLiftDialog` out of its own body.
+  component. Example: `lift-detail.tsx` keeps `EditLiftForm`, `LiftMenu` and
+  `ConfirmDeleteDialog` out of its own body.
 
 ## How the apps fit together
 

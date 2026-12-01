@@ -4,14 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import { useCloseModal } from "@/components/ui/modal";
-import { errorMessage } from "@/lib/api";
 import { youtubeEmbedUrl } from "@/lib/youtube";
-import { updateLiftCaption } from "../api";
+import { deleteLift } from "../api";
+import { EditLiftForm } from "../forms/edit-lift-form";
 import { formatLiftDate } from "../utils/format-date";
 import type { LiftRecord } from "../types";
-import { DeleteLiftDialog } from "./delete-lift-dialog";
 import { LiftMenu } from "./lift-menu";
 import { LiftStatusBadge } from "./lift-status-badge";
 
@@ -21,30 +20,18 @@ export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boole
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [caption, setCaption] = useState(lift.caption);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
   const embed = lift.videoUrl && youtubeEmbedUrl(lift.videoUrl);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const value = String(new FormData(event.currentTarget).get("caption")).trim();
-    setSaving(true);
-    setError("");
-    try {
-      const updated = await updateLiftCaption(lift.id, value);
-      setCaption(updated.caption);
-      setEditing(false);
-      router.refresh();
-    } catch (err) {
-      setError(errorMessage(err));
-    }
-    // cacheComponents keeps this component mounted and hidden after the user leaves, so reset it.
-    setSaving(false);
+  function handleSaved(newCaption: string | null) {
+    setCaption(newCaption);
+    setEditing(false);
+    router.refresh();
   }
 
-  function handleDeleted() {
+  async function handleDelete() {
+    await deleteLift(lift.id);
     setConfirming(false);
-    close?.();
+    close();
     router.refresh();
   }
 
@@ -68,24 +55,18 @@ export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boole
           </div>
           {isOwner && (
             <LiftMenu
-              disabled={saving}
-              onEdit={() => {
-                setError("");
-                setEditing(true);
-              }}
+              disabled={editing}
+              onEdit={() => setEditing(true)}
               onDelete={() => setConfirming(true)}
             />
           )}
         </div>
         {editing ? (
-          <CaptionForm
+          <EditLiftForm
+            liftId={lift.id}
             caption={caption}
-            saving={saving}
-            onSubmit={handleSubmit}
-            onCancel={() => {
-              setEditing(false);
-              setError("");
-            }}
+            onSaved={handleSaved}
+            onCancel={() => setEditing(false)}
           />
         ) : (
           caption && (
@@ -129,64 +110,17 @@ export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boole
           )
         )}
       </div>
-      {error && (
-        <p role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
       {confirming && (
-        <DeleteLiftDialog
-          lift={lift}
+        <ConfirmDeleteDialog
+          title="Delete this lift?"
+          onConfirm={handleDelete}
           onCancel={() => setConfirming(false)}
-          onDeleted={handleDeleted}
-        />
+        >
+          {lift.status === "verified" &&
+            "This verified lift counts toward the leaderboard, so your rank may change. "}
+          This cannot be undone.
+        </ConfirmDeleteDialog>
       )}
     </section>
-  );
-}
-
-function CaptionForm({
-  caption,
-  saving,
-  onSubmit,
-  onCancel,
-}: {
-  caption: string | null;
-  saving: boolean;
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
-  onCancel: () => void;
-}) {
-  return (
-    <form onSubmit={onSubmit} className="space-y-3 text-sm">
-      <label htmlFor="lift-caption" className="block font-semibold">
-        Caption
-      </label>
-      <textarea
-        id="lift-caption"
-        name="caption"
-        rows={3}
-        maxLength={300}
-        autoFocus
-        defaultValue={caption ?? ""}
-        className="w-full min-w-0 rounded-lg border border-border bg-background px-4 py-3 text-base"
-      />
-      <div className="flex justify-end gap-2">
-        <button
-          type="button"
-          disabled={saving}
-          onClick={onCancel}
-          className="min-h-11 rounded-xl px-4 text-muted transition-colors hover:bg-surface-high disabled:opacity-60"
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={saving}
-          className="flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-background disabled:opacity-60"
-        >
-          {saving ? <SpinnerIcon label="Saving" /> : "Save"}
-        </button>
-      </div>
-    </form>
   );
 }

@@ -1,31 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/ui/icon";
-import { Dialog } from "@/components/ui/modal";
-import { SpinnerIcon } from "@/components/ui/spinner";
 import { errorMessage } from "@/lib/api";
-import { deleteLift } from "../api";
-import type { LiftRecord } from "../types";
+import { Icon } from "./icon";
+import { Dialog } from "./modal";
+import { SpinnerIcon } from "./spinner";
 
-export function DeleteLiftDialog({
-  lift,
+export function ConfirmDeleteDialog({
+  title,
+  onConfirm,
   onCancel,
-  onDeleted,
+  children,
 }: {
-  lift: LiftRecord;
+  title: string;
+  onConfirm: () => Promise<void>;
   onCancel: () => void;
-  onDeleted: () => void;
+  children: React.ReactNode;
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleDelete() {
+  async function handleConfirm() {
     setPending(true);
     setError("");
     try {
-      await deleteLift(lift.id);
-      onDeleted();
+      await onConfirm();
     } catch (err) {
       setError(errorMessage(err));
       setPending(false);
@@ -33,19 +32,15 @@ export function DeleteLiftDialog({
   }
 
   return (
-    <Dialog labelledBy="delete-lift-title" onClose={pending ? () => {} : onCancel}>
+    <Dialog labelledBy="confirm-delete-title" locked={pending} onClose={onCancel}>
       <div className="px-5 pb-6 text-center md:px-7">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
-        <h2 id="delete-lift-title" className="mt-4 text-lg font-semibold">
-          Delete this lift?
+        <h2 id="confirm-delete-title" className="mt-4 text-lg font-semibold">
+          {title}
         </h2>
-        <p className="mt-2 text-sm text-muted">
-          {lift.status === "verified" &&
-            "This verified lift counts toward the leaderboard, so your rank may change. "}
-          This cannot be undone.
-        </p>
+        <p className="mt-2 text-sm text-muted">{children}</p>
         {error && (
           <p role="alert" className="mt-4 text-sm text-danger">
             {error}
@@ -63,7 +58,7 @@ export function DeleteLiftDialog({
           </button>
           <button
             type="button"
-            onClick={handleDelete}
+            onClick={handleConfirm}
             disabled={pending}
             className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-danger px-4 font-semibold text-background disabled:opacity-60"
           >
