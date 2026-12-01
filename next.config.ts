@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
     agentUpgrade: "security",
-    turbopackFileSystemCacheForDev: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

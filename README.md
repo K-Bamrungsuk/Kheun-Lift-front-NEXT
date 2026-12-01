@@ -13,8 +13,8 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
   gender and body weight until they fill it in.
 - `/leaderboard` ranks verified lifts by exercise, gender and weight class.
   The URL holds the filters.
-- `/profile` shows details, records and the lift ledger, with log out and
-  delete account buttons.
+- `/profile` shows details, records and the lift ledger, with a delete
+  account button. Log out is in the account menu in the header.
 - `/users/[id]` shows another athlete's verified lifts.
 - Log lift, edit profile, profile picture and lift detail open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh
@@ -40,9 +40,9 @@ the Kheun Lift Redesign Stitch project, id `12812117071399498758`. Navy surfaces
 muted gold accents, compact cards and bottom navigation follow the mobile
 reference, with a wider layout for desktop.
 
-Colors and the font are in `app/globals.css`. The app uses IBM Plex Sans Thai
-from `next/font/google`, one family for Latin and Thai text, with Segoe UI and
-sans-serif as fallbacks.
+Colors are in `app/globals.css`. Fonts come from `next/font/google` in
+`app/layout.tsx`. Noto Sans draws body text, Iceberg draws page titles, and
+IBM Plex Sans Thai draws Thai text.
 
 ## Checks
 
