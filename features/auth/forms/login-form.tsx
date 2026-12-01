@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { errorMessage } from "@/lib/api";
 import { login } from "../api";
@@ -10,21 +10,21 @@ import { SpinnerIcon } from "@/components/ui/spinner";
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const [pending, startTransition] = useTransition();
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    setPending(true);
     setError("");
-    try {
-      await login(String(form.get("email")), String(form.get("password")));
-      router.replace("/dashboard");
-      router.refresh();
-    } catch (err) {
-      setError(errorMessage(err));
-      setPending(false);
-    }
+    startTransition(async () => {
+      try {
+        await login(String(form.get("email")), String(form.get("password")));
+        router.replace("/dashboard");
+        router.refresh();
+      } catch (err) {
+        setError(errorMessage(err));
+      }
+    });
   }
 
   return (
