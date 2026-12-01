@@ -1,34 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
+import { useMenu } from "@/components/ui/use-menu";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 
 export function UserMenu({ profileImage }: { profileImage: string | null }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-
-  // Safari does not focus clicked buttons, so blur is not enough to close the menu.
-  useEffect(() => {
-    if (!open) return;
-    function handlePointerDown(event: PointerEvent) {
-      const clickedInside = event.target instanceof Node && ref.current?.contains(event.target);
-      if (clickedInside) return;
-      setOpen(false);
-    }
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [open]);
+  const { menuRef, open, setOpen, closeOnEscape } = useMenu();
 
   return (
-    <div
-      ref={ref}
-      className="relative shrink-0"
-      onKeyDown={(event) => {
-        if (open && event.key === "Escape") setOpen(false);
-      }}
-    >
+    <div ref={menuRef} className="relative shrink-0" onKeyDown={closeOnEscape}>
       <button
         type="button"
         aria-label="Account menu"

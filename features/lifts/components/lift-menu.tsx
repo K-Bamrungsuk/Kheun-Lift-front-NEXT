@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
+import { useMenu } from "@/components/ui/use-menu";
 
 export function LiftMenu({
   disabled,
@@ -12,20 +12,7 @@ export function LiftMenu({
   onEdit: () => void;
   onDelete: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-
-  // Close the menu on a click outside it. Safari does not focus clicked buttons, so blur is not enough.
-  useEffect(() => {
-    if (!open) return;
-    function handlePointerDown(event: PointerEvent) {
-      const clickedInside = event.target instanceof Node && ref.current?.contains(event.target);
-      if (clickedInside) return;
-      setOpen(false);
-    }
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [open]);
+  const { menuRef, open, setOpen, closeOnEscape } = useMenu();
 
   function handleEdit() {
     setOpen(false);
@@ -41,18 +28,7 @@ export function LiftMenu({
     "flex min-h-11 w-full items-center px-4 text-left text-sm transition-colors hover:bg-surface-high";
 
   return (
-    <div
-      ref={ref}
-      className="relative shrink-0"
-      onKeyDown={(event) => {
-        // Esc closes only the menu; without this the <dialog> would close the whole modal.
-        if (open && event.key === "Escape") {
-          event.preventDefault();
-          event.stopPropagation();
-          setOpen(false);
-        }
-      }}
-    >
+    <div ref={menuRef} className="relative shrink-0" onKeyDown={closeOnEscape}>
       <button
         type="button"
         aria-label="Lift options"

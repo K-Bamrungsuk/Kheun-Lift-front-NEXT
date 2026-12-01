@@ -17,9 +17,7 @@ const first = (value: string | string[] | undefined) =>
 
 export default async function LeaderboardPage({
   searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+}: PageProps<"/leaderboard">) {
   const [params, me] = await Promise.all([searchParams, getMe()]);
   const { exercises, exercise, gender, classes, weightClass, entries } =
     await loadLeaderboard(
