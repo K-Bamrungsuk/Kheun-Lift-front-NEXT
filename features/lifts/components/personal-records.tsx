@@ -1,7 +1,10 @@
+import { getExercises } from "../api-server";
 import { getPersonalRecords } from "../utils/personal-record";
 import type { LiftRecord } from "../types";
 
-export function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
+export async function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
+  const exercises = await getExercises();
+
   return (
     <section aria-labelledby="records-title" className="space-y-3">
       <h2
@@ -11,8 +14,8 @@ export function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
         Personal records
       </h2>
       <dl className="grid grid-cols-3 gap-2.5">
-        {getPersonalRecords(lifts).map(({ name, best }) => (
-          <div key={name} className="min-w-0 rounded-xl bg-surface p-3 md:p-5">
+        {getPersonalRecords(lifts, exercises).map(({ id, name, best }) => (
+          <div key={id} className="min-w-0 rounded-xl bg-surface p-3 md:p-5">
             <dt className="text-xs text-muted">{name}</dt>
             <dd className="mt-3 text-2xl font-semibold tabular-nums tracking-tight md:text-3xl">
               {best ? best.weight : "—"}

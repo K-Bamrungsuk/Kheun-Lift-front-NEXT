@@ -1,13 +1,11 @@
-import type { LiftRecord } from "../types";
+import type { Exercise, LiftRecord } from "../types";
 
-// Names must match the spelling in the Exercise table of the database.
-const EXERCISES = ["Squat", "Bench Press", "Deadlift"];
-
-export function getPersonalRecords(lifts: LiftRecord[]) {
-  return EXERCISES.map((name) => ({
+export function getPersonalRecords(lifts: LiftRecord[], exercises: Exercise[]) {
+  return exercises.map(({ id, name }) => ({
+    id,
     name,
     best: lifts
-      .filter((lift) => lift.status === "verified" && lift.exercise.name === name)
+      .filter((lift) => lift.status === "verified" && lift.exerciseId === id)
       .sort((a, b) => b.weight - a.weight || b.reps - a.reps)
       .at(0),
   }));

@@ -1,12 +1,20 @@
 import { expect, test } from "vitest";
 import { getPersonalRecords } from "./personal-record";
-import type { LiftRecord, LiftStatus } from "../types";
+import type { Exercise, LiftRecord, LiftStatus } from "../types";
+
+const exercises: Exercise[] = [
+  { id: 1, name: "Squat", description: null },
+  { id: 2, name: "Bench Press", description: null },
+  { id: 3, name: "Deadlift", description: null },
+];
+
+const exerciseIds = Object.fromEntries(exercises.map(({ id, name }) => [name, id]));
 
 let nextId = 1;
 const lift = (name: string, weight: number, reps: number, status: LiftStatus = "verified"): LiftRecord => ({
   id: nextId++,
   userId: 1,
-  exerciseId: 1,
+  exerciseId: exerciseIds[name],
   weightClassId: 1,
   weight,
   reps,
@@ -16,12 +24,12 @@ const lift = (name: string, weight: number, reps: number, status: LiftStatus = "
   createdAt: "2026-01-01T00:00:00Z",
   updatedAt: "2026-01-01T00:00:00Z",
   user: { username: "a", profileImage: null },
-  exercise: { id: 1, name },
+  exercise: { id: exerciseIds[name], name },
   weightClass: { id: 1, name: "83", gender: "male" },
 });
 
 const best = (lifts: LiftRecord[], name: string) =>
-  getPersonalRecords(lifts).find((record) => record.name === name)?.best;
+  getPersonalRecords(lifts, exercises).find((record) => record.name === name)?.best;
 
 test("skips lifts that are not verified", () => {
   const lifts = [lift("Squat", 100, 1), lift("Squat", 200, 1, "pending"), lift("Squat", 210, 1, "rejected")];
