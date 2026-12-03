@@ -95,6 +95,7 @@
 - [x] type `after` ซ้ำ 6 ไฟล์: เปลี่ยนเป็น `variant` ที่มี type เดียวแล้ว
 - [x] `[400, 404].includes(error.status)` ซ้ำ 3 ที่ (leaderboard, users, lift-detail) ทำเป็น `isNotFound(error)` (`lib/api.ts`)
 - [x] test ของ `youtubeEmbedUrl` (`lib/youtube.test.ts`) และแก้ regex ให้รับลิงก์ที่ `v=` ไม่ได้อยู่ตัวแรก
+- [ ] `res.json()` ใน `request` (`lib/api.ts`) ยังเป็น `any`: ตรวจ envelope `{message, data}` ด้วย zod ก่อนใช้ `body?.message` / `body?.data`
 
 ## ปิดงาน
 
