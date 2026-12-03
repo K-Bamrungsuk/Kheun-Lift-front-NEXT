@@ -6,19 +6,27 @@ export class ApiError extends Error {
   }
 }
 
-export async function request<S extends z.ZodType>(
+export async function request<Schema extends z.ZodType>(
   path: string,
-  schema: S,
+  schema: Schema,
   init: RequestInit = {},
-): Promise<z.output<S>> {
+): Promise<z.output<Schema>> {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   // Without NEXT_PUBLIC_API_URL every call goes to "undefined/..." and looks like a network failure.
-  if (!process.env.NEXT_PUBLIC_API_URL) throw new Error("NEXT_PUBLIC_API_URL is not set.");
+  if (!baseUrl) throw new Error("NEXT_PUBLIC_API_URL is not set.");
+
   // Go answers 415 without this header on a JSON body; FormData sets its own multipart boundary.
-  const headers = typeof init.body === "string" ? { "Content-Type": "application/json", ...init.headers } : init.headers;
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, { ...init, headers });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(res.status, data?.message ?? "Something went wrong.");
-  const parsed = schema.safeParse(data?.data);
+  const headers = new Headers(init.headers);
+  if (typeof init.body === "string") headers.set("Content-Type", "application/json");
+
+  const res = await fetch(baseUrl + path, { ...init, headers });
+  const body = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    throw new ApiError(res.status, body?.message ?? "Something went wrong.");
+  }
+
+  const parsed = schema.safeParse(body?.data);
   if (!parsed.success) {
     console.error(path, z.prettifyError(parsed.error));
     throw new ApiError(502, "Unexpected response from the server.");
@@ -26,8 +34,17 @@ export async function request<S extends z.ZodType>(
   return parsed.data;
 }
 
-export function clientFetch<S extends z.ZodType>(path: string, schema: S, init?: RequestInit) {
-  return request(path, schema, { ...init, credentials: "include" });
+export async function clientFetch<Schema extends z.ZodType>(path: string, schema: Schema, init?: RequestInit) {
+  try {
+    return await request(path, schema, { ...init, credentials: "include" });
+  } catch (error) {
+    // Go also answers 401 for a wrong password on /auth/login.
+    if (error instanceof ApiError && error.status === 401 && path !== "/auth/login") {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load drops the old user's state that Activity keeps
+      window.location.href = "/login";
+    }
+    throw error;
+  }
 }
 
 // Go answers 400 for a malformed id or query and 404 for a missing row; both mean the page does not exist.

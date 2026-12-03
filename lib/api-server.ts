@@ -3,13 +3,15 @@ import { notFound, redirect } from "next/navigation";
 import type { z } from "zod";
 import { ApiError, isNotFound, request } from "./api";
 
-export async function serverFetch<S extends z.ZodType>(path: string, schema: S) {
+export async function serverFetch<Schema extends z.ZodType>(path: string, schema: Schema) {
   const cookie = (await cookies()).toString();
-  return request(path, schema, { cache: "no-store", headers: { cookie } }).catch((error) => {
+  try {
+    return await request(path, schema, { cache: "no-store", headers: { cookie } });
+  } catch (error) {
     // The proxy only checks that the cookie exists, so a revoked session shows up here as 401.
     if (error instanceof ApiError && error.status === 401) redirect("/login");
     throw error;
-  });
+  }
 }
 
 export function notFoundOnBadRequest(error: unknown): never {
