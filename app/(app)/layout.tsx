@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/app-shell";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getMe } from "@/features/user/api-server";
 import { CompleteProfileNotice } from "@/features/user/components/complete-profile-notice";
 import { isProfileComplete } from "@/features/user/is-profile-complete";
@@ -11,9 +12,22 @@ export default function DashboardLayout({
 }) {
   // cookies() must sit inside Suspense when cacheComponents is on.
   return (
-    <Suspense>
-      <SignedInShell>{children}</SignedInShell>
+    <Suspense fallback={<ShellSkeleton />}>
+      <SignedInShell>
+        {children}
+      </SignedInShell>
     </Suspense>
+  );
+}
+
+function ShellSkeleton() {
+  return (
+    <div role="status" aria-label="Loading" className="min-h-dvh bg-background">
+      <div className="h-20 border-b border-border/60 bg-surface-low/95" />
+      <div className="mx-auto max-w-xl px-4 pt-6 md:max-w-6xl md:px-8 md:pt-10">
+        <Skeleton className="h-80" />
+      </div>
+    </div>
   );
 }
 
