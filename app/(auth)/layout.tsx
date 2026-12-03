@@ -17,7 +17,6 @@ export default function AuthLayout({
       <a className="skip-link" href="#account-content">
         Skip to content
       </a>
-      {/* The brand panel shows on lg and wider only */}
       <aside className="hidden flex-col justify-between border-r border-border bg-surface-low p-12 lg:flex xl:p-16">
         <Logo />
         <p className="font-display text-5xl font-bold leading-[1.1] tracking-tight xl:text-6xl">

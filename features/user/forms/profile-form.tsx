@@ -15,7 +15,6 @@ export function ProfileForm({ user }: { user: User }) {
   const uid = useId();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  // The form sends only fields that differ from these.
   const saved = {
     username: user.username,
     gender: user.gender ?? "",

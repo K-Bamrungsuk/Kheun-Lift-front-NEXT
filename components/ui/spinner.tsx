@@ -1,5 +1,4 @@
-// Faint ring with a short arc; `.spinner` in globals.css waits 150ms and fades in so fast loads never flash.
-// label is required: the svg is aria-hidden, so the sr-only text is the only thing screen readers get.
+// `.spinner` in globals.css waits 150ms before fading in, so fast loads never flash.
 export function SpinnerIcon({ label, className = "size-4" }: { label: string; className?: string }) {
   return (
     <>

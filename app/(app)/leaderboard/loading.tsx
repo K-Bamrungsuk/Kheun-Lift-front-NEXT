@@ -1,8 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
 
-// Suspense fallback around this page; it must sit in the page's folder to cover page-only re-renders.
-// It uses the same layout as page.tsx, so the layout does not shift when the data arrives.
+// Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
     <div role="status" aria-label="Loading rankings" className="space-y-6">

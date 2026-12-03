@@ -20,8 +20,7 @@ export async function loadLeaderboard(
   if (!exercise) notFound();
 
   const gender = query.gender ?? me.gender ?? "male";
-  // Go answers 400 or 404 for a bad gender, an unknown class, or a class of the other gender.
-  // Check here, because an ApiError loses its class when it leaves the cache scope.
+  // Catch Go's 400/404 here, because an ApiError loses its class when it leaves the cache scope.
   const classesPromise = getWeightClasses(gender).catch(notFoundOnBadRequest);
 
   // Pill links carry the class, so only a first visit or a gender switch waits for the class list.

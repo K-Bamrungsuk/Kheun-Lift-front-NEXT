@@ -1,7 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Suspense fallback around this page; it must sit in the page's folder to cover page-only re-renders.
-// It uses the same grid as DashboardOverview, so the layout does not shift when the data arrives.
+// Keep this grid in step with DashboardOverview so nothing shifts when the data arrives.
 export default function Loading() {
   return (
     <div role="status" aria-label="Loading dashboard" className="space-y-6">

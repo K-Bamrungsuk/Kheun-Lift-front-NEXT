@@ -1,6 +1,5 @@
 "use client";
 
-// This file sits at the app root, so it catches every error under it: Go down, a Go 500, or a render bug.
 export default function ErrorPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center">

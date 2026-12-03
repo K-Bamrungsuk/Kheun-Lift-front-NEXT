@@ -26,8 +26,7 @@ export function RegisterForm() {
         return;
       }
 
-      // Go does not set a session on register, so log in right away.
-      // The account exists now; if this login fails, send the user to log in by hand.
+      // Go sets no session on register, so log in now; if that fails, the user logs in by hand.
       const next = await login(email, password).then(
         () => "/dashboard",
         () => "/login",

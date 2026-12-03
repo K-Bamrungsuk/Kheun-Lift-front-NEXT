@@ -17,14 +17,14 @@ const buttonClass =
 const primaryClass = `${buttonClass} bg-accent font-semibold text-background`;
 const secondaryClass = `${buttonClass} border border-border text-sm transition-colors`;
 
-// Remove stays here to show the blank avatar.
+// Upload closes the modal but Remove keeps it open, so the user sees the blank avatar.
 export function ProfilePictureForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
   const hintId = useId();
   const [error, setError] = useState("");
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
-  // Pending lasts until router.refresh() shows the result. With a pick it is an upload, otherwise a remove.
+  // Pending lasts until router.refresh() shows the result.
   const [pending, startTransition] = useTransition();
 
   function clearPick() {
