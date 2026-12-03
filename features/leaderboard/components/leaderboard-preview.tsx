@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { ExerciseImage } from "@/features/lifts/components/exercise-image";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import type { RandomLeaderboard } from "../types";
 
@@ -27,7 +28,8 @@ export function LeaderboardPreview({ leaderboard }: { leaderboard: RandomLeaderb
       </div>
       {board ? (
         <>
-          <p className="mt-1 text-xs text-muted">
+          <ExerciseImage name={board[0].exercise.name} className="mt-4 rounded-lg" />
+          <p className="mt-3 text-xs text-muted">
             {board[0].weightClass.name}
           </p>
           <ol className="mt-4 divide-y divide-border">
