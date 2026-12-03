@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
+import { Icon } from "@/components/ui/icon";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { deleteLift } from "../api";
@@ -103,9 +104,15 @@ export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boole
               href={lift.videoUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-11 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 px-4 text-sm text-accent"
+              className="group flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg bg-black px-4 text-center text-sm text-muted"
             >
-              Open video
+              <span className="grid size-14 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
+                <Icon name="play" className="ml-0.5 size-6" />
+              </span>
+              <span>
+                This video can&apos;t play here.
+                <span className="sr-only"> Open the video link in a new tab.</span>
+              </span>
             </a>
           )
         )}
