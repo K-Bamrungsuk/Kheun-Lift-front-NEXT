@@ -5,15 +5,7 @@ import { LiftDetail } from "@/features/lifts/components/lift-detail";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { formatLiftDate } from "@/features/lifts/utils/format-date";
 import type { LeaderboardEntry } from "../types";
-
-const medals = [
-  "bg-accent text-background",
-  "bg-[#c3ccd9] text-background",
-  "bg-[#c58f61] text-background",
-];
-const rankStyle = (rank: number) =>
-  medals[rank - 1] ??
-  (rank <= 5 ? "border border-accent text-accent" : "text-muted");
+import { RankBadge } from "./rank-badge";
 
 export function LeaderboardTable({
   entries,
@@ -51,11 +43,7 @@ export function LeaderboardTable({
             return (
               <tr key={entry.id} className={isMe ? "bg-accent/10" : ""}>
                 <td className="px-3 py-5 tabular-nums md:px-5">
-                  <span
-                    className={`grid size-8 place-items-center rounded-full text-xs font-semibold ${rankStyle(entry.rank)}`}
-                  >
-                    {String(entry.rank).padStart(2, "0")}
-                  </span>
+                  <RankBadge rank={entry.rank} />
                 </td>
                 <th scope="row" className={`px-3 py-5 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
                   <Link

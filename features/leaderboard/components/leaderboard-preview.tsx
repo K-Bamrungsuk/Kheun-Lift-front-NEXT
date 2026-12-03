@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/icon";
 import { ExerciseImage } from "@/features/lifts/components/exercise-image";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import type { RandomLeaderboard } from "../types";
+import { RankBadge } from "./rank-badge";
 
 export function LeaderboardPreview({ leaderboard }: { leaderboard: RandomLeaderboard | null }) {
   const board = leaderboard?.leaderboards;
@@ -28,20 +29,32 @@ export function LeaderboardPreview({ leaderboard }: { leaderboard: RandomLeaderb
       </div>
       {board ? (
         <>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              ["Gender", board[0].weightClass.gender],
+              ["Class", board[0].weightClass.name],
+            ].map(([label, value]) => (
+              <span
+                key={label}
+                className="flex min-h-8 items-center gap-1.5 rounded-full border border-border bg-surface-low px-3 text-xs"
+              >
+                <span className="text-muted">{label}</span>
+                <span className="font-semibold text-accent first-letter:uppercase">{value}</span>
+              </span>
+            ))}
+          </div>
           <ExerciseImage name={board[0].exercise.name} className="mt-4 rounded-lg" />
-          <p className="mt-3 text-xs text-muted">
-            {board[0].weightClass.name}
-          </p>
-          <ol className="mt-4 divide-y divide-border">
+          <ol className="mt-2 divide-y divide-border">
             {board.slice(0, 3).map((entry) => (
-              <li key={entry.id} className="flex items-center gap-3 py-4">
-                <span className="w-5 shrink-0 text-sm text-accent">
-                  {String(entry.rank).padStart(2, "0")}
+              <li key={entry.id} className="flex items-center gap-3 py-3.5">
+                <RankBadge rank={entry.rank} />
+                <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold">
+                  <span className="truncate">{entry.user.username}</span>
+                  {entry.rank === 1 && (
+                    <Icon name="trophy" className="size-4 shrink-0 text-accent" />
+                  )}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-sm">
-                  {entry.user.username}
-                </span>
-                <strong className="text-sm font-medium">
+                <strong className="text-base font-bold">
                   <LiftValue lift={entry} />
                 </strong>
               </li>
