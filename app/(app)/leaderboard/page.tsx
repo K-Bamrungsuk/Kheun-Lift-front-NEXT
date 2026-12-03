@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/ui/icon";
+import { ExerciseImage } from "@/features/leaderboard/components/exercise-image";
 import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
 import {
   ExerciseTabs,
@@ -8,7 +9,6 @@ import {
 import { LeaderboardTable } from "@/features/leaderboard/components/leaderboard-table";
 import { MyRank } from "@/features/leaderboard/components/my-rank";
 import { loadLeaderboard } from "@/features/leaderboard/load-leaderboard";
-import { ExerciseImage } from "@/features/lifts/components/exercise-image";
 import { getMe } from "@/features/user/api-server";
 
 export const metadata: Metadata = { title: "Leaderboard | Kheun Lift" };

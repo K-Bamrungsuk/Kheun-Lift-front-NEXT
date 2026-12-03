@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import { ExerciseImage } from "@/features/lifts/components/exercise-image";
+import { ExerciseImage } from "./exercise-image";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import type { RandomLeaderboard } from "../types";
 import { RankBadge } from "./rank-badge";
