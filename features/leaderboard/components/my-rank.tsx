@@ -15,27 +15,25 @@ export function MyRank({
   const above = entries[index - 1];
 
   return (
-    <div className="grid grid-cols-2 items-center gap-4 rounded-xl border border-accent/35 bg-surface p-4 sm:grid-cols-[auto_1fr_auto]">
+    <div className="grid grid-cols-2 items-center gap-x-8 gap-y-4 rounded-xl border border-accent/35 bg-surface p-5 sm:grid-cols-[auto_1fr_auto]">
       <div>
-        <p className="text-xs text-muted">Your rank</p>
-        <p className="text-xl font-semibold tabular-nums text-accent">
+        <p className="text-[10px] uppercase tracking-widest text-muted">Your rank</p>
+        <p className="mt-1.5 text-3xl font-semibold leading-none tabular-nums text-accent">
           {mine.rank}{" "}
-          <span className="text-xs font-normal text-muted">
-            of {entries.length}
-          </span>
+          <span className="text-sm font-normal text-muted">of {entries.length}</span>
         </p>
       </div>
       <div className="text-right sm:order-last">
-        <p className="text-xs text-muted">Your best</p>
-        <p className="font-semibold">
+        <p className="text-[10px] uppercase tracking-widest text-muted">Your best</p>
+        <p className="mt-2 text-lg font-semibold">
           <LiftValue lift={mine} />
         </p>
       </div>
-      <div className="col-span-2 border-t border-border pt-3 sm:col-span-1 sm:border-0 sm:pt-0">
+      <div className="col-span-2 border-t border-border pt-4 sm:col-span-1 sm:flex sm:flex-col sm:justify-center sm:self-stretch sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
         {above ? (
           <PassHint above={above} />
         ) : (
-          <p className="font-semibold text-accent">You hold the record</p>
+          <p className="font-display text-2xl leading-tight tracking-wide text-accent">None stand above you</p>
         )}
       </div>
     </div>
@@ -46,14 +44,21 @@ function PassHint({ above }: { above: LeaderboardEntry }) {
   const [moreReps, moreWeight] = passTarget(above);
   return (
     <>
-      <p className="text-xs text-muted">
-        To pass {above.user.username} (<LiftValue lift={above} />)
+      <p className="text-[10px] uppercase tracking-widest text-muted">
+        To pass{" "}
+        <span className="text-xs normal-case tracking-normal text-foreground">
+          {above.user.username} · <LiftValue lift={above} />
+        </span>
       </p>
-      <p className="font-semibold">
-        <LiftValue lift={moreReps} />
-        <span className="mx-1.5 font-normal text-muted">or</span>
-        <LiftValue lift={moreWeight} />
-      </p>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 font-semibold">
+        <span className="rounded-lg bg-surface-high px-3 py-1.5">
+          <LiftValue lift={moreReps} />
+        </span>
+        <span className="text-[10px] font-normal uppercase tracking-widest text-muted">or</span>
+        <span className="rounded-lg bg-surface-high px-3 py-1.5">
+          <LiftValue lift={moreWeight} />
+        </span>
+      </div>
     </>
   );
 }
