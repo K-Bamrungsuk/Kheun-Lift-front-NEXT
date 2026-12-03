@@ -1,4 +1,4 @@
-import type { Exercise, LiftRecord } from "../types";
+import type { Exercise, LiftRecord } from "./types";
 
 export function getPersonalRecords(lifts: LiftRecord[], exercises: Exercise[]) {
   return exercises.map(({ id, name }) => ({

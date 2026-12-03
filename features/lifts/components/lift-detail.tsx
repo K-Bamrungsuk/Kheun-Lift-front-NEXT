@@ -10,7 +10,7 @@ import { useCloseModal } from "@/hooks/use-close-modal";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";
-import { formatLiftDate } from "../utils/format-date";
+import { formatLiftDate } from "../format-lift-date";
 import type { LiftRecord } from "../types";
 import { LiftMenu } from "./lift-menu";
 import { LiftStatusBadge } from "./lift-status-badge";

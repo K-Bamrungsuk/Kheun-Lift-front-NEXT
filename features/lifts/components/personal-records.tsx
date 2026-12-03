@@ -1,5 +1,5 @@
 import { getExercises } from "../api-server";
-import { getPersonalRecords } from "../utils/personal-record";
+import { getPersonalRecords } from "../get-personal-records";
 import type { LiftRecord } from "../types";
 
 export async function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {

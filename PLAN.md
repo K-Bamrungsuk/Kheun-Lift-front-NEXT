@@ -19,7 +19,7 @@
 ## สถานะ (2026-11-18)
 
 - ✅ lib/api, กันหน้า login 2 ชั้น (`proxy.ts` + layout), login / register / logout, onboarding, dashboard, log lift, profile (แก้โปรไฟล์, ลบบัญชี), หน้า error, leaderboard, รูปโปรไฟล์, lift detail (แก้ caption / ลบ), โปรไฟล์คนอื่น
-- ✅ test ด้วย vitest (`npm test`), ฟอร์มใน modal ปิดด้วย `useCloseModal()` (`hooks/use-close-modal.ts`), edit profile / รูปโปรไฟล์ / log lift / lift detail เป็น modal แบบ state (ไม่มี URL), test ranking (`personal-record.test.ts`, `pass-target.test.ts`), Playwright (`npx playwright test`, โฟลเดอร์ `tests/`)
+- ✅ test ด้วย vitest (`npm test`), ฟอร์มใน modal ปิดด้วย `useCloseModal()` (`hooks/use-close-modal.ts`), edit profile / รูปโปรไฟล์ / log lift / lift detail เป็น modal แบบ state (ไม่มี URL), test ranking (`get-personal-records.test.ts`, `pass-target.test.ts`), Playwright (`npx playwright test`, โฟลเดอร์ `tests/`)
 
 ---
 

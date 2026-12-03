@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import { getPersonalRecords } from "./personal-record";
-import type { Exercise, LiftRecord, LiftStatus } from "../types";
+import { getPersonalRecords } from "./get-personal-records";
+import type { Exercise, LiftRecord, LiftStatus } from "./types";
 
 const exercises: Exercise[] = [
   { id: 1, name: "Squat", description: null },

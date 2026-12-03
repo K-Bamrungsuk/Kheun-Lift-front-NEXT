@@ -25,7 +25,8 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `app/` holds routes only. `(app)` is the signed-in group with the shell.
   `(auth)` holds login and register.
 - `features/<name>/` holds `forms/`, `components/` for everything else,
-  `api.ts` for browser calls, `api-server.ts` for server calls, and `types.ts`.
+  `api.ts` for browser calls, `api-server.ts` for server calls, `types.ts`, and
+  plain helper `.ts` files.
 - `components/ui/` holds shared building blocks (modal, field, avatar) and
   `components/layout/` holds the app shell and navigation.
 - `hooks/` holds custom hooks shared across the app.
