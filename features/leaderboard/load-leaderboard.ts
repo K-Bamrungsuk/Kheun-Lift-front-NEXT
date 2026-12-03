@@ -1,18 +1,13 @@
-import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { getExercises } from "@/features/lifts/api-server";
 import type { User } from "@/features/user/types";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 import { getLeaderboard, getWeightClasses } from "./api-server";
 
-// Private cache lets the exercise links prefetch this page per user; the result stays in that user's browser.
 export async function loadLeaderboard(
   query: { exercise?: string; gender?: string; weightClass?: string },
   me: User,
 ) {
-  "use cache: private";
-  cacheLife({ stale: 30 });
-
   const exercises = await getExercises();
   const exercise = query.exercise
     ? exercises.find((item) => String(item.id) === query.exercise)
@@ -20,7 +15,6 @@ export async function loadLeaderboard(
   if (!exercise) notFound();
 
   const gender = query.gender ?? me.gender ?? "male";
-  // Catch Go's 400/404 here, because an ApiError loses its class when it leaves the cache scope.
   const classesPromise = getWeightClasses(gender).catch(notFoundOnBadRequest);
 
   // Pill links carry the class, so only a first visit or a gender switch waits for the class list.
