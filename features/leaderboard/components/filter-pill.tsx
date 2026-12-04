@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
+import { useCloseModal } from "@/hooks/use-close-modal";
 
-type Query = { exercise?: string | number; gender?: string; weightClass?: string | number };
+type Query = {
+  exercise?: string | number;
+  gender?: string;
+  weightClass?: string | number;
+};
 
 function href(query: Query) {
   const params = new URLSearchParams();
@@ -36,9 +43,15 @@ export function Pill({
   children: React.ReactNode;
 }) {
   const style = styles[segment ? "segment" : "chip"];
+  const close = useCloseModal();
   return (
     <Link
       href={href(query)}
+      onNavigate={(event) => {
+        if (!active) return;
+        event.preventDefault();
+        close();
+      }}
       aria-current={active ? "true" : undefined}
       className={`${style.base} transition-colors ${active ? style.on : style.off}`}
     >
