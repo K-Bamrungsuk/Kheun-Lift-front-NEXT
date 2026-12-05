@@ -2,7 +2,13 @@ import { getExercises } from "../api-server";
 import { getPersonalRecords } from "../get-personal-records";
 import type { LiftRecord } from "../types";
 
-export async function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
+export async function PersonalRecords({
+  lifts,
+  title = "Personal records",
+}: {
+  lifts: LiftRecord[];
+  title?: string;
+}) {
   const exercises = await getExercises();
 
   return (
@@ -11,7 +17,7 @@ export async function PersonalRecords({ lifts }: { lifts: LiftRecord[] }) {
         id="records-title"
         className="text-xs font-semibold uppercase tracking-widest text-muted"
       >
-        Personal records
+        {title}
       </h2>
       <dl className="grid grid-cols-3 gap-2.5">
         {getPersonalRecords(lifts, exercises).map(({ id, name, best }) => (

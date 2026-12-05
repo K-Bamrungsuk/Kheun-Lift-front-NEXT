@@ -22,8 +22,8 @@ export const getLeaderboard = ({
     z.array(leaderboardEntrySchema),
   );
 
-export const getRandomLeaderboard = () =>
-  serverFetch("/leaderboards/random", randomLeaderboardSchema.nullable());
+export const getRandomLeaderboards = () =>
+  serverFetch("/leaderboards/random", z.array(randomLeaderboardSchema));
 
 export const getWeightClasses = (gender: string) =>
   serverFetch(

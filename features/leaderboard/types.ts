@@ -8,7 +8,7 @@ export const leaderboardEntrySchema = liftRecordSchema.extend({
 });
 export type LeaderboardEntry = z.infer<typeof leaderboardEntrySchema>;
 
-// Go returns null instead of an empty board, so a board always has a first row.
+// Go leaves out an exercise with no verified lift, so a board always has a first row.
 export const randomLeaderboardSchema = z.object({
   exerciseId: z.number(),
   weightClassId: z.number(),
