@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { SpinnerIcon } from "@/components/ui/spinner";
@@ -27,10 +27,10 @@ export function ProfilePictureForm({ user }: { user: User }) {
   // Pending lasts until router.refresh() shows the result.
   const [pending, startTransition] = useTransition();
 
-  function clearPick() {
-    if (picked) URL.revokeObjectURL(picked.url);
-    setPicked(null);
-  }
+  useEffect(() => {
+    if (!picked) return;
+    return () => URL.revokeObjectURL(picked.url);
+  }, [picked]);
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
@@ -50,7 +50,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
         await action();
         // Clear the pick in the same transition as the refresh, so the preview never flashes the old image.
         startTransition(() => {
-          clearPick();
+          setPicked(null);
           onDone?.();
           router.refresh();
         });
@@ -62,7 +62,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
 
   function handleCancel() {
     setError("");
-    clearPick();
+    setPicked(null);
   }
 
   return (
