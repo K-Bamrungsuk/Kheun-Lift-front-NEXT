@@ -25,7 +25,7 @@ export function DesktopNav({ logLift }: { logLift: React.ReactNode }) {
         />
       ))}
       <ModalButton
-        label="Log a lift"
+        label="Log lift"
         labelledBy="attempt-title"
         className="ml-2 flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
         trigger={
@@ -59,7 +59,7 @@ export function MobileNav({ logLift }: { logLift: React.ReactNode }) {
       <div className="mx-auto flex min-h-20 max-w-xl items-center justify-around gap-1 px-2">
         {navigation.slice(0, 2).map(item)}
         <ModalButton
-          label="Log a lift"
+          label="Log lift"
           labelledBy="attempt-title"
           className="-mt-5 flex min-h-16 flex-col items-center gap-1 text-accent"
           trigger={
