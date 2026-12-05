@@ -6,10 +6,6 @@ import { exerciseSchema, liftRecordSchema } from "./types";
 
 export const getMyLifts = () => serverFetch("/lifts/me", z.array(liftRecordSchema));
 
-// id comes straight from the URL; Go answers 400 for a bad id and 404 for a missing lift.
-export const getLift = (id: string) =>
-  serverFetch(`/lifts/${encodeURIComponent(id)}`, liftRecordSchema);
-
 export const getUserLifts = (userId: string) =>
   serverFetch(`/lifts/users/${encodeURIComponent(userId)}`, z.array(liftRecordSchema));
 

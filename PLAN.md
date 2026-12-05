@@ -74,7 +74,7 @@
 - [ ] `/feed` หน้าแรกจาก server, หน้าถัดไปโหลดเองด้วย IntersectionObserver + ปุ่ม Load more สำรอง
 - [ ] like แบบ optimistic → ใช้ค่าที่ Go ตอบกลับ, `aria-pressed`
 - [ ] `/lifts/[id]` วิดีโอ + comment (1 ถึง 500 ตัว, ลบได้เฉพาะของตัวเองหรือ admin)
-  - ตอนนี้ lift detail เป็น modal อย่างเดียว (ลบหน้า `/lifts/[id]` ออกแล้ว) ต้องสร้างหน้าใหม่ไว้แชร์ลิงก์ + comment, ใช้ `getLift` ใน `features/lifts/api-server.ts` ที่เตรียมไว้ และ `LiftDetail` เดิม
+  - ตอนนี้ lift detail เป็น modal อย่างเดียว (ลบหน้า `/lifts/[id]` ออกแล้ว) ต้องสร้างหน้าใหม่ไว้แชร์ลิงก์ + comment, ใช้ `LiftDetail` เดิม และเพิ่ม `getLift` (`GET /lifts/:id`, Go ตอบ 400 เมื่อ id ผิดรูป และ 404 เมื่อไม่มี lift นั้น)
   - วิดีโอ YouTube (`lib/youtube.ts`) เสร็จแล้ว, comment รอ Go
 - [x] `/users/[id]` โปรไฟล์คนอื่น, กดชื่อจาก leaderboard มาได้ (feed ยังไม่มี), id ตัวเอง → `/profile`
 
