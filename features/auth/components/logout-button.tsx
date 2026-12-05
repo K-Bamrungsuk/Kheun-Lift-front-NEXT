@@ -35,7 +35,6 @@ export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
     <>
       <button
         type="button"
-        role={inMenu ? "menuitem" : undefined}
         onClick={handleClick}
         disabled={pending}
         className={`flex min-h-11 items-center text-sm transition-colors disabled:opacity-60 ${inMenu ? menuItemClass : buttonClass}`}

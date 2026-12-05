@@ -32,7 +32,6 @@ export function LiftMenu({
       <button
         type="button"
         aria-label="Lift options"
-        aria-haspopup="menu"
         aria-expanded={open}
         disabled={disabled}
         onClick={() => setOpen(!open)}
@@ -41,19 +40,11 @@ export function LiftMenu({
         <Icon name="more" />
       </button>
       {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-full z-10 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-xl"
-        >
-          <button type="button" role="menuitem" autoFocus onClick={handleEdit} className={item}>
+        <div className="absolute right-0 top-full z-10 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-xl">
+          <button type="button" autoFocus onClick={handleEdit} className={item}>
             Edit
           </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={handleDelete}
-            className={`${item} text-danger`}
-          >
+          <button type="button" onClick={handleDelete} className={`${item} text-danger`}>
             Delete
           </button>
         </div>
