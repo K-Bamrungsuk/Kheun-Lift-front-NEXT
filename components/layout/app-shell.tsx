@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
+import logo from "@/app/icon.png";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import type { User } from "@/features/user/types";
 import { DesktopNav, MobileNav } from "./app-navigation";
@@ -24,9 +25,7 @@ export function AppShell({
             className="flex min-h-11 shrink-0 items-center gap-3"
             aria-label="Kheun Lift home"
           >
-            <span className="grid size-11 place-items-center rounded-xl bg-surface text-accent">
-              <Icon name="shieldCheck" className="size-6" />
-            </span>
+            <Image src={logo} alt="" className="size-11 rounded-xl" />
             <span>
               <span className="block text-xs font-semibold tracking-[0.2em] text-accent">
                 KHEUN LIFT

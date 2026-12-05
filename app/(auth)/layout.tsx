@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/app/icon.png";
 import { Icon } from "@/components/ui/icon";
 
 const points = [
@@ -69,9 +71,7 @@ function Logo() {
       className="flex w-fit items-center gap-2 font-bold"
       aria-label="Kheun Lift home"
     >
-      <span className="rounded-xl bg-accent p-2 text-background">
-        <Icon name="dumbbell" />
-      </span>
+      <Image src={logo} alt="" className="size-9 rounded-xl" />
       <span>
         KHEUN <span className="text-accent">LIFT</span>
       </span>
