@@ -7,7 +7,7 @@ import { SpinnerIcon } from "@/components/ui/spinner";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
-import type { UpdateMeInput, User } from "../types";
+import { genderSchema, type UpdateMeInput, type User } from "../types";
 
 export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
@@ -27,14 +27,14 @@ export function ProfileForm({ user }: { user: User }) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const username = String(form.get("username")).trim();
-    const gender = String(form.get("gender"));
+    const gender = genderSchema.safeParse(form.get("gender")).data;
     const bodyWeight = String(form.get("bodyWeight"));
     const height = String(form.get("height"));
     const dateOfBirth = String(form.get("dateOfBirth"));
 
     const changes: UpdateMeInput = {};
     if (username !== saved.username) changes.username = username;
-    if (gender !== saved.gender) changes.gender = gender;
+    if (gender && gender !== saved.gender) changes.gender = gender;
     if (bodyWeight !== saved.bodyWeight) changes.bodyWeight = Number(bodyWeight);
     // Go clears height and dateOfBirth when it gets null.
     if (height !== saved.height) {

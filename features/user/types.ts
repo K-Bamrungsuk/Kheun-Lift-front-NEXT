@@ -43,7 +43,7 @@ export type AthleteUser = PublicUser & Partial<Pick<User, "dateOfBirth">>;
 
 export type UpdateMeInput = {
   username?: string;
-  gender?: string;
+  gender?: z.infer<typeof genderSchema>;
   bodyWeight?: number;
   height?: number | null;
   dateOfBirth?: string | null;
