@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { LiftDetail } from "@/features/lifts/components/lift-detail";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { formatLiftDate, formatLiftTime } from "@/features/lifts/format-lift-date";
+import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LeaderboardEntry } from "../types";
 import { RankBadge } from "./rank-badge";
 
@@ -64,9 +64,7 @@ export function LeaderboardTable({
                 </th>
                 <td className="hidden whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-muted sm:table-cell md:px-5">
                   <time dateTime={entry.createdAt}>
-                    {formatLiftDate(entry.createdAt)}
-                    {" · "}
-                    {formatLiftTime(entry.createdAt)}
+                    {formatLiftDateTime(entry.createdAt)}
                   </time>
                 </td>
                 <td

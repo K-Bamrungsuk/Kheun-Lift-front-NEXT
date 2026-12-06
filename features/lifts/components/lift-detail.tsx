@@ -10,7 +10,7 @@ import { useCloseModal } from "@/hooks/use-close-modal";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";
-import { formatLiftDate, formatLiftTime } from "../format-lift-date";
+import { formatLiftDateTime } from "../format-lift-date";
 import type { LiftRecord } from "../types";
 import { LiftMenu } from "./lift-menu";
 import { LiftStatusBadge } from "./lift-status-badge";
@@ -50,9 +50,7 @@ export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boole
                 {lift.user.username}
               </Link>
               <time dateTime={lift.createdAt} className="block text-sm tabular-nums text-muted">
-                {formatLiftDate(lift.createdAt)}
-                {" · "}
-                {formatLiftTime(lift.createdAt)}
+                {formatLiftDateTime(lift.createdAt)}
               </time>
             </div>
           </div>
