@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/ui/icon";
-import { ExerciseImage } from "@/features/leaderboard/components/exercise-image";
 import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
 import {
   ExerciseTabs,
@@ -41,8 +40,7 @@ export default async function LeaderboardPage({
           gender={gender}
           weightClass={weightClass}
         />
-        <ExerciseImage name={exercise.name} className="rounded-xl sm:max-w-md" />
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <LeaderboardFilters
             exerciseId={exercise.id}
             gender={gender}
@@ -51,7 +49,7 @@ export default async function LeaderboardPage({
             classLabel={classLabel}
           />
           {entries.length > 0 && (
-            <p className="ml-auto flex min-h-11 items-center gap-2 rounded-full bg-surface-low/50 px-4 text-sm text-muted">
+            <p className="flex min-h-11 items-center gap-2 rounded-full bg-surface-low/50 px-4 text-sm text-muted">
               <Icon name="users" className="size-5 text-accent" />
               <span>
                 <span className="font-semibold tabular-nums text-accent">

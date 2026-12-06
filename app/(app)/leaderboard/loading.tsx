@@ -7,9 +7,13 @@ export default function Loading() {
     <div role="status" aria-label="Loading rankings" className="space-y-6">
       <LeaderboardHeader />
       <div className="space-y-5">
-        <Skeleton className="h-13.5 sm:max-w-md" />
-        <div className="flex gap-2">
-          <Skeleton className="h-11 w-36 rounded-full" />
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-3 lg:gap-4">
+          <Skeleton className="aspect-square lg:aspect-[4/3]" />
+          <Skeleton className="aspect-square lg:aspect-[4/3]" />
+          <Skeleton className="aspect-square lg:aspect-[4/3]" />
+        </div>
+        <div className="flex justify-center gap-3">
+          <Skeleton className="h-13.5 w-26" />
           <Skeleton className="h-11 w-32 rounded-full" />
         </div>
         <Skeleton className="h-96" />

@@ -1,5 +1,7 @@
+import { Icon } from "@/components/ui/icon";
 import type { Exercise } from "@/features/lifts/types";
 import { genderSchema, type WeightClass } from "@/features/user/types";
+import { ExerciseImage } from "./exercise-image";
 import { FilterPill, Pill } from "./filter-pill";
 
 export function ExerciseTabs({
@@ -16,15 +18,20 @@ export function ExerciseTabs({
   return (
     <nav
       aria-label="Exercise"
-      className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-surface-low p-1 text-sm sm:max-w-md sm:text-base"
+      className="grid grid-cols-3 gap-1.5 sm:gap-3 lg:gap-4"
     >
       {exercises.map((item) => (
         <Pill
           key={item.id}
-          segment
+          variant="picture"
           query={{ exercise: item.id, gender, weightClass }}
           active={item.id === current}
         >
+          <ExerciseImage
+            name={item.name}
+            sizes="(min-width: 1152px) 360px, 33vw"
+            className="aspect-[4/3] rounded-lg transition-opacity lg:aspect-[16/10]"
+          />
           {item.name}
         </Pill>
       ))}
@@ -47,25 +54,23 @@ export function LeaderboardFilters({
 }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {/* A new key remounts the pill after a pick, which closes its modal. */}
-      <FilterPill
-        key={gender}
-        id="gender-title"
-        title="Gender"
-        value={gender}
+      <nav
+        aria-label="Gender"
+        className="grid w-26 grid-cols-2 gap-1 rounded-xl border border-border bg-surface-low p-1"
       >
-        <nav aria-label="Gender" className="grid grid-cols-2 gap-2 capitalize">
-          {genderSchema.options.map((value) => (
-            <Pill
-              key={value}
-              query={{ exercise: exerciseId, gender: value }}
-              active={gender === value}
-            >
-              {value}
-            </Pill>
-          ))}
-        </nav>
-      </FilterPill>
+        {genderSchema.options.map((value) => (
+          <Pill
+            key={value}
+            variant="segment"
+            query={{ exercise: exerciseId, gender: value }}
+            active={gender === value}
+          >
+            <Icon name={value} />
+            <span className="sr-only">{value}</span>
+          </Pill>
+        ))}
+      </nav>
+      {/* A new key remounts the pill after a pick, which closes its modal. */}
       {classLabel && (
         <FilterPill key={weightClass} id="class-title" title="Class" value={classLabel}>
           <nav aria-label="Weight class" className="grid grid-cols-4 gap-2">

@@ -10,7 +10,15 @@ const exerciseImages: Record<string, StaticImageData> = {
   "Deadlift": deadlift,
 };
 
-export function ExerciseImage({ name, className }: { name: string; className: string }) {
+export function ExerciseImage({
+  name,
+  className,
+  sizes = "(min-width: 640px) 540px, 100vw",
+}: {
+  name: string;
+  className: string;
+  sizes?: string;
+}) {
   const image = exerciseImages[name];
   if (!image) return null;
   return (
@@ -20,8 +28,8 @@ export function ExerciseImage({ name, className }: { name: string; className: st
       quality={90}
       placeholder="blur"
       loading="eager"
-      sizes="(min-width: 640px) 540px, 100vw"
-      className={`aspect-[16/10] w-full object-cover ${className}`}
+      sizes={sizes}
+      className={`w-full object-cover ${className}`}
     />
   );
 }

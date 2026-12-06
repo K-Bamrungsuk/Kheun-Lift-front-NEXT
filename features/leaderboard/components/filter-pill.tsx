@@ -24,6 +24,11 @@ const styles = {
     on: "bg-surface-high font-semibold text-accent shadow-sm shadow-black/30",
     off: "text-muted hover:text-foreground",
   },
+  picture: {
+    base: "flex flex-col items-center gap-1.5 rounded-xl border p-1 pb-2 text-center sm:p-1.5 text-sm leading-tight",
+    on: "border-accent bg-accent/10 font-semibold text-accent",
+    off: "border-border bg-surface-low text-muted hover:border-accent/40 hover:text-foreground [&_img]:opacity-60 hover:[&_img]:opacity-100",
+  },
   chip: {
     base: "flex min-h-11 shrink-0 items-center justify-center rounded-lg border px-3 text-sm tabular-nums",
     on: "border-accent/25 bg-accent/10 text-accent",
@@ -34,15 +39,15 @@ const styles = {
 export function Pill({
   query,
   active,
-  segment = false,
+  variant = "chip",
   children,
 }: {
   query: Query;
   active: boolean;
-  segment?: boolean;
+  variant?: keyof typeof styles;
   children: React.ReactNode;
 }) {
-  const style = styles[segment ? "segment" : "chip"];
+  const style = styles[variant];
   const close = useCloseModal();
   return (
     <Link

@@ -45,7 +45,7 @@ export function LeaderboardPreview({ board }: { board: RandomLeaderboard }) {
           </span>
         ))}
       </div>
-      <ExerciseImage name={first.exercise.name} className="mt-4 rounded-lg" />
+      <ExerciseImage name={first.exercise.name} className="mt-4 aspect-[16/10] rounded-lg" />
       <ol className="mt-2 divide-y divide-border">
         {board.leaderboards.map((entry) => (
           <li key={entry.id} className="flex items-center gap-3 py-2.5">
