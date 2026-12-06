@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CloseModal } from "@/hooks/use-close-modal";
 import { Icon } from "./icon";
 
@@ -52,7 +53,7 @@ export function Dialog({
     return () => dialog.close();
   }, []);
 
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       aria-labelledby={labelledBy}
@@ -78,6 +79,7 @@ export function Dialog({
         </button>
       </div>
       <CloseModal value={onClose}>{children}</CloseModal>
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }
