@@ -29,6 +29,8 @@ export default async function LeaderboardPage({
       me,
     );
   const classLabel = classes.find((item) => String(item.id) === weightClass)?.name;
+  const isOwnBoard =
+    me.gender === gender && String(me.weightClass?.id) === weightClass;
 
   return (
     <>
@@ -60,7 +62,11 @@ export default async function LeaderboardPage({
             </p>
           )}
         </div>
-        <MyRank entries={entries} meId={me.id} />
+        <MyRank
+          entries={entries}
+          meId={me.id}
+          isOwnBoard={isOwnBoard}
+        />
         {entries.length === 0 ? (
           <p className="rounded-xl bg-surface p-5 text-sm text-muted">
             No verified lifts yet for this exercise and class.

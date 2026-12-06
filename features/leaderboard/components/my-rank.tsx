@@ -5,12 +5,14 @@ import { LiftValue } from "@/features/lifts/components/lift-value";
 export function MyRank({
   entries,
   meId,
+  isOwnBoard,
 }: {
   entries: LeaderboardEntry[];
   meId: number;
+  isOwnBoard: boolean;
 }) {
   const index = entries.findIndex((entry) => entry.userId === meId);
-  if (index === -1) return null;
+  if (index === -1 && !isOwnBoard) return null;
   const mine = entries[index];
   const above = entries[index - 1];
 
@@ -19,24 +21,49 @@ export function MyRank({
       <div>
         <p className="text-[10px] uppercase tracking-widest text-muted">Your rank</p>
         <p className="mt-1.5 text-3xl font-semibold leading-none tabular-nums text-accent">
-          {mine.rank}{" "}
-          <span className="text-sm font-normal text-muted">of {entries.length}</span>
+          {mine ? mine.rank : <None />}
+          {(mine || entries.length > 0) && (
+            <>
+              {" "}
+              <span className="text-sm font-normal text-muted">of {entries.length}</span>
+            </>
+          )}
         </p>
       </div>
       <div className="text-right sm:order-last">
         <p className="text-[10px] uppercase tracking-widest text-muted">Your best</p>
         <p className="mt-2 text-lg font-semibold">
-          <LiftValue lift={mine} />
+          {mine ? <LiftValue lift={mine} /> : <None />}
         </p>
       </div>
       <div className="col-span-2 border-t border-border pt-4 sm:col-span-1 sm:flex sm:flex-col sm:justify-center sm:self-stretch sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
-        {above ? (
-          <PassHint above={above} />
-        ) : (
+        {!mine && <NotRankedHint />}
+        {mine && above && <PassHint above={above} />}
+        {mine && !above && (
           <p className="font-display text-2xl leading-tight tracking-wide text-accent">None stand above you</p>
         )}
       </div>
     </div>
+  );
+}
+
+function None() {
+  return (
+    <>
+      <span aria-hidden="true" className="text-muted">–</span>
+      <span className="sr-only">none</span>
+    </>
+  );
+}
+
+function NotRankedHint() {
+  return (
+    <>
+      <p className="font-display text-2xl leading-tight tracking-wide text-accent">Not ranked yet</p>
+      <p className="mt-1 text-sm text-muted">
+        Log a lift with a video. Once it&apos;s verified, you&apos;re on the board.
+      </p>
+    </>
   );
 }
 
