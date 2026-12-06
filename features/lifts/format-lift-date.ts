@@ -6,3 +6,10 @@ export const formatLiftDate = (iso: string) =>
     year: "numeric",
     timeZone: "Asia/Bangkok",
   });
+
+export const formatLiftTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Bangkok",
+  });
