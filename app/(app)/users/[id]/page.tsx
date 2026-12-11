@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUserLifts } from "@/features/lifts/api-server";
-import { LiftHistory } from "@/features/lifts/components/lift-history";
+import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe, getUser } from "@/features/users/api-server";
 import { AthleteCard } from "@/features/users/components/athlete-card";
@@ -21,7 +21,7 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
       <AthleteCard user={user} label="Athlete profile" heading="h1" />
       <div className="min-w-0 space-y-6">
         <PersonalRecords lifts={lifts} />
-        <LiftHistory lifts={lifts} isOwner={false} empty="No verified lifts yet." />
+        <LiftLedger lifts={lifts} isOwner={false} empty="No verified lifts yet." />
       </div>
     </div>
   );

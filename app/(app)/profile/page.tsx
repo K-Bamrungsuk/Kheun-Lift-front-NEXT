@@ -5,7 +5,7 @@ import { ModalButton } from "@/components/ui/modal";
 import { Panel } from "@/components/ui/panel";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getMyLifts } from "@/features/lifts/api-server";
-import { LiftHistory } from "@/features/lifts/components/lift-history";
+import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe } from "@/features/users/api-server";
 import { AthleteCard } from "@/features/users/components/athlete-card";
@@ -65,7 +65,7 @@ export default async function ProfilePage() {
         />
         <div className="min-w-0 space-y-6">
           <PersonalRecords lifts={lifts} />
-          <LiftHistory lifts={lifts} isOwner />
+          <LiftLedger lifts={lifts} isOwner />
         </div>
       </div>
       <section aria-labelledby="account-title">

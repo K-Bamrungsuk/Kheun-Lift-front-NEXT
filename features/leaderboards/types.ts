@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { liftRecordSchema } from "@/features/lifts/types";
+import { liftSchema } from "@/features/lifts/types";
 import { userSchema, weightClassSchema } from "@/features/users/types";
 
-export const leaderboardEntrySchema = liftRecordSchema.extend({
+export const leaderboardEntrySchema = liftSchema.extend({
   rank: z.number(),
   user: userSchema.pick({ id: true, username: true, profileImage: true }),
 });

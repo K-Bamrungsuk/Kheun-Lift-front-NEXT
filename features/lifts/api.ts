@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { clientFetch } from "@/lib/api";
-import { liftRecordSchema, type CreateLiftInput } from "./types";
+import { liftSchema, type CreateLiftInput } from "./types";
 
 export const createLift = (body: CreateLiftInput) =>
   clientFetch("/lifts", z.unknown(), {
@@ -9,7 +9,7 @@ export const createLift = (body: CreateLiftInput) =>
   });
 
 export const updateLiftCaption = (id: number, caption: string) =>
-  clientFetch(`/lifts/${id}`, liftRecordSchema, {
+  clientFetch(`/lifts/${id}`, liftSchema, {
     method: "PATCH",
     body: JSON.stringify({ caption }),
   });

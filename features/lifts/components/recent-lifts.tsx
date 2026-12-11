@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { formatLiftDateTime } from "../format-lift-date";
-import type { LiftRecord } from "../types";
+import type { Lift } from "../types";
 import { LiftDetail } from "./lift-detail";
 import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftValue } from "./lift-value";
 
-export function RecentLifts({ lifts }: { lifts: LiftRecord[] }) {
+export function RecentLifts({ lifts }: { lifts: Lift[] }) {
   return (
     <section aria-labelledby="recent-lifts-title" className="rounded-[20px] bg-surface p-5 lg:p-6">
       <div className="flex items-center justify-between gap-3">
@@ -15,7 +15,7 @@ export function RecentLifts({ lifts }: { lifts: LiftRecord[] }) {
           Recent lifts
         </h2>
         <Link
-          href="/profile#recent-activity"
+          href="/profile#lift-ledger"
           className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"
         >
           All lifts
@@ -37,7 +37,7 @@ export function RecentLifts({ lifts }: { lifts: LiftRecord[] }) {
   );
 }
 
-function RecentLift({ lift }: { lift: LiftRecord }) {
+function RecentLift({ lift }: { lift: Lift }) {
   return (
     <ModalButton
       label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}

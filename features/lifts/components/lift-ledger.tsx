@@ -1,28 +1,28 @@
 import { ModalButton } from "@/components/ui/modal";
 import { formatLiftDate } from "../format-lift-date";
-import type { LiftRecord } from "../types";
+import type { Lift } from "../types";
 import { LiftDetail } from "./lift-detail";
 import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftValue } from "./lift-value";
 
-export function LiftHistory({
+export function LiftLedger({
   lifts,
   isOwner,
   empty = "No lifts yet. Log your first one.",
 }: {
-  lifts: LiftRecord[];
+  lifts: Lift[];
   isOwner: boolean;
   empty?: string;
 }) {
   return (
     <section
-      id="recent-activity"
-      aria-labelledby="activity-title"
+      id="lift-ledger"
+      aria-labelledby="lift-ledger-title"
       className="space-y-3"
     >
       <div className="flex items-center justify-between gap-3">
         <h2
-          id="activity-title"
+          id="lift-ledger-title"
           className="text-xs font-semibold uppercase tracking-widest text-muted"
         >
           Lift ledger
@@ -44,7 +44,7 @@ export function LiftHistory({
   );
 }
 
-function LiftRow({ lift, isOwner }: { lift: LiftRecord; isOwner: boolean }) {
+function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
   return (
     <ModalButton
       label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}

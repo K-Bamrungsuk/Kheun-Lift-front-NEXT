@@ -1,6 +1,6 @@
-import type { Exercise, LiftRecord } from "./types";
+import type { Exercise, Lift } from "./types";
 
-export function getPersonalRecords(lifts: LiftRecord[], exercises: Exercise[]) {
+export function getPersonalRecords(lifts: Lift[], exercises: Exercise[]) {
   return exercises.map(({ id, name }) => ({
     id,
     name,

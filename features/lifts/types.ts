@@ -4,7 +4,7 @@ import { userSchema, weightClassSchema } from "@/features/users/types";
 export const liftStatusSchema = z.enum(["pending", "verified", "rejected"]);
 export type LiftStatus = z.infer<typeof liftStatusSchema>;
 
-export const liftRecordSchema = z.object({
+export const liftSchema = z.object({
   id: z.number(),
   userId: z.number(),
   exerciseId: z.number(),
@@ -21,7 +21,7 @@ export const liftRecordSchema = z.object({
   exercise: z.object({ id: z.number(), name: z.string() }),
   weightClass: weightClassSchema.pick({ id: true, name: true, gender: true }),
 });
-export type LiftRecord = z.infer<typeof liftRecordSchema>;
+export type Lift = z.infer<typeof liftSchema>;
 
 export const exerciseSchema = z.object({
   id: z.number(),

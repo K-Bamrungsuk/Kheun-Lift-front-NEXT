@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { getPersonalRecords } from "./get-personal-records";
-import type { Exercise, LiftRecord, LiftStatus } from "./types";
+import type { Exercise, Lift, LiftStatus } from "./types";
 
 const exercises: Exercise[] = [
   { id: 1, name: "Squat", description: null },
@@ -11,7 +11,7 @@ const exercises: Exercise[] = [
 const exerciseIds = Object.fromEntries(exercises.map(({ id, name }) => [name, id]));
 
 let nextId = 1;
-const lift = (name: string, weight: number, reps: number, status: LiftStatus = "verified"): LiftRecord => ({
+const lift = (name: string, weight: number, reps: number, status: LiftStatus = "verified"): Lift => ({
   id: nextId++,
   userId: 1,
   exerciseId: exerciseIds[name],
@@ -29,7 +29,7 @@ const lift = (name: string, weight: number, reps: number, status: LiftStatus = "
   weightClass: { id: 1, name: "83", gender: "male" },
 });
 
-const best = (lifts: LiftRecord[], name: string) =>
+const best = (lifts: Lift[], name: string) =>
   getPersonalRecords(lifts, exercises).find((record) => record.name === name)?.best;
 
 test("skips lifts that are not verified", () => {

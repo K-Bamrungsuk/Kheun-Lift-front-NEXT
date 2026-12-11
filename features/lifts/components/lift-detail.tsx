@@ -11,11 +11,11 @@ import { youtubeEmbedUrl } from "@/lib/youtube";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";
 import { formatLiftDateTime } from "../format-lift-date";
-import type { LiftRecord } from "../types";
+import type { Lift } from "../types";
 import { LiftMenu } from "./lift-menu";
 import { LiftStatusBadge } from "./lift-status-badge";
 
-export function LiftDetail({ lift, isOwner }: { lift: LiftRecord; isOwner: boolean }) {
+export function LiftDetail({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
   const router = useRouter();
   const close = useCloseModal();
   const [editing, setEditing] = useState(false);
