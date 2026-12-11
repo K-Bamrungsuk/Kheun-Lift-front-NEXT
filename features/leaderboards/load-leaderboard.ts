@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getExercises } from "@/features/lifts/api-server";
-import type { User } from "@/features/user/types";
+import type { User } from "@/features/users/types";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 import { getLeaderboard, getWeightClasses } from "./api-server";
 

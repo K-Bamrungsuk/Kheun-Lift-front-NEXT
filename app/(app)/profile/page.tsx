@@ -7,11 +7,11 @@ import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftHistory } from "@/features/lifts/components/lift-history";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
-import { getMe } from "@/features/user/api-server";
-import { AthleteCard } from "@/features/user/components/athlete-card";
-import { DeleteAccountButton } from "@/features/user/components/delete-account-button";
-import { ProfileForm } from "@/features/user/forms/profile-form";
-import { ProfilePictureForm } from "@/features/user/forms/profile-picture-form";
+import { getMe } from "@/features/users/api-server";
+import { AthleteCard } from "@/features/users/components/athlete-card";
+import { DeleteAccountButton } from "@/features/users/components/delete-account-button";
+import { ProfileForm } from "@/features/users/forms/profile-form";
+import { ProfilePictureForm } from "@/features/users/forms/profile-picture-form";
 
 export const metadata: Metadata = { title: "Profile | Kheun Lift" };
 

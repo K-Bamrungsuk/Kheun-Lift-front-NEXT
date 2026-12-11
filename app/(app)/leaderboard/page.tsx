@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/ui/icon";
-import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
+import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 import {
   ExerciseTabs,
   LeaderboardFilters,
-} from "@/features/leaderboard/components/leaderboard-filters";
-import { LeaderboardTable } from "@/features/leaderboard/components/leaderboard-table";
-import { MyRank } from "@/features/leaderboard/components/my-rank";
-import { loadLeaderboard } from "@/features/leaderboard/load-leaderboard";
-import { getMe } from "@/features/user/api-server";
+} from "@/features/leaderboards/components/leaderboard-filters";
+import { LeaderboardTable } from "@/features/leaderboards/components/leaderboard-table";
+import { MyRank } from "@/features/leaderboards/components/my-rank";
+import { loadLeaderboard } from "@/features/leaderboards/load-leaderboard";
+import { getMe } from "@/features/users/api-server";
 
 export const metadata: Metadata = { title: "Leaderboard | Kheun Lift" };
 

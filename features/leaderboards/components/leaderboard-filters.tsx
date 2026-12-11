@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import type { Exercise } from "@/features/lifts/types";
-import { genderSchema, type WeightClass } from "@/features/user/types";
+import { genderSchema, type WeightClass } from "@/features/users/types";
 import { ExerciseImage } from "./exercise-image";
 import { FilterPill, Pill } from "./filter-pill";
 

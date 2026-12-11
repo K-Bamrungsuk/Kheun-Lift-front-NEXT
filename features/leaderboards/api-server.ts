@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { serverFetch } from "@/lib/api-server";
 import { byExerciseOrder } from "@/features/lifts/exercise-order";
-import { weightClassSchema } from "@/features/user/types";
+import { weightClassSchema } from "@/features/users/types";
 import { leaderboardEntrySchema, standingSchema } from "./types";
 
 // weightClassId and gender come straight from the URL, and Go validates them with a 400 or 404 answer.

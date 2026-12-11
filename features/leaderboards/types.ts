@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { liftRecordSchema } from "@/features/lifts/types";
-import { userSchema, weightClassSchema } from "@/features/user/types";
+import { userSchema, weightClassSchema } from "@/features/users/types";
 
 export const leaderboardEntrySchema = liftRecordSchema.extend({
   rank: z.number(),

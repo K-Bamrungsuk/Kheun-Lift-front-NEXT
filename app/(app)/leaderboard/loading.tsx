@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { LeaderboardHeader } from "@/features/leaderboard/components/leaderboard-header";
+import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {

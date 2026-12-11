@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { userSchema, weightClassSchema } from "@/features/user/types";
+import { userSchema, weightClassSchema } from "@/features/users/types";
 
 export const liftStatusSchema = z.enum(["pending", "verified", "rejected"]);
 export type LiftStatus = z.infer<typeof liftStatusSchema>;

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getMe } from "@/features/user/api-server";
-import { CompleteProfileNotice } from "@/features/user/components/complete-profile-notice";
-import { isProfileComplete } from "@/features/user/is-profile-complete";
+import { getMe } from "@/features/users/api-server";
+import { CompleteProfileNotice } from "@/features/users/components/complete-profile-notice";
+import { isProfileComplete } from "@/features/users/is-profile-complete";
 
 export default function DashboardLayout({
   children,

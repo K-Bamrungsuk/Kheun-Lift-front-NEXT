@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { Panel } from "@/components/ui/panel";
-import { getMe } from "@/features/user/api-server";
-import { isProfileComplete } from "@/features/user/is-profile-complete";
+import { getMe } from "@/features/users/api-server";
+import { isProfileComplete } from "@/features/users/is-profile-complete";
 import { getExercises } from "../api-server";
 import { LogLiftForm } from "../forms/log-lift-form";
 

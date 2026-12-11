@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "@/app/icon.png";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
-import type { User } from "@/features/user/types";
+import type { User } from "@/features/users/types";
 import { DesktopNav, MobileNav } from "./app-navigation";
 import { UserMenu } from "./user-menu";
 

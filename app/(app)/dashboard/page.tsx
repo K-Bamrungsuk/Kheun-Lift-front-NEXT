@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { getMyStandings } from "@/features/leaderboard/api-server";
-import { NextTarget } from "@/features/leaderboard/components/next-target";
-import { StandingList } from "@/features/leaderboard/components/standing-list";
+import { getMyStandings } from "@/features/leaderboards/api-server";
+import { NextTarget } from "@/features/leaderboards/components/next-target";
+import { StandingList } from "@/features/leaderboards/components/standing-list";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftReviewNotice } from "@/features/lifts/components/lift-review-notice";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import { RecentLifts } from "@/features/lifts/components/recent-lifts";
-import { getMe } from "@/features/user/api-server";
-import type { WeightClass } from "@/features/user/types";
+import { getMe } from "@/features/users/api-server";
+import type { WeightClass } from "@/features/users/types";
 
 export const metadata: Metadata = { title: "Dashboard | Kheun Lift" };
 

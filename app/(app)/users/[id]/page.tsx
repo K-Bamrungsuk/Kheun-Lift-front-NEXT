@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { getUserLifts } from "@/features/lifts/api-server";
 import { LiftHistory } from "@/features/lifts/components/lift-history";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
-import { getMe, getUser } from "@/features/user/api-server";
-import { AthleteCard } from "@/features/user/components/athlete-card";
+import { getMe, getUser } from "@/features/users/api-server";
+import { AthleteCard } from "@/features/users/components/athlete-card";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 
 export const metadata: Metadata = { title: "Athlete | Kheun Lift" };
