@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { formatLiftDate } from "../format-lift-date";
 import type { LiftRecord } from "../types";
@@ -10,14 +8,10 @@ import { LiftValue } from "./lift-value";
 export function LiftHistory({
   lifts,
   isOwner,
-  title = "Lift ledger",
-  viewAllHref,
   empty = "No lifts yet. Log your first one.",
 }: {
   lifts: LiftRecord[];
   isOwner: boolean;
-  title?: string;
-  viewAllHref?: string;
   empty?: string;
 }) {
   return (
@@ -31,21 +25,11 @@ export function LiftHistory({
           id="activity-title"
           className="text-xs font-semibold uppercase tracking-widest text-muted"
         >
-          {title}
+          Lift ledger
         </h2>
-        {viewAllHref ? (
-          <Link
-            href={viewAllHref}
-            className="-my-2 inline-flex items-center gap-1 py-2 text-xs text-accent transition-colors hover:text-foreground"
-          >
-            View all
-            <Icon name="arrowRight" className="size-3.5" />
-          </Link>
-        ) : (
-          <span className="text-xs text-muted tabular-nums">
-            {lifts.length} {lifts.length === 1 ? "entry" : "entries"}
-          </span>
-        )}
+        <span className="text-xs text-muted tabular-nums">
+          {lifts.length} {lifts.length === 1 ? "entry" : "entries"}
+        </span>
       </div>
       {lifts.length === 0 ? (
         <p className="rounded-xl bg-surface p-5 text-sm text-muted">{empty}</p>

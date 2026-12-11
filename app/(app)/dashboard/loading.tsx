@@ -4,15 +4,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Loading() {
   return (
     <div role="status" aria-label="Loading dashboard" className="space-y-6">
-      <header>
-        <Skeleton className="h-9 w-64 md:h-10" />
-      </header>
-      <div className="grid grid-cols-3 gap-2.5">
-        <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
-        <Skeleton className="h-28" />
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-2.5">
+          <Skeleton className="h-9 w-64 md:h-10" />
+          <Skeleton className="h-9 w-44 rounded-full" />
+        </div>
+        <Skeleton className="h-11 w-52 rounded-full" />
       </div>
-      <Skeleton className="h-72" />
+      <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
+        <Skeleton className="h-[34rem] rounded-[20px] lg:row-span-2 lg:h-auto" />
+        <Skeleton className="h-72 rounded-[20px]" />
+        <Skeleton className="h-72 rounded-[20px]" />
+      </div>
     </div>
   );
 }

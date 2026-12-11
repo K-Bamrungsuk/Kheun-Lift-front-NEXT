@@ -8,7 +8,7 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 ## Screens
 
 - `/login` and `/register`. Registering logs the user in right away.
-- `/dashboard` shows personal records and the last 5 lifts. New users see a notice asking for gender and
+- `/dashboard` shows your rank in your weight class for each exercise, who to pass next, and how many lifts are in review. New users see a notice asking for gender and
   body weight until they fill it in.
 - `/leaderboard` ranks verified lifts by exercise, gender and weight class.
   The URL holds the filters.
