@@ -10,6 +10,7 @@ export async function request<Schema extends z.ZodType>(
   path: string,
   schema: Schema,
   init: RequestInit = {},
+  { whole = false }: { whole?: boolean } = {},
 ): Promise<z.output<Schema>> {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   // Without NEXT_PUBLIC_API_URL every call goes to "undefined/..." and looks like a network failure.
@@ -26,7 +27,7 @@ export async function request<Schema extends z.ZodType>(
     throw new ApiError(res.status, body?.message ?? "Something went wrong.");
   }
 
-  const parsed = schema.safeParse(body?.data);
+  const parsed = schema.safeParse(whole ? body : body?.data);
   if (!parsed.success) {
     console.error(path, z.prettifyError(parsed.error));
     throw new ApiError(502, "Unexpected response from the server.");

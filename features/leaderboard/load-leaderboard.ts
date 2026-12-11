@@ -27,12 +27,20 @@ export async function loadLeaderboard(
     if (classes.length > 0) weightClass = String(classes[0].id);
   }
 
-  const entriesPromise = getLeaderboard({
+  const boardPromise = getLeaderboard({
     exerciseId: exercise.id,
     weightClassId: weightClass,
     gender,
   }).catch(notFoundOnBadRequest);
 
-  const [classes, entries] = await Promise.all([classesPromise, entriesPromise]);
-  return { exercises, exercise, gender, classes, weightClass, entries };
+  const [classes, board] = await Promise.all([classesPromise, boardPromise]);
+  return {
+    exercises,
+    exercise,
+    gender,
+    classes,
+    weightClass,
+    entries: board.data,
+    standing: board.myStanding,
+  };
 }

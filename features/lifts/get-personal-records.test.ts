@@ -17,6 +17,7 @@ const lift = (name: string, weight: number, reps: number, status: LiftStatus = "
   exerciseId: exerciseIds[name],
   weightClassId: 1,
   weight,
+  bodyWeight: null,
   reps,
   caption: null,
   videoUrl: null,

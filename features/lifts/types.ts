@@ -10,6 +10,7 @@ export const liftRecordSchema = z.object({
   exerciseId: z.number(),
   weightClassId: z.number(),
   weight: z.number(),
+  bodyWeight: z.number().nullable(),
   reps: z.number(),
   caption: z.string().nullable(),
   videoUrl: z.string().nullable(),

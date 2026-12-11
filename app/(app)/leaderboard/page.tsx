@@ -19,7 +19,7 @@ export default async function LeaderboardPage({
   searchParams,
 }: PageProps<"/leaderboard">) {
   const [params, me] = await Promise.all([searchParams, getMe()]);
-  const { exercises, exercise, gender, classes, weightClass, entries } =
+  const { exercises, exercise, gender, classes, weightClass, entries, standing } =
     await loadLeaderboard(
       {
         exercise: first(params.exercise),
@@ -50,23 +50,19 @@ export default async function LeaderboardPage({
             weightClass={weightClass}
             classLabel={classLabel}
           />
-          {entries.length > 0 && (
+          {standing.total > 0 && (
             <p className="flex min-h-11 items-center gap-2 rounded-full bg-surface-low/50 px-4 text-sm text-muted">
               <Icon name="users" className="size-5 text-accent" />
               <span>
                 <span className="font-semibold tabular-nums text-accent">
-                  {entries.length}
+                  {standing.total}
                 </span>{" "}
                 lifters
               </span>
             </p>
           )}
         </div>
-        <MyRank
-          entries={entries}
-          meId={me.id}
-          isOwnBoard={isOwnBoard}
-        />
+        <MyRank standing={standing} isOwnBoard={isOwnBoard} />
         {entries.length === 0 ? (
           <p className="rounded-xl bg-surface p-5 text-sm text-muted">
             No verified lifts yet for this exercise and class.
