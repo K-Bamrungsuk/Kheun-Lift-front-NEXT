@@ -41,7 +41,7 @@ export type PublicUser = z.infer<typeof publicUserSchema>;
 // Only the profile page has dateOfBirth, because GET /users/:id leaves it out.
 export type AthleteUser = PublicUser & Partial<Pick<User, "dateOfBirth">>;
 
-export type UserUpdate = {
+export type UpdateUserRequest = {
   username?: string;
   gender?: z.infer<typeof genderSchema>;
   bodyWeight?: number;

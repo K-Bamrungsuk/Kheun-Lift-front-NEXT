@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { clientFetch } from "@/lib/api";
-import type { UserUpdate } from "./types";
+import type { UpdateUserRequest } from "./types";
 
-export const updateMe = (body: UserUpdate) =>
+export const updateMe = (body: UpdateUserRequest) =>
   clientFetch("/users/me", z.unknown(), {
     method: "PATCH",
     body: JSON.stringify(body),
