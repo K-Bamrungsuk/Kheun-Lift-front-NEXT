@@ -112,7 +112,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
       />
       <div>
         <label htmlFor={`${uid}caption`} className="text-sm text-muted">
-          Notes &amp; context
+          Caption
         </label>
         <textarea
           id={`${uid}caption`}

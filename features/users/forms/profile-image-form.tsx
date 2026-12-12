@@ -18,7 +18,7 @@ const primaryClass = `${buttonClass} bg-accent font-semibold text-background`;
 const secondaryClass = `${buttonClass} border border-border text-sm transition-colors`;
 
 // Upload closes the modal but Remove keeps it open, so the user sees the blank avatar.
-export function ProfilePictureForm({ user }: { user: User }) {
+export function ProfileImageForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
   const hintId = useId();
@@ -69,7 +69,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
     <div className="text-center">
       <Avatar
         src={picked?.url ?? user.profileImage}
-        alt={picked ? "Selected picture preview" : `${user.username} profile picture`}
+        alt={picked ? "Selected image preview" : `${user.username} profile image`}
         className={`mx-auto block size-28 transition-opacity ${pending ? "opacity-40" : ""}`}
       />
       <p id={hintId} className="mt-3 text-xs text-muted">
@@ -113,7 +113,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
                 aria-describedby={hintId}
                 className="sr-only"
               />
-              Choose picture
+              Choose image
             </label>
             {user.profileImage && (
               <button
@@ -122,7 +122,7 @@ export function ProfilePictureForm({ user }: { user: User }) {
                 disabled={pending}
                 className={`${secondaryClass} text-danger hover:bg-danger/10`}
               >
-                {pending ? <SpinnerIcon label="Removing" /> : "Remove picture"}
+                {pending ? <SpinnerIcon label="Removing" /> : "Remove image"}
               </button>
             )}
           </>

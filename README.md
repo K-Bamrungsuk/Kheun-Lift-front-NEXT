@@ -15,7 +15,7 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `/profile` shows details, records and the lift ledger, with log out and
   delete account buttons. Log out is also in the account menu in the header.
 - `/users/[id]` shows another athlete's verified lifts.
-- Log lift, edit profile, profile picture and lift detail open as modals
+- Log lift, edit profile, profile image and lift detail open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh
   closes them.
 

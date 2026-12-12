@@ -11,7 +11,7 @@ import { getMe } from "@/features/users/api-server";
 import { AthleteCard } from "@/features/users/components/athlete-card";
 import { DeleteAccountButton } from "@/features/users/components/delete-account-button";
 import { ProfileForm } from "@/features/users/forms/profile-form";
-import { ProfilePictureForm } from "@/features/users/forms/profile-picture-form";
+import { ProfileImageForm } from "@/features/users/forms/profile-image-form";
 
 export const metadata: Metadata = { title: "Profile | Kheun Lift" };
 
@@ -45,8 +45,8 @@ export default async function ProfilePage() {
           }
           avatar={
             <ModalButton
-              label="Change profile picture"
-              labelledBy="picture-title"
+              label="Change profile image"
+              labelledBy="image-title"
               className="relative shrink-0 rounded-full"
               trigger={
                 <>
@@ -57,8 +57,8 @@ export default async function ProfilePage() {
                 </>
               }
             >
-              <Panel id="picture-title" title="Profile picture">
-                <ProfilePictureForm user={user} />
+              <Panel id="image-title" title="Profile image">
+                <ProfileImageForm user={user} />
               </Panel>
             </ModalButton>
           }
