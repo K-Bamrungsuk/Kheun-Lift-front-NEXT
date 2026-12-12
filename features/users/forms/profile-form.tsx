@@ -7,7 +7,7 @@ import { SpinnerIcon } from "@/components/ui/spinner";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
-import { genderSchema, type UpdateMeInput, type User } from "../types";
+import { genderSchema, type UserUpdate, type User } from "../types";
 
 export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
@@ -32,7 +32,7 @@ export function ProfileForm({ user }: { user: User }) {
     const height = String(form.get("height"));
     const dateOfBirth = String(form.get("dateOfBirth"));
 
-    const changes: UpdateMeInput = {};
+    const changes: UserUpdate = {};
     if (username !== saved.username) changes.username = username;
     if (gender && gender !== saved.gender) changes.gender = gender;
     if (bodyWeight !== saved.bodyWeight) changes.bodyWeight = Number(bodyWeight);

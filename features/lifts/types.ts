@@ -30,7 +30,7 @@ export const exerciseSchema = z.object({
 });
 export type Exercise = z.infer<typeof exerciseSchema>;
 
-export type CreateLiftInput = {
+export type CreateLiftRequest = {
   exerciseId: number;
   weight: number;
   reps: number;

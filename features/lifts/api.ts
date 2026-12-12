@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { clientFetch } from "@/lib/api";
-import { liftSchema, type CreateLiftInput } from "./types";
+import { liftSchema, type CreateLiftRequest } from "./types";
 
-export const createLift = (body: CreateLiftInput) =>
+export const createLift = (body: CreateLiftRequest) =>
   clientFetch("/lifts", z.unknown(), {
     method: "POST",
     body: JSON.stringify(body),
