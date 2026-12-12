@@ -1,29 +1,29 @@
 import { Avatar } from "@/components/ui/avatar";
 import { Icon } from "@/components/ui/icon";
-import type { AthleteUser } from "../types";
-import { AthleteStats } from "./athlete-stats";
+import type { UserProfile } from "../types";
+import { UserStats } from "./user-stats";
 
-export function AthleteCard({
+export function UserCard({
   user,
   label,
   avatar,
   action,
   heading: Heading = "h2",
 }: {
-  user: AthleteUser;
+  user: UserProfile;
   label: string;
   avatar?: React.ReactNode;
   action?: React.ReactNode;
   heading?: "h1" | "h2";
 }) {
   return (
-    <section aria-labelledby="athlete-title" className="relative rounded-xl bg-surface p-5 md:p-6">
+    <section aria-labelledby="user-title" className="relative rounded-xl bg-surface p-5 md:p-6">
       {action}
       <div className={`flex items-center gap-4 ${action ? "pr-10" : ""}`}>
         {avatar ?? <Avatar src={user.profileImage} alt="" className="size-16" />}
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-widest text-muted">{label}</p>
-          <Heading id="athlete-title" className="mt-1 truncate text-xl font-semibold">
+          <Heading id="user-title" className="mt-1 truncate text-xl font-semibold">
             {user.username}
           </Heading>
           {user.weightClass && (
@@ -36,7 +36,7 @@ export function AthleteCard({
         </div>
       </div>
       <div className="mt-6">
-        <AthleteStats user={user} />
+        <UserStats user={user} />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ export default function Loading() {
   return (
     <div
       role="status"
-      aria-label="Loading athlete"
+      aria-label="Loading lifter"
       className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]"
     >
       <Skeleton className="h-80" />

@@ -8,7 +8,7 @@ import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe } from "@/features/users/api-server";
-import { AthleteCard } from "@/features/users/components/athlete-card";
+import { UserCard } from "@/features/users/components/user-card";
 import { DeleteAccountButton } from "@/features/users/components/delete-account-button";
 import { ProfileForm } from "@/features/users/forms/profile-form";
 import { ProfileImageForm } from "@/features/users/forms/profile-image-form";
@@ -28,9 +28,9 @@ export default async function ProfilePage() {
         </p>
       </header>
       <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
-        <AthleteCard
+        <UserCard
           user={user}
-          label="Athlete profile"
+          label="Lifter profile"
           action={
             <ModalButton
               label="Edit profile"

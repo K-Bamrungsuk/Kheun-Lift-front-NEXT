@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
-import type { AthleteUser } from "../types";
+import type { UserProfile } from "../types";
 
-export function AthleteStats({ user }: { user: AthleteUser }) {
+export function UserStats({ user }: { user: UserProfile }) {
   // UTC because Go stores birthdays at UTC midnight; local time would show the day before in some zones.
   const born = user.dateOfBirth
     ? new Date(user.dateOfBirth).toLocaleDateString("en-GB", {

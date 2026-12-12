@@ -57,7 +57,7 @@ export default async function LeaderboardPage({
                 <span className="font-semibold tabular-nums text-accent">
                   {standing.total}
                 </span>{" "}
-                lifters
+                {standing.total === 1 ? "lifter" : "lifters"}
               </span>
             </p>
           )}
@@ -80,7 +80,7 @@ export default async function LeaderboardPage({
             className="mt-0.5 size-5 shrink-0 text-accent"
           />
           <p>
-            Only verified lifts are ranked. Each athlete appears once, with
+            Only verified lifts are ranked. Each lifter appears once, with
             their best lift.
           </p>
         </aside>

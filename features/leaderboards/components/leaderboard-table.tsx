@@ -27,7 +27,7 @@ export function LeaderboardTable({
               Rank
             </th>
             <th scope="col" className="px-3 py-4 font-medium md:px-5">
-              Athlete
+              Lifter
             </th>
             <th scope="col" className="hidden px-3 py-4 text-right font-medium sm:table-cell md:px-5">
               Logged
