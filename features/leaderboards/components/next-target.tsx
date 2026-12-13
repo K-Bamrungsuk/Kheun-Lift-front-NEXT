@@ -17,8 +17,8 @@ export function NextTarget({
   standings: Standing[];
   logLift: React.ReactNode;
 }) {
-  const [index, setIndex] = useState(() => closestIndex(standings));
-  const standing = standings[index];
+  const [position, setPosition] = useState(() => closestIndex(standings));
+  const standing = standingAt(standings, position);
 
   return (
     <section
@@ -26,60 +26,92 @@ export function NextTarget({
       className="flex flex-col overflow-hidden rounded-[20px] border border-accent/30 bg-surface lg:row-span-2"
     >
       <div className="relative min-h-56 flex-1">
-        <ExerciseImage
-          name={standing.exercise.name}
-          sizes="(min-width: 1024px) 680px, 100vw"
-          className="absolute inset-0 h-full"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-surface" />
         <div
-          role="group"
-          aria-label="Lift"
-          className="absolute top-4 left-4 flex gap-1 rounded-full bg-background/75 p-1 backdrop-blur"
+          className="absolute inset-0 transition-transform duration-500 ease-out motion-reduce:transition-none"
+          style={{ transform: `translateX(${position * -100}%)` }}
         >
-          {standings.map((item, i) => (
-            <button
-              key={item.exerciseId}
-              type="button"
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-              className="min-h-9 rounded-full px-3.5 text-[13px] text-muted transition-colors hover:text-foreground aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-background"
-            >
-              {item.exercise.name}
-            </button>
+          {[position - 2, position - 1, position, position + 1, position + 2].map((slot) => (
+            <div key={slot} className="absolute inset-y-0 w-full" style={{ left: `${slot * 100}%` }}>
+              <ExerciseImage
+                name={standingAt(standings, slot).exercise.name}
+                sizes="(min-width: 1024px) 680px, 100vw"
+                className="h-full"
+              />
+            </div>
           ))}
         </div>
+        <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-surface" />
+        <ArrowButton
+          label={`Show ${standingAt(standings, position - 1).exercise.name}`}
+          className="left-4"
+          iconClassName="rotate-90"
+          onClick={() => setPosition(position - 1)}
+        />
+        <ArrowButton
+          label={`Show ${standingAt(standings, position + 1).exercise.name}`}
+          className="right-4"
+          iconClassName="-rotate-90"
+          onClick={() => setPosition(position + 1)}
+        />
       </div>
 
       <div aria-live="polite" className="relative -mt-8 grid gap-5 px-6 pb-6 lg:px-8 lg:pb-8">
         <TargetBody standing={standing} />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          {standing.me && standing.above && <PassChips target={standing.above} />}
-          <div className="ml-auto flex gap-2">
-            <Link
-              href={boardHref(standing)}
-              className="flex min-h-11 items-center gap-2 rounded-xl bg-surface-high px-4 text-sm font-semibold transition-colors hover:text-accent"
-            >
-              Board
-              <Icon name="arrowUpRight" className="size-4" />
-            </Link>
-            <ModalButton
-              label="Log lift"
-              labelledBy="attempt-title"
-              className="flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
-              trigger={
-                <>
-                  <Icon name="plus" className="size-5" />
-                  Log lift
-                </>
-              }
-            >
-              {logLift}
-            </ModalButton>
+        {standing.me && standing.above && (
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+            Lift
+            <div className="text-foreground">
+              <PassChips target={standing.above} />
+            </div>
           </div>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <Link
+            href={boardHref(standing)}
+            className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"
+          >
+            {standing.exercise.name} leaderboard
+            <Icon name="arrowRight" className="size-4 shrink-0" />
+          </Link>
+          <ModalButton
+            label="Log lift"
+            labelledBy="attempt-title"
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
+            trigger={
+              <>
+                <Icon name="plus" className="size-4" />
+                Log lift
+              </>
+            }
+          >
+            {logLift}
+          </ModalButton>
         </div>
       </div>
     </section>
+  );
+}
+
+function ArrowButton({
+  label,
+  className,
+  iconClassName,
+  onClick,
+}: {
+  label: string;
+  className: string;
+  iconClassName: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`absolute top-2/5 grid size-11 place-items-center rounded-full border border-border bg-background/80 transition-colors hover:border-accent hover:text-accent ${className}`}
+    >
+      <Icon name="chevronDown" className={`size-5 ${iconClassName}`} />
+    </button>
   );
 }
 
@@ -98,10 +130,7 @@ function TargetBody({ standing }: { standing: Standing }) {
   if (!me) {
     return (
       <>
-        <Heading
-          title={`Not ranked in ${exercise.name}`}
-          note={`Log a verified lift to join ${total} ${total === 1 ? "lifter" : "lifters"}.`}
-        />
+        <Heading title={exercise.name} />
         {median && <Versus left={null} right={median} rightLabel="Median" gap="to median" />}
       </>
     );
@@ -110,7 +139,7 @@ function TargetBody({ standing }: { standing: Standing }) {
   if (above) {
     return (
       <>
-        <h2 id="next-target-title" className="font-display text-3xl leading-tight text-balance lg:text-5xl">
+        <h2 id="next-target-title" className="text-center font-display text-3xl leading-tight text-balance lg:text-5xl">
           <span className="text-accent">{toPass(me, above)}</span> to pass {above.user.username}
         </h2>
         <Versus
@@ -126,7 +155,7 @@ function TargetBody({ standing }: { standing: Standing }) {
   return (
     <>
       <Heading
-        title={`You lead ${exercise.name}`}
+        title={exercise.name}
         note={below ? undefined : "You are the only ranked lifter in your class."}
       />
       {below && (
@@ -134,7 +163,7 @@ function TargetBody({ standing }: { standing: Standing }) {
           left={below}
           leftLabel={`${below.user.username} · #${below.rank}`}
           right={me}
-          rightLabel={`You · #${me.rank}`}
+          rightLabel={<You entry={me} />}
           gap={leadText(me, below)}
         />
       )}
@@ -145,10 +174,10 @@ function TargetBody({ standing }: { standing: Standing }) {
 function Heading({ title, note }: { title: string; note?: string }) {
   return (
     <div>
-      <h2 id="next-target-title" className="font-display text-3xl leading-tight text-balance lg:text-5xl">
+      <h2 id="next-target-title" className="text-center font-display text-3xl leading-tight text-balance lg:text-5xl">
         {title}
       </h2>
-      {note && <p className="mt-2 text-sm text-muted">{note}</p>}
+      {note && <p className="mt-2 text-center text-sm text-muted">{note}</p>}
     </div>
   );
 }
@@ -163,35 +192,39 @@ function Versus({
   left: LeaderboardEntry | null;
   leftLabel?: string;
   right: LeaderboardEntry;
-  rightLabel: string;
+  rightLabel: React.ReactNode;
   gap: string;
 }) {
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-surface-low px-4 py-4 sm:px-5">
+    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-2xl bg-surface-low px-3 py-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-5">
       <div className="min-w-0">
         <p className="truncate text-[13px] text-muted">
-          {leftLabel ?? (
-            <>
-              <b className="font-semibold text-accent">You</b>
-              {left && ` · #${left.rank}`}
-            </>
-          )}
+          {leftLabel ?? <You entry={left} />}
         </p>
-        <p className="text-xl font-semibold lg:text-3xl">
+        <p className="text-lg font-semibold sm:text-xl lg:text-3xl">
           {left ? <LiftValue lift={left} /> : <span className="text-muted">Not ranked</span>}
         </p>
       </div>
       <div className="flex flex-col items-center gap-1 text-center text-accent">
         <Icon name="arrowRight" className="size-5" />
-        <span className="text-[11px] uppercase tracking-wider text-muted">{gap}</span>
+        <span className="text-xs text-muted">{gap}</span>
       </div>
       <div className="min-w-0 text-right">
         <p className="truncate text-[13px] text-muted">{rightLabel}</p>
-        <p className="text-xl font-semibold lg:text-3xl">
+        <p className="text-lg font-semibold sm:text-xl lg:text-3xl">
           <LiftValue lift={right} />
         </p>
       </div>
     </div>
+  );
+}
+
+function You({ entry }: { entry: LeaderboardEntry | null }) {
+  return (
+    <>
+      <b className="font-semibold text-accent">You</b>
+      {entry && ` · #${entry.rank}`}
+    </>
   );
 }
 
@@ -206,6 +239,11 @@ function leadText(me: LeaderboardEntry, below: LeaderboardEntry) {
   const reps = me.reps - below.reps;
   if (reps === 0) return "Tied, you logged first";
   return `${reps} ${reps === 1 ? "rep" : "reps"} lead`;
+}
+
+function standingAt(standings: Standing[], position: number) {
+  const count = standings.length;
+  return standings[((position % count) + count) % count];
 }
 
 function closestIndex(standings: Standing[]) {
