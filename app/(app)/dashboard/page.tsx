@@ -3,7 +3,6 @@ import { getMyStandings } from "@/features/leaderboards/api-server";
 import { NextTarget } from "@/features/dashboard/components/next-target";
 import { StandingList } from "@/features/dashboard/components/standing-list";
 import { getMyLifts } from "@/features/lifts/api-server";
-import { LiftReviewNotice } from "@/features/dashboard/components/lift-review-notice";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getMe } from "@/features/users/api-server";
@@ -20,15 +19,12 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <header className="space-y-2.5">
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-            Welcome back, {user.username}
-          </h1>
-          {user.weightClass && <ClassPill weightClass={user.weightClass} />}
-        </header>
-        <LiftReviewNotice lifts={lifts} />
-      </div>
+      <header className="space-y-2.5">
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          Welcome back, {user.username}
+        </h1>
+        {user.weightClass && <ClassPill weightClass={user.weightClass} />}
+      </header>
       {standings.length > 0 ? (
         <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
           <NextTarget standings={standings} logLift={<LogLiftPanel />} />
