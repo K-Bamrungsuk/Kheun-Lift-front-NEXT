@@ -21,6 +21,7 @@ test("the targets are one more rep, or one plate jump at a single rep", () => {
 
 test.each([
   [{ weight: 102.5, reps: 1 }, "2.5 kg"],
+  [{ weight: 102.5, reps: 2 }, "5 kg"],
   [{ weight: 100, reps: 3 }, "2 more reps"],
   [{ weight: 100, reps: 2 }, "1 more rep"],
 ])("from 100 kg × 2, passing %o takes %s", (above, text) => {
