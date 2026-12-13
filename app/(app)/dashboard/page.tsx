@@ -6,7 +6,6 @@ import { getMyLifts } from "@/features/lifts/api-server";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getMe } from "@/features/users/api-server";
-import type { WeightClass } from "@/features/users/types";
 
 export const metadata: Metadata = { title: "Dashboard | Kheun Lift" };
 
@@ -19,11 +18,18 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <header className="space-y-2.5">
+      <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
           Welcome back, {user.username}
         </h1>
-        {user.weightClass && <ClassPill weightClass={user.weightClass} />}
+        {user.weightClass && (
+          <p className="text-sm text-muted">
+            Your class{" "}
+            <b className="font-semibold text-accent">
+              <span className="capitalize">{user.weightClass.gender}</span> · {user.weightClass.name}
+            </b>
+          </p>
+        )}
       </header>
       {standings.length > 0 ? (
         <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
@@ -35,16 +41,5 @@ export default async function DashboardPage() {
         <RecentLifts lifts={lifts.slice(0, 3)} />
       )}
     </>
-  );
-}
-
-function ClassPill({ weightClass }: { weightClass: WeightClass }) {
-  return (
-    <p className="inline-flex min-h-9 items-center gap-2 rounded-full bg-surface-low px-3.5 text-[13px] text-muted">
-      Your class
-      <b className="font-semibold text-foreground">
-        <span className="capitalize">{weightClass.gender}</span> · {weightClass.name}
-      </b>
-    </p>
   );
 }
