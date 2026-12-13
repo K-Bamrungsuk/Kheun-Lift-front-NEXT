@@ -47,7 +47,7 @@ export function RegisterForm() {
       <Field id="email" label="Email" type="email" autoComplete="email" />
       <Field
         id="password"
-        label="Password (at least 6 characters)"
+        label="Password"
         type="password"
         autoComplete="new-password"
         minLength={6}
