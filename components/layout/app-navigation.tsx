@@ -27,10 +27,10 @@ export function DesktopNav({ logLift }: { logLift: React.ReactNode }) {
       <ModalButton
         label="Log lift"
         labelledBy="attempt-title"
-        className="ml-2 flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-background transition-colors hover:bg-accent/90"
+        className="ml-2 flex min-h-10 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
         trigger={
           <>
-            <Icon name="plus" className="size-5" />
+            <Icon name="plus" className="size-4" />
             Log lift
           </>
         }
@@ -90,7 +90,7 @@ function NavItem({
 }) {
   const content = (
     <>
-      <Icon name={item.icon} className="size-5" />
+      <Icon name={item.icon} className="size-5 md:hidden lg:block" />
       <span>{item.name}</span>
     </>
   );

@@ -30,7 +30,7 @@ export function AppShell({
               <span className="block text-xs font-semibold tracking-[0.2em] text-accent">
                 KHEUN LIFT
               </span>
-              <span className="mt-0.5 block text-sm text-muted">
+              <span className="mt-0.5 block text-sm text-muted md:hidden lg:block">
                 Your strength. On record.
               </span>
             </span>
