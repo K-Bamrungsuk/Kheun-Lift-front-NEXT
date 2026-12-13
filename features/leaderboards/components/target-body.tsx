@@ -26,9 +26,12 @@ export function TargetBody({ standing }: { standing: Standing }) {
   if (above) {
     return (
       <>
-        <Heading>
-          <span className="text-accent">{toPass(me, above)}</span> to pass {above.user.username}
-        </Heading>
+        <div>
+          <p className="mb-1 text-center text-sm text-muted">{exercise.name}</p>
+          <Heading>
+            <span className="text-accent">{toPass(me, above)}</span> to pass {above.user.username}
+          </Heading>
+        </div>
         <Versus
           left={me}
           right={above}
