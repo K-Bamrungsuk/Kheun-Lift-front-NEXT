@@ -8,9 +8,9 @@ import { ExerciseImage } from "./exercise-image";
 
 export function StandingList({ standings }: { standings: Standing[] }) {
   return (
-    <section aria-labelledby="standings-title" className="rounded-[20px] bg-surface p-5 lg:p-6">
+    <section aria-labelledby="standings-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="standings-title" className="font-semibold">
+        <h2 id="standings-title" className="text-xs font-semibold uppercase tracking-widest text-muted">
           Your standings
         </h2>
         <Link
@@ -21,7 +21,7 @@ export function StandingList({ standings }: { standings: Standing[] }) {
           <Icon name="arrowRight" className="size-4" />
         </Link>
       </div>
-      <ul className="mt-2 divide-y divide-border">
+      <ul className="mt-1 grid gap-2">
         {standings.map((standing) => (
           <li key={standing.exerciseId}>
             <StandingRow standing={standing} />
@@ -38,16 +38,16 @@ function StandingRow({ standing }: { standing: Standing }) {
   return (
     <Link
       href={boardHref(standing)}
-      className="group grid min-h-18 grid-cols-[3.25rem_1fr_auto] items-center gap-3.5 py-3"
+      className="grid grid-cols-[3.25rem_1fr_auto] items-center gap-3.5 rounded-xl bg-surface p-4 transition-colors hover:bg-surface-high"
     >
       <span className="size-13 overflow-hidden rounded-xl bg-background">
         <ExerciseImage name={exercise.name} sizes="104px" className="h-full scale-125 object-[25%_60%]" />
       </span>
       <span className="min-w-0">
-        <span className="block font-display text-lg leading-tight group-hover:text-accent">
+        <span className="block font-display text-lg leading-tight">
           {exercise.name}
         </span>
-        <span className="block truncate text-[13px] text-muted">
+        <span className="block text-[13px] text-muted">
           <RowNote standing={standing} />
         </span>
       </span>
