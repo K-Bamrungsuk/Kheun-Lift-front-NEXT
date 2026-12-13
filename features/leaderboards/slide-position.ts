@@ -14,7 +14,7 @@ export function closestIndex(standings: Standing[]) {
   return best;
 }
 
-export function standingAt(standings: Standing[], position: number) {
+export function standingAt(standings: Standing[], slide: number) {
   const count = standings.length;
-  return standings[((position % count) + count) % count];
+  return standings[((slide % count) + count) % count];
 }

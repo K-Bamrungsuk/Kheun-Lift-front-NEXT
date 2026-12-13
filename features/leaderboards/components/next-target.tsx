@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { boardHref } from "../board-href";
-import { closestIndex, standingAt } from "../standing-position";
+import { closestIndex, standingAt } from "../slide-position";
 import type { Standing } from "../types";
 import { ExerciseSlider } from "./exercise-slider";
 import { PassChips } from "./my-rank";
@@ -18,24 +18,22 @@ export function NextTarget({
   standings: Standing[];
   logLift: React.ReactNode;
 }) {
-  const [position, setPosition] = useState(() => closestIndex(standings));
-  const standing = standingAt(standings, position);
+  const [slide, setSlide] = useState(() => closestIndex(standings));
+  const standing = standingAt(standings, slide);
 
   return (
     <section
       aria-labelledby="next-target-title"
       className="flex flex-col overflow-hidden rounded-[20px] border border-accent/30 bg-surface lg:row-span-2"
     >
-      <ExerciseSlider standings={standings} position={position} onMove={setPosition} />
+      <ExerciseSlider standings={standings} slide={slide} onMove={setSlide} />
 
       <div aria-live="polite" className="relative -mt-8 grid gap-5 px-6 pb-6 lg:px-8 lg:pb-8">
         <TargetBody standing={standing} />
         {standing.me && standing.above && (
-          <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-            Lift
-            <div className="text-foreground">
-              <PassChips target={standing.above} />
-            </div>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-muted">Lift</span>
+            <PassChips target={standing.above} />
           </div>
         )}
         <div className="flex items-center justify-between gap-2">

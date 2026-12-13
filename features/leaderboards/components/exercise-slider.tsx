@@ -1,27 +1,30 @@
 import { Icon } from "@/components/ui/icon";
-import { standingAt } from "../standing-position";
+import { standingAt } from "../slide-position";
 import type { Standing } from "../types";
 import { ExerciseImage } from "./exercise-image";
 
 export function ExerciseSlider({
   standings,
-  position,
+  slide,
   onMove,
 }: {
   standings: Standing[];
-  position: number;
-  onMove: (position: number) => void;
+  slide: number;
+  onMove: (slide: number) => void;
 }) {
+  const nameAt = (slot: number) => standingAt(standings, slot).exercise.name;
+
   return (
     <div className="relative min-h-56 flex-1">
       <div
         className="absolute inset-0 transition-transform duration-500 ease-out motion-reduce:transition-none"
-        style={{ transform: `translateX(${position * -100}%)` }}
+        style={{ transform: `translateX(${slide * -100}%)` }}
       >
-        {[position - 2, position - 1, position, position + 1, position + 2].map((slot) => (
+        {/* Two slides each side, so a quick second click never slides in an empty space. */}
+        {[slide - 2, slide - 1, slide, slide + 1, slide + 2].map((slot) => (
           <div key={slot} className="absolute inset-y-0 w-full" style={{ left: `${slot * 100}%` }}>
             <ExerciseImage
-              name={standingAt(standings, slot).exercise.name}
+              name={nameAt(slot)}
               sizes="(min-width: 1024px) 680px, 100vw"
               className="h-full"
             />
@@ -30,16 +33,16 @@ export function ExerciseSlider({
       </div>
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-surface" />
       <ArrowButton
-        label={`Show ${standingAt(standings, position - 1).exercise.name}`}
+        label={`Show ${nameAt(slide - 1)}`}
         className="left-4"
         iconClassName="rotate-90"
-        onClick={() => onMove(position - 1)}
+        onClick={() => onMove(slide - 1)}
       />
       <ArrowButton
-        label={`Show ${standingAt(standings, position + 1).exercise.name}`}
+        label={`Show ${nameAt(slide + 1)}`}
         className="right-4"
         iconClassName="-rotate-90"
-        onClick={() => onMove(position + 1)}
+        onClick={() => onMove(slide + 1)}
       />
     </div>
   );

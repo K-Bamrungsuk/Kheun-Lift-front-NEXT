@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { leadText, toPass } from "../pass-target";
+import { leadText, passText } from "../pass-target";
 import type { LeaderboardEntry, Standing } from "../types";
 
 export function TargetBody({ standing }: { standing: Standing }) {
@@ -18,7 +18,15 @@ export function TargetBody({ standing }: { standing: Standing }) {
     return (
       <>
         <Heading>{exercise.name}</Heading>
-        {median && <Versus left={null} right={median} rightLabel="Median" gap="to median" />}
+        {median && (
+          <Versus
+            left={null}
+            leftLabel={<You />}
+            right={median}
+            rightLabel="Median"
+            gap="to median"
+          />
+        )}
       </>
     );
   }
@@ -29,11 +37,12 @@ export function TargetBody({ standing }: { standing: Standing }) {
         <div>
           <p className="mb-1 text-center text-sm text-muted">{exercise.name}</p>
           <Heading>
-            <span className="text-accent">{toPass(me, above)}</span> to pass {above.user.username}
+            <span className="text-accent">{passText(me, above)}</span> to pass {above.user.username}
           </Heading>
         </div>
         <Versus
           left={me}
+          leftLabel={<You rank={me.rank} />}
           right={above}
           rightLabel={`${above.user.username} · #${above.rank}`}
           gap="to pass"
@@ -52,7 +61,7 @@ export function TargetBody({ standing }: { standing: Standing }) {
           left={below}
           leftLabel={`${below.user.username} · #${below.rank}`}
           right={me}
-          rightLabel={<You entry={me} />}
+          rightLabel={<You rank={me.rank} />}
           gap={leadText(me, below)}
         />
       )}
@@ -79,7 +88,7 @@ function Versus({
   gap,
 }: {
   left: LeaderboardEntry | null;
-  leftLabel?: string;
+  leftLabel: React.ReactNode;
   right: LeaderboardEntry;
   rightLabel: React.ReactNode;
   gap: string;
@@ -87,9 +96,7 @@ function Versus({
   return (
     <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-2xl bg-surface-low px-3 py-4 sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-5">
       <div className="min-w-0">
-        <p className="truncate text-[13px] text-muted">
-          {leftLabel ?? <You entry={left} />}
-        </p>
+        <p className="truncate text-[13px] text-muted">{leftLabel}</p>
         <p className="text-lg font-semibold sm:text-xl lg:text-3xl">
           {left ? <LiftValue lift={left} /> : <span className="text-muted">Not ranked</span>}
         </p>
@@ -108,11 +115,11 @@ function Versus({
   );
 }
 
-function You({ entry }: { entry: LeaderboardEntry | null }) {
+function You({ rank }: { rank?: number }) {
   return (
     <>
       <b className="font-semibold text-accent">You</b>
-      {entry && ` · #${entry.rank}`}
+      {rank && ` · #${rank}`}
     </>
   );
 }

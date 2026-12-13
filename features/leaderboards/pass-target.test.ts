@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { leadText, passTarget, toPass } from "./pass-target";
+import { leadText, passTarget, passText } from "./pass-target";
 
 // Go's order: more weight wins, then more reps; an exact tie keeps the earlier lift ahead.
 const beats = (a: { weight: number; reps: number }, b: { weight: number; reps: number }) =>
@@ -25,7 +25,7 @@ test.each([
   [{ weight: 100, reps: 3 }, "2 more reps"],
   [{ weight: 100, reps: 2 }, "1 more rep"],
 ])("from 100 kg × 2, passing %o takes %s", (above, text) => {
-  expect(toPass({ weight: 100, reps: 2 }, above)).toBe(text);
+  expect(passText({ weight: 100, reps: 2 }, above)).toBe(text);
 });
 
 test.each([
