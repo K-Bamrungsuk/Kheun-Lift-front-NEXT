@@ -1,4 +1,4 @@
-import type { Standing } from "./types";
+import type { Standing } from "@/features/leaderboards/types";
 
 export function closestIndex(standings: Standing[]) {
   let best = 0;

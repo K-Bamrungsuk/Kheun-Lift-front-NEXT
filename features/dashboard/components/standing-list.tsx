@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { bodyWeightMultiple } from "@/features/lifts/body-weight-multiple";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { boardHref } from "../board-href";
-import type { Standing } from "../types";
-import { ExerciseImage } from "./exercise-image";
+import { boardHref } from "@/features/leaderboards/board-href";
+import type { Standing } from "@/features/leaderboards/types";
+import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
 
 export function StandingList({ standings }: { standings: Standing[] }) {
   return (

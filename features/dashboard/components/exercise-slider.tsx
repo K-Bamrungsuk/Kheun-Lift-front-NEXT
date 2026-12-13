@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
+import type { Standing } from "@/features/leaderboards/types";
+import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
 import { standingAt } from "../slide-position";
-import type { Standing } from "../types";
-import { ExerciseImage } from "./exercise-image";
 
 export function ExerciseSlider({
   standings,

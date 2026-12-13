@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
-import { boardHref } from "../board-href";
+import { boardHref } from "@/features/leaderboards/board-href";
+import type { Standing } from "@/features/leaderboards/types";
+import { PassChips } from "@/features/leaderboards/components/my-rank";
 import { closestIndex, standingAt } from "../slide-position";
-import type { Standing } from "../types";
 import { ExerciseSlider } from "./exercise-slider";
-import { PassChips } from "./my-rank";
 import { TargetBody } from "./target-body";
 
 export function NextTarget({

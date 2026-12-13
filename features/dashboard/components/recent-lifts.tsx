@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
-import { formatLiftDateTime } from "../format-lift-date";
-import type { Lift } from "../types";
-import { LiftDetail } from "./lift-detail";
-import { LiftStatusBadge } from "./lift-status-badge";
-import { LiftValue } from "./lift-value";
+import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
+import type { Lift } from "@/features/lifts/types";
+import { LiftDetail } from "@/features/lifts/components/lift-detail";
+import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
+import { LiftValue } from "@/features/lifts/components/lift-value";
 
 export function RecentLifts({ lifts }: { lifts: Lift[] }) {
   return (

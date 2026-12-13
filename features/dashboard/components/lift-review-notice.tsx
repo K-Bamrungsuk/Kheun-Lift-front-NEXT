@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import type { Lift } from "../types";
+import type { Lift } from "@/features/lifts/types";
 
 export function LiftReviewNotice({ lifts }: { lifts: Lift[] }) {
   const pending = lifts.filter((lift) => lift.status === "pending").length;
