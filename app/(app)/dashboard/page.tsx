@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { getMyStandings } from "@/features/leaderboards/api-server";
-import { NextTarget } from "@/features/leaderboards/components/next-target";
-import { StandingList } from "@/features/leaderboards/components/standing-list";
+import { NextTarget } from "@/features/dashboard/components/next-target";
+import { StandingList } from "@/features/dashboard/components/standing-list";
 import { getMyLifts } from "@/features/lifts/api-server";
-import { LiftReviewNotice } from "@/features/lifts/components/lift-review-notice";
+import { LiftReviewNotice } from "@/features/dashboard/components/lift-review-notice";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
-import { RecentLifts } from "@/features/lifts/components/recent-lifts";
+import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getMe } from "@/features/users/api-server";
 import type { WeightClass } from "@/features/users/types";
 
@@ -22,7 +22,7 @@ export default async function DashboardPage() {
     <>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <header className="space-y-2.5">
-          <h1 className="text-2xl font-semibold tracking-tight md:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
             Welcome back, {user.username}
           </h1>
           {user.weightClass && <ClassPill weightClass={user.weightClass} />}
