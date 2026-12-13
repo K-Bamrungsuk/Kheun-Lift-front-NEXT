@@ -1,5 +1,6 @@
+import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
-import { formatLiftDate } from "../format-lift-date";
+import { formatLiftDateTime } from "../format-lift-date";
 import type { Lift } from "../types";
 import { LiftDetail } from "./lift-detail";
 import { LiftStatusBadge } from "./lift-status-badge";
@@ -34,41 +35,38 @@ export function LiftLedger({
       {lifts.length === 0 ? (
         <p className="rounded-xl bg-surface p-5 text-sm text-muted">{empty}</p>
       ) : (
-        <div className="grid gap-2">
+        <ul className="grid gap-2">
           {lifts.map((lift) => (
-            <LiftRow key={lift.id} lift={lift} isOwner={isOwner} />
+            <li key={lift.id}>
+              <LiftRow lift={lift} isOwner={isOwner} />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   );
 }
 
-function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
+export function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
+  // min-h-21 matches StandingRow's height so the two dashboard lists line up
   return (
     <ModalButton
       label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}
       labelledBy="lift-title"
       wide
-      className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high md:p-5"
+      className="grid min-h-21 w-full grid-cols-[1fr_auto] content-center items-center gap-x-3 gap-y-0.5 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high"
       trigger={
         <>
-          <span>
-            <span className="block font-semibold">
-              {lift.exercise.name}
-            </span>
-            <span className="mt-1 block text-xl">
-              <LiftValue lift={lift} />
-            </span>
+          <span className="text-sm font-semibold">
+            {lift.exercise.name} <span className="font-normal text-muted">·</span>{" "}
+            <LiftValue lift={lift} />
           </span>
-          <span className="flex flex-col items-end gap-2">
+          <span className="row-span-2">
             <LiftStatusBadge status={lift.status} />
-            <time
-              dateTime={lift.createdAt}
-              className="text-[10px] text-muted"
-            >
-              {formatLiftDate(lift.createdAt)}
-            </time>
+          </span>
+          <span className="flex items-center gap-1.5 text-xs text-muted">
+            <time dateTime={lift.createdAt}>{formatLiftDateTime(lift.createdAt)}</time>
+            {lift.videoUrl && <Icon name="play" className="size-3" />}
           </span>
         </>
       }
