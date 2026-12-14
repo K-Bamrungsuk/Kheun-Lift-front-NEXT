@@ -15,6 +15,8 @@ export function useMenu() {
       if (!menu) return;
       if (!(target instanceof Node)) return;
       if (menu.contains(target)) return;
+      if (target instanceof Element && target.closest(".working-overlay"))
+        return;
 
       setOpen(false);
     }
