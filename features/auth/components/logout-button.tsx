@@ -6,7 +6,7 @@ import { ApiError, errorMessage } from "@/lib/api";
 import { logout } from "../api";
 
 const menuItemClass =
-  "w-full justify-between px-4 text-left hover:bg-surface-high";
+  "w-full justify-between rounded-lg px-3 text-left hover:bg-surface-high focus-visible:outline-offset-0";
 const buttonClass =
   "min-w-34 shrink-0 justify-center gap-2 rounded-xl border border-border px-4 font-medium hover:border-accent hover:bg-accent hover:text-background";
 
@@ -43,7 +43,7 @@ export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
         {pending && <SpinnerIcon label="Logging out" />}
       </button>
       {error && (
-        <p role="alert" className={`text-sm text-danger ${inMenu ? "px-4 pb-2" : "w-full"}`}>
+        <p role="alert" className={`text-sm text-danger ${inMenu ? "px-3 pb-2" : "w-full"}`}>
           {error}
         </p>
       )}

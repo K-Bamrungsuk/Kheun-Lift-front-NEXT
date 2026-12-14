@@ -25,7 +25,7 @@ export function LiftMenu({
   }
 
   const item =
-    "flex min-h-11 w-full items-center px-4 text-left text-sm transition-colors hover:bg-surface-high";
+    "flex min-h-11 w-full items-center rounded-lg px-3 text-left focus-visible:outline-offset-0 text-sm transition-colors hover:bg-surface-high";
 
   return (
     <div ref={menuRef} className="relative shrink-0" onKeyDown={closeOnEscape}>
@@ -40,7 +40,7 @@ export function LiftMenu({
         <Icon name="more" />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-10 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-xl">
+        <div className="absolute right-0 top-full z-10 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-surface p-1 shadow-xl">
           <button type="button" autoFocus onClick={handleEdit} className={item}>
             Edit
           </button>

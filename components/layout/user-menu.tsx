@@ -20,12 +20,12 @@ export function UserMenu({ profileImage }: { profileImage: string | null }) {
         <Avatar src={profileImage} alt="" className="size-11" />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-10 mt-2 w-44 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-xl">
+        <div className="absolute right-0 top-full z-10 mt-2 w-44 overflow-hidden rounded-xl border border-border bg-surface p-1 shadow-xl">
           <Link
             href="/profile"
             autoFocus
             onClick={() => setOpen(false)}
-            className="flex min-h-11 w-full items-center px-4 text-sm transition-colors hover:bg-surface-high"
+            className="flex min-h-11 w-full items-center rounded-lg px-3 text-sm transition-colors hover:bg-surface-high focus-visible:outline-offset-0"
           >
             Profile
           </Link>
