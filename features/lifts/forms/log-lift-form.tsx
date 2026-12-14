@@ -66,42 +66,22 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
         </div>
       </fieldset>
       <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label
-            htmlFor={`${uid}weight`}
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Load (kg)
-          </label>
-          <input
-            id={`${uid}weight`}
-            name="weight"
-            type="number"
-            min="0.5"
-            step="0.5"
-            required
-            defaultValue="100"
-            className="mt-3 min-h-16 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-2xl tabular-nums"
-          />
-        </div>
-        <div>
-          <label
-            htmlFor={`${uid}reps`}
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Reps
-          </label>
-          <input
-            id={`${uid}reps`}
-            name="reps"
-            type="number"
-            min="1"
-            step="1"
-            required
-            defaultValue="1"
-            className="mt-3 min-h-16 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-2xl tabular-nums"
-          />
-        </div>
+        <NumberField
+          id={`${uid}weight`}
+          name="weight"
+          label="Load (kg)"
+          min="0.5"
+          step="0.5"
+          defaultValue="100"
+        />
+        <NumberField
+          id={`${uid}reps`}
+          name="reps"
+          label="Reps"
+          min="1"
+          step="1"
+          defaultValue="1"
+        />
       </div>
       <Field
         id={`${uid}video`}
@@ -134,9 +114,37 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           disabled={pending}
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
         >
-          {pending ? <SpinnerIcon className="size-5" label="Submitting" /> : <><Icon name="shieldCheck" />Submit lift</>}
+          {pending ? (
+            <SpinnerIcon className="size-5" label="Submitting" />
+          ) : (
+            <>
+              <Icon name="shieldCheck" />
+              Submit lift
+            </>
+          )}
         </button>
       </div>
     </form>
+  );
+}
+
+function NumberField({
+  label,
+  id,
+  ...props
+}: { label: string; id: string } & React.ComponentProps<"input">) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-xs uppercase tracking-widest text-muted">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="number"
+        required
+        className="mt-3 min-h-16 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-2xl tabular-nums"
+        {...props}
+      />
+    </div>
   );
 }

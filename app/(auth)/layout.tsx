@@ -21,13 +21,7 @@ export default function AuthLayout({
       </a>
       <aside className="hidden flex-col justify-between border-r border-border bg-surface-low p-12 lg:flex xl:p-16">
         <Logo />
-        <p className="font-display text-5xl font-bold leading-[1.1] tracking-tight xl:text-6xl">
-          Lift it.
-          <br />
-          Film it.
-          <br />
-          <span className="text-accent">Prove it.</span>
-        </p>
+        <Tagline className="leading-[1.1] xl:text-6xl" />
         <ul className="space-y-4 text-sm text-muted">
           {points.map((point) => (
             <li key={point.icon} className="flex items-center gap-3">
@@ -43,13 +37,7 @@ export default function AuthLayout({
         <header className="px-5 pt-8 sm:px-8 lg:hidden">
           <div className="mx-auto max-w-sm">
             <Logo />
-            <p className="mt-12 font-display text-5xl font-bold leading-[1.05] tracking-tight">
-              Lift it.
-              <br />
-              Film it.
-              <br />
-              <span className="text-accent">Prove it.</span>
-            </p>
+            <Tagline className="mt-12 leading-[1.05]" />
           </div>
         </header>
         <main
@@ -61,6 +49,18 @@ export default function AuthLayout({
         </main>
       </div>
     </div>
+  );
+}
+
+function Tagline({ className }: { className: string }) {
+  return (
+    <p className={`font-display text-5xl font-bold tracking-tight ${className}`}>
+      Lift it.
+      <br />
+      Film it.
+      <br />
+      <span className="text-accent">Prove it.</span>
+    </p>
   );
 }
 

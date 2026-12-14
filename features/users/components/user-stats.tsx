@@ -14,32 +14,36 @@ export function UserStats({ user }: { user: UserProfile }) {
 
   return (
     <dl className="grid grid-cols-2 gap-2.5">
-      <div className="rounded-lg bg-surface-high p-3">
-        <dt className="flex items-center gap-1.5 text-xs text-muted">
-          <Icon name="user" className="size-4" />
-          Gender
-        </dt>
-        <dd className="mt-2 text-sm capitalize">{user.gender ?? "—"}</dd>
-      </div>
-      <div className="rounded-lg bg-surface-high p-3">
-        <dt className="flex items-center gap-1.5 text-xs text-muted">
-          <Icon name="weight" className="size-4" />
-          Body weight
-        </dt>
-        <dd className="mt-2 text-sm">
-          {user.bodyWeight != null ? `${user.bodyWeight} kg` : "—"}
-        </dd>
-      </div>
-      <div className="rounded-lg bg-surface-high p-3">
-        <dt className="text-xs text-muted">Height</dt>
-        <dd className="mt-2 text-sm">
-          {user.height != null ? `${user.height} cm` : "—"}
-        </dd>
-      </div>
-      <div className="rounded-lg bg-surface-high p-3">
-        <dt className="text-xs text-muted">Born</dt>
-        <dd className="mt-2 text-sm">{born}</dd>
-      </div>
+      <Stat icon="user" label="Gender">
+        <span className="capitalize">{user.gender ?? "—"}</span>
+      </Stat>
+      <Stat icon="weight" label="Body weight">
+        {user.bodyWeight != null ? `${user.bodyWeight} kg` : "—"}
+      </Stat>
+      <Stat label="Height">
+        {user.height != null ? `${user.height} cm` : "—"}
+      </Stat>
+      <Stat label="Born">{born}</Stat>
     </dl>
+  );
+}
+
+function Stat({
+  icon,
+  label,
+  children,
+}: {
+  icon?: React.ComponentProps<typeof Icon>["name"];
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-lg bg-surface-high p-3">
+      <dt className="flex items-center gap-1.5 text-xs text-muted">
+        {icon && <Icon name={icon} className="size-4" />}
+        {label}
+      </dt>
+      <dd className="mt-2 text-sm">{children}</dd>
+    </div>
   );
 }
