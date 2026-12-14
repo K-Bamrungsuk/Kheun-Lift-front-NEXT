@@ -37,7 +37,7 @@ export function LiftMenu({
         onClick={() => setOpen(!open)}
         className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-high hover:text-foreground disabled:opacity-60"
       >
-        <Icon name="more" />
+        <Icon name="more" className="size-6" />
       </button>
       {open && (
         <div className="absolute right-0 top-full z-10 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-surface p-1 shadow-xl">
