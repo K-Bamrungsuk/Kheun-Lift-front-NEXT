@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import { getMyStandings } from "@/features/leaderboards/api-server";
+import { UnrankedTarget } from "@/features/dashboard/components/unranked-target";
 import { NextTarget } from "@/features/dashboard/components/next-target";
 import { StandingList } from "@/features/dashboard/components/standing-list";
-import { getMyLifts } from "@/features/lifts/api-server";
+import { UnrankedList } from "@/features/dashboard/components/unranked-list";
+import { getExercises, getMyLifts } from "@/features/lifts/api-server";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getMe } from "@/features/users/api-server";
+import { isProfileComplete } from "@/features/users/is-profile-complete";
 
 export const metadata: Metadata = { title: "Dashboard | Kheun Lift" };
 
 export default async function DashboardPage() {
-  const [user, lifts, standings] = await Promise.all([
+  const [user, lifts, standings, exercises] = await Promise.all([
     getMe(),
     getMyLifts(),
     getMyStandings(),
+    getExercises(),
   ]);
+  const exerciseNames = exercises.map((exercise) => exercise.name);
 
   return (
     <>
@@ -35,6 +40,12 @@ export default async function DashboardPage() {
         <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
           <NextTarget standings={standings} logLift={<LogLiftPanel />} />
           <StandingList standings={standings} />
+          <RecentLifts lifts={lifts.slice(0, 3)} />
+        </div>
+      ) : !isProfileComplete(user) ? (
+        <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
+          <UnrankedTarget exerciseNames={exerciseNames} />
+          <UnrankedList exerciseNames={exerciseNames} />
           <RecentLifts lifts={lifts.slice(0, 3)} />
         </div>
       ) : (
