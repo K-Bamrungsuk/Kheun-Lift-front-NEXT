@@ -63,8 +63,10 @@ export default async function ProfilePage() {
             </ModalButton>
           }
         />
-        <div className="min-w-0 space-y-6">
+        <div className="md:order-first md:col-span-2">
           <PersonalRecords lifts={lifts} />
+        </div>
+        <div className="min-w-0">
           <LiftLedger lifts={lifts} isOwner />
         </div>
       </div>
