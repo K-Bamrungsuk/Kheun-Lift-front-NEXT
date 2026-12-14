@@ -1,18 +1,17 @@
 import { Icon } from "@/components/ui/icon";
-import type { Standing } from "@/features/leaderboards/types";
 import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
-import { standingAt } from "../slide-position";
+import { itemAtSlide } from "../slide-position";
 
 export function ExerciseSlider({
-  standings,
+  exerciseNames,
   slide,
   onMove,
 }: {
-  standings: Standing[];
+  exerciseNames: string[];
   slide: number;
   onMove: (slide: number) => void;
 }) {
-  const nameAt = (slot: number) => standingAt(standings, slot).exercise.name;
+  const exerciseNameAt = (slot: number) => itemAtSlide(exerciseNames, slot);
 
   return (
     <div className="relative min-h-56 flex-1">
@@ -24,7 +23,7 @@ export function ExerciseSlider({
         {[slide - 2, slide - 1, slide, slide + 1, slide + 2].map((slot) => (
           <div key={slot} className="absolute inset-y-0 w-full" style={{ left: `${slot * 100}%` }}>
             <ExerciseImage
-              name={nameAt(slot)}
+              name={exerciseNameAt(slot)}
               sizes="(min-width: 1024px) 680px, 100vw"
               className="h-full"
             />
@@ -33,13 +32,13 @@ export function ExerciseSlider({
       </div>
       <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-surface" />
       <ArrowButton
-        label={`Show ${nameAt(slide - 1)}`}
+        label={`Show ${exerciseNameAt(slide - 1)}`}
         className="left-4"
         iconClassName="rotate-90"
         onClick={() => onMove(slide - 1)}
       />
       <ArrowButton
-        label={`Show ${nameAt(slide + 1)}`}
+        label={`Show ${exerciseNameAt(slide + 1)}`}
         className="right-4"
         iconClassName="-rotate-90"
         onClick={() => onMove(slide + 1)}
