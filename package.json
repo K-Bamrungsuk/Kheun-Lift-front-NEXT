@@ -8,16 +8,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run --exclude 'tests/**'"
+    "test": "vitest run"
   },
   "dependencies": {
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-toastify": "^11.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^26.6.11",
     "@types/react": "^19",
