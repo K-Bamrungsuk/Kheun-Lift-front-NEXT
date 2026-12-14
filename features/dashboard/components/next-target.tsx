@@ -43,7 +43,7 @@ export function NextTarget({
         <div className="flex items-center justify-between gap-2">
           <Link
             href={boardHref(standing)}
-            className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"
+            className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent transition-colors hover:text-foreground"
           >
             {standing.exercise.name} leaderboard
             <Icon name="arrowRight" className="size-4 shrink-0" />

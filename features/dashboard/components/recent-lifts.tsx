@@ -12,7 +12,7 @@ export function RecentLifts({ lifts }: { lifts: Lift[] }) {
         </h2>
         <Link
           href="/profile#lift-ledger"
-          className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"
+          className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent transition-colors hover:text-foreground"
         >
           All lifts
           <Icon name="arrowRight" className="size-4" />

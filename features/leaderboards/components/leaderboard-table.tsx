@@ -49,7 +49,7 @@ export function LeaderboardTable({
                 <th scope="row" className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
                   <Link
                     href={isMe ? "/profile" : `/users/${entry.userId}`}
-                    className="inline-flex min-h-11 items-center gap-3 align-middle"
+                    className="inline-flex min-h-11 items-center gap-3 align-middle transition-colors hover:text-accent"
                   >
                     <Avatar src={entry.user.profileImage} alt="" className="size-9 max-sm:hidden" />
                     <span className="break-all">

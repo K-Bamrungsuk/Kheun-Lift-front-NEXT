@@ -15,7 +15,7 @@ export function StandingList({ standings }: { standings: Standing[] }) {
         </h2>
         <Link
           href="/leaderboard"
-          className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent"
+          className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent transition-colors hover:text-foreground"
         >
           Leaderboard
           <Icon name="arrowRight" className="size-4" />
