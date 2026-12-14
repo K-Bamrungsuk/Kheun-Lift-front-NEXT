@@ -27,7 +27,7 @@ export function DesktopNav({ logLift }: { logLift: React.ReactNode }) {
       <ModalButton
         label="Log lift"
         labelledBy="attempt-title"
-        className="ml-2 flex min-h-10 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
+        className="ml-2 flex min-h-11 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
         trigger={
           <>
             <Icon name="plus" className="size-4" />
