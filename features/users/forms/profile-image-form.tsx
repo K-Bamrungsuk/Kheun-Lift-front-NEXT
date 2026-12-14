@@ -38,7 +38,10 @@ export function ProfileImageForm({ user }: { user: User }) {
     // Clear it so picking the same file again still fires change.
     input.value = "";
     if (!file) return;
-    if (file.size > MAX_SIZE) return setError("Image must be 2 MB or smaller.");
+    if (file.size > MAX_SIZE) {
+      setError("Image must be 2 MB or smaller.");
+      return;
+    }
     setError("");
     setPicked({ file, url: URL.createObjectURL(file) });
   }

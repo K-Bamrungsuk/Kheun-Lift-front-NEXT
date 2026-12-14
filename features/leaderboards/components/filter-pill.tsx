@@ -13,8 +13,9 @@ type Query = {
 
 function href(query: Query) {
   const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query))
+  for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) params.set(key, String(value));
+  }
   return `/leaderboard?${params}`;
 }
 

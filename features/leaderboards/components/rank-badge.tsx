@@ -3,9 +3,11 @@ const medals = [
   "bg-[#c3ccd9] text-background",
   "bg-[#c58f61] text-background",
 ];
-const rankStyle = (rank: number) =>
-  medals[rank - 1] ??
-  (rank <= 5 ? "border border-accent text-accent" : "text-muted");
+function rankStyle(rank: number) {
+  if (rank <= 3) return medals[rank - 1];
+  if (rank <= 5) return "border border-accent text-accent";
+  return "text-muted";
+}
 
 export function RankBadge({ rank }: { rank: number }) {
   return (
