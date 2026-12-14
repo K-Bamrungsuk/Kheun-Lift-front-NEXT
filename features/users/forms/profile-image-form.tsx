@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { Avatar } from "@/components/ui/avatar";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
@@ -92,7 +93,15 @@ export function ProfileImageForm({ user }: { user: User }) {
           <>
             <button
               type="button"
-              onClick={() => run(() => uploadProfileImage(picked.file), close)}
+              onClick={() =>
+                run(
+                  () => uploadProfileImage(picked.file),
+                  () => {
+                    close();
+                    toast.success("Profile image updated");
+                  },
+                )
+              }
               disabled={pending}
               className={primaryClass}
             >

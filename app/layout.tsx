@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Thai, Iceberg, Noto_Sans } from "next/font/google";
+import { ToastContainer } from "react-toastify";
 import "./globals.css";
 
 // Noto Sans has no Thai, so Plex draws Thai text.
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`h-full antialiased ${plex.variable} ${iceberg.variable} ${notoSans.variable}`}>
       <body className="min-h-full flex flex-col">
         {children}
+        <ToastContainer position="top-right" theme="dark" hideProgressBar />
       </body>
     </html>
   );

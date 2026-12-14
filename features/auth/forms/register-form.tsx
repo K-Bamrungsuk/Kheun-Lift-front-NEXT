@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
 import { login, register } from "../api";
 import { Field } from "@/components/ui/field";
@@ -32,6 +33,7 @@ export function RegisterForm() {
         () => "/dashboard",
         () => "/login",
       );
+      toast.success("Account created");
       router.replace(next);
       router.refresh();
     });

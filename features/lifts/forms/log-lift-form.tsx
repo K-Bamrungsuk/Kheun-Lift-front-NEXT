@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
@@ -34,6 +35,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
         caption: caption || undefined,
       });
       close();
+      toast.success("Lift submitted for verification");
       router.refresh();
     } catch (err) {
       setError(errorMessage(err));

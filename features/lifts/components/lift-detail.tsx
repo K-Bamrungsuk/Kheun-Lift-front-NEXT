@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { Avatar } from "@/components/ui/avatar";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import { Icon } from "@/components/ui/icon";
@@ -38,6 +39,7 @@ export function LiftDetail({
     await deleteLift(lift.id);
     setConfirming(false);
     close();
+    toast.success("Lift deleted", { className: "toast-danger" });
     router.refresh();
   }
 

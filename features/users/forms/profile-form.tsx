@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
@@ -55,6 +56,7 @@ export function ProfileForm({ user }: { user: User }) {
     try {
       await updateMe(changes);
       close();
+      toast.success("Profile saved");
       router.refresh();
     } catch (err) {
       setError(errorMessage(err));
