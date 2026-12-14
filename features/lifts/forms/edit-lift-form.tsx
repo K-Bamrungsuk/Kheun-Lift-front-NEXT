@@ -35,11 +35,8 @@ export function EditLiftForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3 text-sm">
-      <label htmlFor="lift-caption" className="block font-semibold">
-        Caption
-      </label>
       <textarea
-        id="lift-caption"
+        aria-label="caption"
         name="caption"
         rows={3}
         maxLength={300}

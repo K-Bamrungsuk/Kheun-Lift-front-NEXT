@@ -57,14 +57,14 @@ export function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
       className="grid min-h-21 w-full grid-cols-[1fr_auto] content-center items-center gap-x-3 gap-y-0.5 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high"
       trigger={
         <>
-          <span className="text-sm font-semibold">
+          <span className="text-md font-semibold">
             {lift.exercise.name} <span className="font-normal text-muted">·</span>{" "}
             <LiftValue lift={lift} />
           </span>
           <span className="row-span-2">
             <LiftStatusBadge status={lift.status} />
           </span>
-          <span className="flex items-center gap-1.5 text-xs text-muted">
+          <span className="flex items-center gap-1.5 text-sm text-muted">
             <time dateTime={lift.createdAt}>{formatLiftDateTime(lift.createdAt)}</time>
             {lift.videoUrl && <Icon name="play" className="size-3" />}
           </span>

@@ -15,7 +15,13 @@ import type { Lift } from "../types";
 import { LiftMenu } from "./lift-menu";
 import { LiftStatusBadge } from "./lift-status-badge";
 
-export function LiftDetail({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
+export function LiftDetail({
+  lift,
+  isOwner,
+}: {
+  lift: Lift;
+  isOwner: boolean;
+}) {
   const router = useRouter();
   const close = useCloseModal();
   const [editing, setEditing] = useState(false);
@@ -36,7 +42,10 @@ export function LiftDetail({ lift, isOwner }: { lift: Lift; isOwner: boolean }) 
   }
 
   return (
-    <section aria-labelledby="lift-title" className="space-y-5 rounded-xl bg-surface p-5 md:p-7">
+    <section
+      aria-labelledby="lift-title"
+      className="space-y-5 rounded-xl bg-surface p-5 md:p-7"
+    >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -48,7 +57,10 @@ export function LiftDetail({ lift, isOwner }: { lift: Lift; isOwner: boolean }) 
               >
                 {lift.user.username}
               </Link>
-              <time dateTime={lift.createdAt} className="block text-sm tabular-nums text-muted">
+              <time
+                dateTime={lift.createdAt}
+                className="block text-sm tabular-nums text-muted"
+              >
                 {formatLiftDateTime(lift.createdAt)}
               </time>
             </div>
@@ -70,19 +82,27 @@ export function LiftDetail({ lift, isOwner }: { lift: Lift; isOwner: boolean }) 
           />
         ) : (
           caption && (
-            <p className="whitespace-pre-line break-words text-base leading-6">{caption}</p>
+            <p className="whitespace-pre-line break-words text-base leading-6">
+              {caption}
+            </p>
           )
         )}
       </div>
       <div className="space-y-4 border-t border-border pt-5">
         <header className="flex items-start justify-between gap-3">
-          <h2 id="lift-title" className="text-xs font-semibold uppercase tracking-widest text-muted">
-            {lift.exercise.name} · {lift.weightClass.name} class
+          <h2
+            id="lift-title"
+            className="text-xl font-semibold uppercase tracking-widest text-muted"
+          >
+            {lift.exercise.name} ·{" "}
+            <span className="text-accent">{lift.weightClass.name} class</span>
           </h2>
           <LiftStatusBadge status={lift.status} />
         </header>
         <p className="flex items-baseline gap-1.5 tabular-nums">
-          <span className="text-5xl font-semibold text-accent">{lift.weight}</span>
+          <span className="text-4xl font-semibold text-accent">
+            {lift.weight}
+          </span>
           <span className="text-sm text-muted">kg</span>
           <span className="ml-2 text-2xl text-muted">×</span>
           <span className="text-3xl">{lift.reps}</span>
