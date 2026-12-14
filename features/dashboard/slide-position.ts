@@ -16,5 +16,6 @@ export function closestIndex(standings: Standing[]) {
 
 export function standingAt(standings: Standing[], slide: number) {
   const count = standings.length;
+  // slide goes below 0 when the user clicks left, and % keeps the minus sign in JS.
   return standings[((slide % count) + count) % count];
 }
