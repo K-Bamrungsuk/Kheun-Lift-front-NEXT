@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { errorMessage } from "@/lib/api";
 import { login } from "../api";
 import { Field } from "@/components/ui/field";
+import { PasswordField } from "@/components/ui/password-field";
 import { SpinnerIcon } from "@/components/ui/spinner";
 
 export function LoginForm() {
@@ -30,10 +31,9 @@ export function LoginForm() {
   return (
     <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-5">
       <Field id="email" label="Email" type="email" autoComplete="email" />
-      <Field
+      <PasswordField
         id="password"
         label="Password"
-        type="password"
         autoComplete="current-password"
       />
       {error && (

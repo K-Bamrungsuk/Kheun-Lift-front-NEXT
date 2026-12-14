@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { errorMessage } from "@/lib/api";
 import { login, register } from "../api";
 import { Field } from "@/components/ui/field";
+import { PasswordField } from "@/components/ui/password-field";
 import { SpinnerIcon } from "@/components/ui/spinner";
 
 export function RegisterForm() {
@@ -45,10 +46,9 @@ export function RegisterForm() {
         maxLength={20}
       />
       <Field id="email" label="Email" type="email" autoComplete="email" />
-      <Field
+      <PasswordField
         id="password"
         label="Password"
-        type="password"
         autoComplete="new-password"
         minLength={6}
       />
