@@ -69,7 +69,12 @@ that message. When work is ready, suggest a short commit message and list
 its files. If the work should be split, give one message and file list
 per commit, in order. The user commits.
 
-### 7. Code style
+### 7. Ask before testing in Chrome
+Always ask the user before opening or testing the app in Google Chrome
+(claude-in-chrome), every time. Approval for a code change does not
+include approval to test it in Chrome.
+
+### 8. Code style
 The goal is code a new developer can read quickly. Keep each change small.
 
 - **Comments.** Write a comment only for a "why" the code cannot show, in one
