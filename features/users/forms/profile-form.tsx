@@ -35,7 +35,8 @@ export function ProfileForm({ user }: { user: User }) {
     const changes: UpdateUserRequest = {};
     if (username !== saved.username) changes.username = username;
     if (gender && gender !== saved.gender) changes.gender = gender;
-    if (bodyWeight !== saved.bodyWeight) changes.bodyWeight = Number(bodyWeight);
+    if (bodyWeight !== saved.bodyWeight)
+      changes.bodyWeight = Number(bodyWeight);
     // Go clears height and dateOfBirth when it gets null.
     if (height !== saved.height) {
       changes.height = height === "" ? null : Number(height);

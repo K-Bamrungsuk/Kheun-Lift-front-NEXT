@@ -130,7 +130,10 @@ function NumberField({
 }: { label: string; id: string } & React.ComponentProps<"input">) {
   return (
     <div>
-      <label htmlFor={id} className="text-xs uppercase tracking-widest text-muted">
+      <label
+        htmlFor={id}
+        className="text-xs uppercase tracking-widest text-muted"
+      >
         {label}
       </label>
       <input

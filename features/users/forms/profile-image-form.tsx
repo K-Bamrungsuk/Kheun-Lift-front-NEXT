@@ -23,7 +23,9 @@ export function ProfileImageForm({ user }: { user: User }) {
   const close = useCloseModal();
   const hintId = useId();
   const [error, setError] = useState("");
-  const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
+  const [picked, setPicked] = useState<{ file: File; url: string } | null>(
+    null,
+  );
   // Pending lasts until router.refresh() shows the result.
   const [pending, startTransition] = useTransition();
 
@@ -72,7 +74,9 @@ export function ProfileImageForm({ user }: { user: User }) {
     <div className="text-center">
       <Avatar
         src={picked?.url ?? user.profileImage}
-        alt={picked ? "Selected image preview" : `${user.username} profile image`}
+        alt={
+          picked ? "Selected image preview" : `${user.username} profile image`
+        }
         className={`mx-auto block size-28 transition-opacity ${pending ? "opacity-40" : ""}`}
       />
       <p id={hintId} className="mt-3 text-xs text-muted">
