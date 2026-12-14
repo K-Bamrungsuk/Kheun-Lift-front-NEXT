@@ -6,7 +6,7 @@ import { errorMessage } from "@/lib/api";
 import { login } from "../api";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function LoginForm() {
   const router = useRouter();
@@ -46,8 +46,9 @@ export function LoginForm() {
         disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
       >
-        {pending ? <SpinnerIcon label="Logging in" /> : "Log in"}
+        Log in
       </button>
+      {pending && <WorkingOverlay label="Logging in" />}
     </form>
   );
 }

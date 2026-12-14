@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { errorMessage } from "@/lib/api";
 import { updateLiftCaption } from "../api";
 
@@ -58,8 +58,9 @@ export function EditLiftForm({
           disabled={saving}
           className="flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-background disabled:opacity-60"
         >
-          {saving ? <SpinnerIcon label="Saving" /> : "Save"}
+          Save
         </button>
+        {saving && <WorkingOverlay label="Saving" />}
       </div>
       {error && (
         <p role="alert" className="text-sm text-danger">

@@ -40,6 +40,34 @@ input::-ms-reveal { display: none; }
 @keyframes spinner-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: spinner-in 200ms ease-out 150ms backwards; } }
 
+.working-overlay, .working-overlay::backdrop { animation: spinner-in 200ms ease-out 150ms backwards; }
+.db-x { animation: db-x 1.8s ease-in-out infinite, db-fade 1.8s linear infinite; }
+.db-y { animation: db-y 1.8s infinite; }
+.db-squash { transform-box: fill-box; transform-origin: 50% 100%; animation: db-squash 1.8s infinite; }
+.db-spin { transform-box: fill-box; transform-origin: center; animation: db-spin 1.8s ease-in-out infinite; }
+.step-lit-0 { animation: step-lit-0 1.8s linear infinite; }
+.step-lit-1 { animation: step-lit-1 1.8s linear infinite; }
+.step-lit-2 { animation: step-lit-2 1.8s linear infinite; }
+.step-lit-3 { animation: step-lit-3 1.8s linear infinite; }
+@keyframes db-x { 0%, 8% { translate: 20px 0; } 25%, 33% { translate: 46px 0; } 50%, 58% { translate: 72px 0; } 75%, 100% { translate: 98px 0; } }
+@keyframes db-y {
+  0%, 8% { translate: 0 49px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  16.5% { translate: 0 29px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  25%, 33% { translate: 0 39px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  41.5% { translate: 0 19px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  50%, 58% { translate: 0 29px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  66.5% { translate: 0 9px; animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  75%, 100% { translate: 0 19px; }
+}
+@keyframes db-spin { 0%, 8% { rotate: 0deg; } 25%, 33% { rotate: 360deg; } 50%, 58% { rotate: 720deg; } 75%, 100% { rotate: 1080deg; } }
+@keyframes db-squash { 0%, 24%, 29%, 49%, 54%, 74%, 79%, 100% { scale: 1; } 25.5%, 50.5%, 75.5% { scale: 1.15 .78; } }
+@keyframes db-fade { 0% { opacity: 0; } 4%, 88% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes step-lit-0 { 0% { opacity: 0; } 4%, 88% { opacity: .35; } 97%, 100% { opacity: 0; } }
+@keyframes step-lit-1 { 0%, 24.5% { opacity: 0; } 26%, 88% { opacity: .35; } 97%, 100% { opacity: 0; } }
+@keyframes step-lit-2 { 0%, 49.5% { opacity: 0; } 51%, 88% { opacity: .35; } 97%, 100% { opacity: 0; } }
+@keyframes step-lit-3 { 0%, 74.5% { opacity: 0; } 76%, 88% { opacity: .55; } 97%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .working-overlay svg * { animation-play-state: paused; animation-delay: -1.5s; } }
+
 dialog::-webkit-scrollbar {
   width: 12px;
 }

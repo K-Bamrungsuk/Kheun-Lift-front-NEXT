@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { ApiError, errorMessage } from "@/lib/api";
 import { logout } from "../api";
 
@@ -40,8 +40,8 @@ export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
         className={`flex min-h-11 items-center text-sm transition-colors disabled:opacity-60 ${inMenu ? menuItemClass : buttonClass}`}
       >
         Log out
-        {pending && <SpinnerIcon label="Logging out" />}
       </button>
+      {pending && <WorkingOverlay label="Logging out" />}
       {error && (
         <p role="alert" className={`text-sm text-danger ${inMenu ? "px-3 pb-2" : "w-full"}`}>
           {error}

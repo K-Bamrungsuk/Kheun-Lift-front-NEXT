@@ -6,7 +6,7 @@ import { errorMessage } from "@/lib/api";
 import { login, register } from "../api";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -62,8 +62,9 @@ export function RegisterForm() {
         disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
       >
-        {pending ? <SpinnerIcon label="Creating account" /> : "Create account"}
+        Create account
       </button>
+      {pending && <WorkingOverlay label="Creating account" />}
     </form>
   );
 }

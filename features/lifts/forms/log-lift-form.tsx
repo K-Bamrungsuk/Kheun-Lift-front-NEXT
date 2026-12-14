@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { createLift } from "../api";
@@ -114,15 +114,10 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           disabled={pending}
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
         >
-          {pending ? (
-            <SpinnerIcon className="size-5" label="Submitting" />
-          ) : (
-            <>
-              <Icon name="shieldCheck" />
-              Submit lift
-            </>
-          )}
+          <Icon name="shieldCheck" />
+          Submit lift
         </button>
+        {pending && <WorkingOverlay label="Submitting" />}
       </div>
     </form>
   );

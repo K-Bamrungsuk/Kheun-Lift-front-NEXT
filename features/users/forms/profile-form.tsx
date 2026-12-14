@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Field } from "@/components/ui/field";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
@@ -130,8 +130,9 @@ export function ProfileForm({ user }: { user: User }) {
         disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60 sm:col-span-2"
       >
-        {pending ? <SpinnerIcon label="Saving" /> : "Save profile"}
+        Save profile
       </button>
+      {pending && <WorkingOverlay label="Saving" />}
     </form>
   );
 }

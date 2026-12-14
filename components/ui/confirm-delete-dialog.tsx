@@ -4,7 +4,7 @@ import { useState } from "react";
 import { errorMessage } from "@/lib/api";
 import { Icon } from "./icon";
 import { Dialog } from "./modal";
-import { SpinnerIcon } from "./spinner";
+import { WorkingOverlay } from "./working-overlay";
 
 export function ConfirmDeleteDialog({
   title,
@@ -62,8 +62,9 @@ export function ConfirmDeleteDialog({
             disabled={pending}
             className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-danger px-4 font-semibold text-background disabled:opacity-60"
           >
-            {pending ? <SpinnerIcon label="Deleting" /> : "Delete"}
+            Delete
           </button>
+          {pending && <WorkingOverlay label="Deleting" />}
         </div>
       </div>
     </Dialog>

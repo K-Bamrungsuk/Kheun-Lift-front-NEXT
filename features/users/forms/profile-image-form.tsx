@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
-import { SpinnerIcon } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { deleteProfileImage, uploadProfileImage } from "../api";
@@ -92,7 +92,7 @@ export function ProfileImageForm({ user }: { user: User }) {
               disabled={pending}
               className={primaryClass}
             >
-              {pending ? <SpinnerIcon label="Uploading" /> : "Apply"}
+              Apply
             </button>
             <button
               type="button"
@@ -125,12 +125,13 @@ export function ProfileImageForm({ user }: { user: User }) {
                 disabled={pending}
                 className={`${secondaryClass} text-danger hover:bg-danger/10`}
               >
-                {pending ? <SpinnerIcon label="Removing" /> : "Remove image"}
+                Remove image
               </button>
             )}
           </>
         )}
       </div>
+      {pending && <WorkingOverlay label={picked ? "Uploading" : "Removing"} />}
     </div>
   );
 }
