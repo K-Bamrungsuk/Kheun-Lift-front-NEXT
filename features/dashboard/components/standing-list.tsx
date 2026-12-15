@@ -4,7 +4,6 @@ import { bodyWeightMultiple } from "@/features/lifts/body-weight-multiple";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
-import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
 
 export function StandingList({ standings }: { standings: Standing[] }) {
   return (
@@ -38,20 +37,17 @@ function StandingRow({ standing }: { standing: Standing }) {
   return (
     <Link
       href={boardHref(standing)}
-      className="grid grid-cols-[3.25rem_1fr_auto] items-center gap-3.5 rounded-xl bg-surface p-4 transition-colors hover:bg-surface-high"
+      className="grid grid-cols-[1fr_auto] items-center gap-3.5 rounded-xl bg-surface p-4 transition-colors hover:bg-surface-high"
     >
-      <span className="size-13 overflow-hidden rounded-xl bg-background">
-        <ExerciseImage name={exercise.name} sizes="104px" className="h-full scale-125 object-[25%_60%]" />
-      </span>
       <span className="min-w-0">
-        <span className="block font-display text-lg leading-tight">
+        <span className="block font-display text-lg">
           {exercise.name}
         </span>
-        <span className="block text-[13px] text-muted">
+        <span className="mt-0.5 block text-sm text-muted">
           <RowNote standing={standing} />
         </span>
       </span>
-      <span className="text-right text-[13px] leading-tight text-muted tabular-nums">
+      <span className="text-right text-sm leading-tight text-muted tabular-nums">
         <strong className="block text-xl font-semibold text-accent">
           {me ? `#${me.rank}` : "—"}
         </strong>
