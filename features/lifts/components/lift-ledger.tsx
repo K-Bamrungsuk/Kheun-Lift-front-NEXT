@@ -57,9 +57,9 @@ export function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
       className="grid min-h-21 w-full grid-cols-[1fr_auto] content-center items-center gap-x-3 gap-y-0.5 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high"
       trigger={
         <>
-          <span className="text-md font-semibold">
-            {lift.exercise.name} <span className="font-normal text-muted">·</span>{" "}
-            <LiftValue lift={lift} />
+          <span className="font-semibold">
+            <span className="font-display text-lg font-normal">{lift.exercise.name}</span>{" "}
+            <span className="font-normal text-muted">·</span> <LiftValue lift={lift} />
           </span>
           <span className="row-span-2">
             <LiftStatusBadge status={lift.status} />
