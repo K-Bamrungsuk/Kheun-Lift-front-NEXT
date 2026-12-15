@@ -55,73 +55,79 @@ export function LiftDetail({
       aria-labelledby="lift-title"
       className="space-y-6 rounded-xl bg-surface p-5 md:p-7"
     >
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <Avatar src={lift.user.profileImage} alt="" className="size-12" />
-            <div className="min-w-0">
-              <Link
-                href={isOwner ? "/profile" : `/users/${lift.userId}`}
-                className="block truncate text-base font-semibold underline-offset-4 hover:underline"
-              >
-                {lift.user.username}
-              </Link>
-              <time
-                dateTime={lift.createdAt}
-                className="block text-sm tabular-nums text-muted"
-              >
-                {formatLiftDateTime(lift.createdAt)}
-              </time>
-            </div>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar src={lift.user.profileImage} alt="" className="size-12" />
+          <div className="min-w-0">
+            <Link
+              href={isOwner ? "/profile" : `/users/${lift.userId}`}
+              className="block truncate text-base font-semibold underline-offset-4 hover:underline"
+            >
+              {lift.user.username}
+            </Link>
+            <time
+              dateTime={lift.createdAt}
+              className="block text-sm tabular-nums text-muted"
+            >
+              {formatLiftDateTime(lift.createdAt)}
+            </time>
           </div>
-          {isOwner && (
-            <LiftMenu
-              disabled={editing}
-              onEdit={() => changeEditing(true)}
-              onDelete={() => setConfirming(true)}
-            />
-          )}
         </div>
-        <ViewTransition default="none" update="auto">
-          {editing ? (
-            <EditLiftForm
-              liftId={lift.id}
-              caption={caption}
-              onSaved={handleSaved}
-              onCancel={() => changeEditing(false)}
-            />
-          ) : (
-            caption && (
-              <LiftCaption caption={caption} />
-            )
-          )}
-        </ViewTransition>
+        {isOwner && (
+          <LiftMenu
+            disabled={editing}
+            onEdit={() => changeEditing(true)}
+            onDelete={() => setConfirming(true)}
+          />
+        )}
       </div>
       <ViewTransition default="none" update="auto">
-        <div
-          className={`space-y-4 ${caption || editing ? "border-t border-border pt-6" : ""}`}
-        >
-          <header className="flex items-start justify-between gap-3">
-            <h2
-              id="lift-title"
-              className="text-xl font-semibold uppercase tracking-widest text-muted"
-            >
-              {lift.exercise.name} ·{" "}
-              <span className="text-accent">{lift.weightClass.name} class</span>
-            </h2>
-            <LiftStatusBadge status={lift.status} />
-          </header>
-          <p className="flex items-baseline gap-1.5 tabular-nums">
-            <span className="text-4xl font-semibold text-accent">
-              {lift.weight}
-            </span>
-            <span className="text-sm text-muted">kg</span>
-            <span className="ml-2 text-2xl text-muted">×</span>
-            <span className="text-3xl">{lift.reps}</span>
-            <span className="text-sm text-muted">rep</span>
-          </p>
-          <LiftVideo lift={lift} />
+        <div className="space-y-5">
+          {lift.videoUrl && (
+            <div className="-mx-5 md:-mx-7">
+              <LiftVideo lift={lift} />
+            </div>
+          )}
+          <div className="space-y-4">
+            <header className="flex items-start justify-between gap-3">
+              <h2
+                id="lift-title"
+                className="text-xl font-semibold uppercase tracking-widest text-muted"
+              >
+                {lift.exercise.name} ·{" "}
+                <span className="text-accent">
+                  {lift.weightClass.name} class
+                </span>
+              </h2>
+              <LiftStatusBadge status={lift.status} />
+            </header>
+            <p className="flex items-baseline gap-1.5 tabular-nums">
+              <span className="text-4xl font-semibold text-accent">
+                {lift.weight}
+              </span>
+              <span className="text-sm text-muted">kg</span>
+              <span className="ml-2 text-2xl text-muted">×</span>
+              <span className="text-3xl">{lift.reps}</span>
+              <span className="text-sm text-muted">rep</span>
+            </p>
+          </div>
         </div>
+      </ViewTransition>
+      <ViewTransition default="none" update="auto">
+        {(editing || caption) && (
+          <div className="border-t border-border pt-6">
+            {editing ? (
+              <EditLiftForm
+                liftId={lift.id}
+                caption={caption}
+                onSaved={handleSaved}
+                onCancel={() => changeEditing(false)}
+              />
+            ) : (
+              caption && <LiftCaption caption={caption} />
+            )}
+          </div>
+        )}
       </ViewTransition>
       {confirming && (
         <ConfirmDeleteDialog
@@ -134,7 +140,12 @@ export function LiftDetail({
           This cannot be undone.
         </ConfirmDeleteDialog>
       )}
-      <ToastContainer containerId="lift-detail" position="top-right" theme="dark" hideProgressBar />
+      <ToastContainer
+        containerId="lift-detail"
+        position="top-right"
+        theme="dark"
+        hideProgressBar
+      />
     </section>
   );
 }
