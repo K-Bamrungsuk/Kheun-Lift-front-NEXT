@@ -100,7 +100,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           id={`${uid}caption`}
           name="caption"
           rows={3}
-          maxLength={300}
+          maxLength={2200}
           placeholder="How did it feel? Technique, equipment, or a new personal best."
           className="mt-3 w-full resize-y rounded-lg border border-border bg-background p-4 text-base leading-6 placeholder:text-muted/60"
         />

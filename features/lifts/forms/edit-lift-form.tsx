@@ -18,14 +18,15 @@ export function EditLiftForm({
 }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [value, setValue] = useState(caption ?? "");
+  const unchanged = value.trim() === (caption ?? "");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = String(new FormData(event.currentTarget).get("caption")).trim();
     setSaving(true);
     setError("");
     try {
-      const updated = await updateLiftCaption(liftId, value);
+      const updated = await updateLiftCaption(liftId, value.trim());
       onSaved(updated.caption);
     } catch (err) {
       setError(errorMessage(err));
@@ -39,9 +40,10 @@ export function EditLiftForm({
         aria-label="caption"
         name="caption"
         rows={3}
-        maxLength={300}
+        maxLength={2200}
         autoFocus
-        defaultValue={caption ?? ""}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
         className="w-full min-w-0 rounded-lg border border-border bg-background px-4 py-3 text-base"
       />
       <div className="flex justify-end gap-2">
@@ -55,7 +57,7 @@ export function EditLiftForm({
         </button>
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || unchanged}
           className="flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-background disabled:opacity-60"
         >
           Save
