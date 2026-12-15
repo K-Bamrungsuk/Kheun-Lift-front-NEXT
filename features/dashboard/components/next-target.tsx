@@ -6,7 +6,6 @@ import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
-import { PassChips } from "@/features/leaderboards/components/my-rank";
 import { closestTargetIndex, itemAtSlide } from "../slide-position";
 import { ExerciseSlider } from "./exercise-slider";
 import { TargetBody } from "./target-body";
@@ -34,12 +33,6 @@ export function NextTarget({
 
       <div aria-live="polite" className="relative -mt-8 grid gap-5 px-6 pb-6 lg:px-8 lg:pb-8">
         <TargetBody standing={standing} />
-        {standing.me && standing.above && (
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-muted">Lift</span>
-            <PassChips target={standing.above} />
-          </div>
-        )}
         <div className="flex items-center justify-between gap-2">
           <Link
             href={boardHref(standing)}

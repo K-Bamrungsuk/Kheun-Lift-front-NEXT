@@ -9,15 +9,6 @@ export const passTarget = ({ weight, reps }: Target): [Target, Target] => [
   { weight: weight + PLATE_JUMP, reps: 1 },
 ];
 
-export function passText(me: Target, above: Target) {
-  if (above.weight > me.weight) {
-    const jump = above.reps >= me.reps ? PLATE_JUMP : 0;
-    return `${Number((above.weight - me.weight + jump).toFixed(1))} kg`;
-  }
-  const reps = above.reps - me.reps + 1;
-  return `${reps} more ${reps === 1 ? "rep" : "reps"}`;
-}
-
 export function leadText(me: Target, below: Target) {
   if (me.weight > below.weight) return `${Number((me.weight - below.weight).toFixed(1))} kg lead`;
   const reps = me.reps - below.reps;

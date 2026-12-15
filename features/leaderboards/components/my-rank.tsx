@@ -79,7 +79,7 @@ function PassHint({ above }: { above: LeaderboardEntry }) {
   );
 }
 
-export function PassChips({ target }: { target: LeaderboardEntry }) {
+function PassChips({ target }: { target: LeaderboardEntry }) {
   const [moreReps, moreWeight] = passTarget(target);
   return (
     <div className="flex flex-wrap items-center gap-2 font-semibold">

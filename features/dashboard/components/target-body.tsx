@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { leadText, passText } from "@/features/leaderboards/pass-target";
+import { leadText } from "@/features/leaderboards/pass-target";
 import type { LeaderboardEntry, Standing } from "@/features/leaderboards/types";
 
 export function TargetBody({ standing }: { standing: Standing }) {
@@ -8,8 +8,8 @@ export function TargetBody({ standing }: { standing: Standing }) {
 
   if (total === 0) {
     return (
-      <Heading note="Log one with a video and be the first on the board.">
-        No verified {exercise.name} lifts in your class yet
+      <Heading note="No verified lifts in your class yet. Log one with a video and be the first on the board.">
+        {exercise.name}
       </Heading>
     );
   }
@@ -34,12 +34,7 @@ export function TargetBody({ standing }: { standing: Standing }) {
   if (above) {
     return (
       <>
-        <div>
-          <p className="mb-1 text-center text-sm text-muted">{exercise.name}</p>
-          <Heading>
-            <span className="text-accent">{passText(me, above)}</span> to pass {above.user.username}
-          </Heading>
-        </div>
+        <Heading>{exercise.name}</Heading>
         <Versus
           left={me}
           leftLabel={<You rank={me.rank} />}
