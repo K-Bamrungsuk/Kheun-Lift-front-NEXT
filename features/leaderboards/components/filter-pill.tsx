@@ -21,14 +21,9 @@ function href(query: Query) {
 
 const styles = {
   segment: {
-    base: "flex min-h-11 items-center justify-center rounded-lg px-2 text-center leading-tight",
+    base: "flex items-center justify-center rounded-lg px-2 text-center leading-tight",
     on: "bg-surface-high font-semibold text-accent shadow-sm shadow-black/30",
     off: "text-muted hover:text-foreground",
-  },
-  picture: {
-    base: "flex flex-col items-center gap-1.5 rounded-xl border p-1 pb-2 text-center sm:p-1.5 text-sm leading-tight",
-    on: "border-accent bg-accent/10 font-semibold text-accent",
-    off: "border-border bg-surface-low text-muted hover:border-accent/40 hover:text-foreground [&_img]:opacity-60 hover:[&_img]:opacity-100",
   },
   chip: {
     base: "flex min-h-11 shrink-0 items-center justify-center rounded-lg border px-3 text-sm tabular-nums",
@@ -81,7 +76,7 @@ export function FilterPill({
     <ModalButton
       label={`${title}: ${value}. Change`}
       labelledBy={id}
-      className="flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-low px-4 text-sm transition-colors hover:bg-surface-high"
+      className="flex h-11 items-center gap-2 rounded-xl border border-border bg-surface-low px-3 text-sm transition-colors hover:bg-surface-high"
       trigger={
         <>
           <span className="text-muted">{title}</span>

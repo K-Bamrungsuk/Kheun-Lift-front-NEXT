@@ -27,20 +27,26 @@ export async function loadLeaderboard(
     if (classes.length > 0) weightClass = String(classes[0].id);
   }
 
-  const boardPromise = getLeaderboard({
-    exerciseId: exercise.id,
-    weightClassId: weightClass,
-    gender,
-  }).catch(notFoundOnBadRequest);
+  const boardsPromise = Promise.all(
+    exercises.map((item) =>
+      getLeaderboard({
+        exerciseId: item.id,
+        weightClassId: weightClass,
+        gender,
+      }).catch(notFoundOnBadRequest),
+    ),
+  );
 
-  const [classes, board] = await Promise.all([classesPromise, boardPromise]);
+  const [classes, boards] = await Promise.all([classesPromise, boardsPromise]);
   return {
     exercises,
     exercise,
     gender,
     classes,
     weightClass,
-    entries: board.data,
-    standing: board.myStanding,
+    boards: boards.map((board) => ({
+      entries: board.data,
+      standing: board.myStanding,
+    })),
   };
 }
