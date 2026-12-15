@@ -74,7 +74,7 @@ export function LeaderboardTable({
                     label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
                     labelledBy="lift-title"
                     wide
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
+                    className="inline-flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
                     trigger={
                       <>
                         <Icon name="play" className="size-3.5 text-accent" />
