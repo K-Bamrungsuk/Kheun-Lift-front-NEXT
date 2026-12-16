@@ -3,6 +3,7 @@ import { userSchema, weightClassSchema } from "@/features/users/types";
 
 export const liftStatusSchema = z.enum(["pending", "verified", "rejected"]);
 export type LiftStatus = z.infer<typeof liftStatusSchema>;
+export type StatusFilter = LiftStatus | "all";
 
 export const liftSchema = z.object({
   id: z.number(),

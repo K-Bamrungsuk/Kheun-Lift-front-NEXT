@@ -1,6 +1,6 @@
 import type { LiftStatus } from "../types";
 
-const statusBadge = {
+export const statusBadge = {
   verified: { glyph: "✓", color: "text-accent" },
   pending: { glyph: "◷", color: "text-muted" },
   rejected: { glyph: "⊘", color: "text-danger" },
