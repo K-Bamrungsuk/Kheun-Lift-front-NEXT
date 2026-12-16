@@ -24,7 +24,7 @@ export function LiftLedger({
     <section
       id="lift-ledger"
       aria-labelledby="lift-ledger-title"
-      className="space-y-3"
+      className={showFilter ? "min-h-104 space-y-3" : "space-y-3"}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2

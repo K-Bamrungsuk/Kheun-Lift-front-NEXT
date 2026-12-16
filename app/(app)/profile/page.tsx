@@ -70,7 +70,7 @@ export default async function ProfilePage() {
           <LiftLedger lifts={lifts} isOwner />
         </div>
       </div>
-      <section aria-labelledby="account-title">
+      <section aria-labelledby="account-title" className="pt-10">
         <h2 id="account-title" className="mb-2 text-sm font-semibold">
           Account
         </h2>
