@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import { bodyWeightMultiple } from "@/features/lifts/body-weight-multiple";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
@@ -69,11 +68,9 @@ function RowNote({ standing }: { standing: Standing }) {
     );
   }
 
-  const multiple = bodyWeightMultiple(me);
   return (
     <>
       Best <LiftValue lift={me} />
-      {multiple && ` · ${multiple}`}
     </>
   );
 }
