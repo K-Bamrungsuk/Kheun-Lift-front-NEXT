@@ -16,7 +16,6 @@ export function LiftLedger({
   empty?: string;
 }) {
   const [filter, setFilter] = useState<StatusFilter>("all");
-  const showFilter = isOwner && lifts.length > 0;
   const shown = lifts.filter((lift) => matchesStatusFilter(lift, filter));
   const emptyMessage = lifts.length === 0 ? empty : `No ${filter} lifts.`;
 
@@ -24,7 +23,7 @@ export function LiftLedger({
     <section
       id="lift-ledger"
       aria-labelledby="lift-ledger-title"
-      className={showFilter ? "min-h-104 space-y-3" : "space-y-3"}
+      className={isOwner && lifts.length > 0 ? "min-h-104 space-y-3" : "space-y-3"}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
@@ -33,7 +32,7 @@ export function LiftLedger({
         >
           Lift ledger
         </h2>
-        {showFilter ? (
+        {isOwner ? (
           <LiftStatusFilter lifts={lifts} value={filter} onChange={setFilter} />
         ) : (
           <span className="text-xs text-muted tabular-nums">
