@@ -59,7 +59,7 @@ function FilterChip({
           {statusBadge[filter].glyph}
         </span>
       )}
-      {count}
+      ( {count} )
     </button>
   );
 }
