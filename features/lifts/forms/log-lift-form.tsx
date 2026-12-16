@@ -73,6 +73,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           name="weight"
           label="Load (kg)"
           min="0.5"
+          max="1000"
           step="0.5"
           defaultValue="100"
         />
@@ -81,6 +82,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           name="reps"
           label="Reps"
           min="1"
+          max="100"
           step="1"
           defaultValue="1"
         />
