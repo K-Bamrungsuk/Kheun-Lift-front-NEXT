@@ -14,7 +14,7 @@ export function LiftStatusFilter({
   onChange: (filter: StatusFilter) => void;
 }) {
   return (
-    <div className="ml-auto flex flex-wrap gap-2">
+    <div className="ml-auto flex flex-wrap gap-1.5 md:gap-2">
       {filters.map((filter) => (
         <FilterChip
           key={filter}
@@ -50,7 +50,7 @@ function FilterChip({
       aria-pressed={active}
       aria-label={`${filter}, ${count} ${count === 1 ? "lift" : "lifts"}`}
       onClick={onClick}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-sm tabular-nums transition-colors ${tone} ${dimmed}`}
+      className={`flex min-h-11 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-sm md:gap-1.5 md:px-3 tabular-nums transition-colors ${tone} ${dimmed}`}
     >
       {filter === "all" ? (
         <span>All</span>
@@ -59,7 +59,7 @@ function FilterChip({
           {statusBadge[filter].glyph}
         </span>
       )}
-      ( {count} )
+      ({count})
     </button>
   );
 }
