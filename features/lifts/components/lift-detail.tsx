@@ -124,7 +124,9 @@ export function LiftDetail({
                 onCancel={() => changeEditing(false)}
               />
             ) : (
-              caption && <LiftCaption caption={caption} />
+              caption && (
+                <LiftCaption username={lift.user.username} caption={caption} />
+              )
             )}
           </div>
         )}
