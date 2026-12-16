@@ -16,9 +16,6 @@ export async function PersonalRecords({ lifts }: { lifts: Lift[] }) {
         >
           Personal records
         </h2>
-        <p className="mt-1 text-xs text-muted">
-          Best verified lift. Bodyweight is yours on the day of the lift.
-        </p>
       </div>
       <ul className="grid grid-cols-3 gap-2.5 text-center">
         {getPersonalRecords(lifts, exercises).map(({ id, name, best }) => (
