@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import { LiftRow } from "@/features/lifts/components/lift-ledger";
+import { LiftRow } from "@/features/lifts/components/lift-row";
 import type { Lift } from "@/features/lifts/types";
 
 export function RecentLifts({ lifts }: { lifts: Lift[] }) {
