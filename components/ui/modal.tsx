@@ -67,17 +67,15 @@ export function Dialog({
       }}
       className={`m-auto w-[calc(100%-2rem)] ${wide ? "max-h-[95dvh] max-w-2xl" : "max-h-[85dvh] max-w-md"} overflow-y-auto rounded-2xl bg-surface text-foreground shadow-2xl backdrop:bg-background/60 backdrop:backdrop-blur-md`}
     >
-      <div className="flex justify-end px-3 pt-3">
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={locked}
-          aria-label="Close"
-          className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-high hover:text-foreground disabled:opacity-60"
-        >
-          <Icon name="x" />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        disabled={locked}
+        aria-label="Close"
+        className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-high hover:text-foreground disabled:opacity-60 md:right-5 md:top-5"
+      >
+        <Icon name="x" />
+      </button>
       <CloseModal value={onClose}>{children}</CloseModal>
     </dialog>,
     document.body,

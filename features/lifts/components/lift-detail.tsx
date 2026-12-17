@@ -53,7 +53,7 @@ export function LiftDetail({
   return (
     <section
       aria-labelledby="lift-title"
-      className="space-y-6 rounded-xl bg-surface p-5 md:p-7"
+      className="mt-14 space-y-6 rounded-xl bg-surface p-5 md:p-7"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">

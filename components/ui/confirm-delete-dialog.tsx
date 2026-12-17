@@ -33,7 +33,7 @@ export function ConfirmDeleteDialog({
 
   return (
     <Dialog labelledBy="confirm-delete-title" locked={pending} onClose={onCancel}>
-      <div className="px-5 pb-6 text-center md:px-7">
+      <div className="px-5 pb-6 pt-14 text-center md:px-7">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
