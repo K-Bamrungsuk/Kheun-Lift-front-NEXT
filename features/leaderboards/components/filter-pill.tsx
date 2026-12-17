@@ -86,7 +86,7 @@ export function FilterPill({
       }
     >
       <div className="space-y-4 px-5 pb-6 pt-5 md:px-7 md:pt-7">
-        <h2 id={id} className="text-lg font-semibold">
+        <h2 id={id} className="font-display text-2xl leading-7">
           {title}
         </h2>
         {children}

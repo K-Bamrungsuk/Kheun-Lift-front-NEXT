@@ -13,7 +13,7 @@ export function Panel({
 }) {
   return (
     <section aria-labelledby={id} className="rounded-xl bg-surface p-5 md:p-7">
-      <h2 id={id} className="mb-5 text-lg font-semibold">
+      <h2 id={id} className="mb-5 font-display text-2xl leading-7">
         {title}
       </h2>
       <Suspense fallback={<Spinner />}>{children}</Suspense>
