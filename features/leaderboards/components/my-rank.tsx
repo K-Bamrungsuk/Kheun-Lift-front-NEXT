@@ -16,12 +16,12 @@ export function MyRank({
     <div className="grid grid-cols-2 items-center gap-x-8 gap-y-4 rounded-xl border border-accent/35 bg-surface p-5 sm:grid-cols-[auto_1fr_auto]">
       <div>
         <p className="text-[10px] uppercase tracking-widest text-muted">Your rank</p>
-        <p className="mt-1.5 text-3xl font-semibold leading-none tabular-nums text-accent">
+        <p className="mt-1.5 text-3xl font-display leading-none tabular-nums text-accent">
           {me ? me.rank : <None />}
           {total > 0 && (
             <>
               {" "}
-              <span className="text-sm font-normal text-muted">of {total}</span>
+              <span className="font-sans text-sm font-normal text-muted">of {total}</span>
             </>
           )}
         </p>

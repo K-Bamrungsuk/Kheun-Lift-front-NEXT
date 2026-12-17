@@ -12,7 +12,7 @@ function rankStyle(rank: number) {
 export function RankBadge({ rank }: { rank: number }) {
   return (
     <span
-      className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold tabular-nums ${rankStyle(rank)}`}
+      className={`grid size-11 shrink-0 place-items-center rounded-full text-xl font-display leading-none tabular-nums ${rankStyle(rank)}`}
     >
       {rank}
     </span>
