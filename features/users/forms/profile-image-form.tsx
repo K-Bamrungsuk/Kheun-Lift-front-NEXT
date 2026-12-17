@@ -13,9 +13,6 @@ import { AvatarCropper } from "../components/avatar-cropper";
 import { cropImage } from "../crop-image";
 import type { User } from "../types";
 
-// Same limit as Go; checked here too so the user sees the error at once.
-const MAX_SIZE = 2 * 1024 * 1024;
-
 const buttonClass =
   "flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-xl px-4 disabled:opacity-60";
 const primaryClass = `${buttonClass} bg-accent font-semibold text-background`;
@@ -43,10 +40,6 @@ export function ProfileImageForm({ user }: { user: User }) {
     // Clear it so picking the same file again still fires change.
     input.value = "";
     if (!file) return;
-    if (file.size > MAX_SIZE) {
-      setError("Image must be 2 MB or smaller.");
-      return;
-    }
     setError("");
     setArea(null);
     setPicked(URL.createObjectURL(file));
@@ -113,7 +106,7 @@ export function ProfileImageForm({ user }: { user: User }) {
         />
       )}
       <p id={hintId} className="mt-3 text-xs text-muted">
-        JPEG, PNG or WebP, up to 2 MB
+        JPEG, PNG or WebP
       </p>
       {error && (
         <p role="alert" className="mt-3 text-sm text-danger">
