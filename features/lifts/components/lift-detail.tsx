@@ -46,7 +46,7 @@ export function LiftDetail({
     await deleteLift(lift.id);
     setConfirming(false);
     close();
-    toast.success("Lift deleted", { className: "toast-danger" });
+    toast.success("Lift deleted");
     router.refresh();
   }
 

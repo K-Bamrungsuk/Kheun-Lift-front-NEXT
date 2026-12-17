@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
 import { login } from "../api";
 import { Field } from "@/components/ui/field";
@@ -21,7 +20,6 @@ export function LoginForm() {
     startTransition(async () => {
       try {
         await login(String(form.get("email")), String(form.get("password")));
-        toast.success("Welcome back");
         router.replace("/dashboard");
         router.refresh();
       } catch (err) {
