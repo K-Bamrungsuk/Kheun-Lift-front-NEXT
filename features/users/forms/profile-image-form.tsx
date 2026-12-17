@@ -2,12 +2,15 @@
 
 import { useEffect, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import type { Area } from "react-easy-crop";
 import { toast } from "react-toastify";
 import { Avatar } from "@/components/ui/avatar";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { deleteProfileImage, uploadProfileImage } from "../api";
+import { AvatarCropper } from "../components/avatar-cropper";
+import { cropImage } from "../crop-image";
 import type { User } from "../types";
 
 // Same limit as Go; checked here too so the user sees the error at once.
@@ -24,15 +27,14 @@ export function ProfileImageForm({ user }: { user: User }) {
   const close = useCloseModal();
   const hintId = useId();
   const [error, setError] = useState("");
-  const [picked, setPicked] = useState<{ file: File; url: string } | null>(
-    null,
-  );
+  const [picked, setPicked] = useState<string | null>(null);
+  const [area, setArea] = useState<Area | null>(null);
   // Pending lasts until router.refresh() shows the result.
   const [pending, startTransition] = useTransition();
 
   useEffect(() => {
     if (!picked) return;
-    return () => URL.revokeObjectURL(picked.url);
+    return () => URL.revokeObjectURL(picked);
   }, [picked]);
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -46,7 +48,8 @@ export function ProfileImageForm({ user }: { user: User }) {
       return;
     }
     setError("");
-    setPicked({ file, url: URL.createObjectURL(file) });
+    setArea(null);
+    setPicked(URL.createObjectURL(file));
   }
 
   function run(action: () => Promise<unknown>, onDone?: () => void) {
@@ -66,6 +69,27 @@ export function ProfileImageForm({ user }: { user: User }) {
     });
   }
 
+  async function handleApply() {
+    if (!picked || !area) return;
+    const file = await cropImage(picked, area);
+    if (!file) {
+      setError("Could not crop the image. Try another one.");
+      return;
+    }
+    run(
+      () => uploadProfileImage(file),
+      () => {
+        close();
+        toast.success("Profile image updated");
+      },
+    );
+  }
+
+  function handleImageError() {
+    setPicked(null);
+    setError("Cannot read this image.");
+  }
+
   function handleCancel() {
     setError("");
     setPicked(null);
@@ -73,13 +97,21 @@ export function ProfileImageForm({ user }: { user: User }) {
 
   return (
     <div className="text-center">
-      <Avatar
-        src={picked?.url ?? user.profileImage}
-        alt={
-          picked ? "Selected image preview" : `${user.username} profile image`
-        }
-        className={`mx-auto block size-28 transition-opacity ${pending ? "opacity-40" : ""}`}
-      />
+      {picked ? (
+        <div className={`transition-opacity ${pending ? "opacity-40" : ""}`}>
+          <AvatarCropper
+            src={picked}
+            onCropComplete={setArea}
+            onError={handleImageError}
+          />
+        </div>
+      ) : (
+        <Avatar
+          src={user.profileImage}
+          alt={`${user.username} profile image`}
+          className="mx-auto block size-28"
+        />
+      )}
       <p id={hintId} className="mt-3 text-xs text-muted">
         JPEG, PNG or WebP, up to 2 MB
       </p>
@@ -88,21 +120,13 @@ export function ProfileImageForm({ user }: { user: User }) {
           {error}
         </p>
       )}
-      <div className="mt-5 flex gap-2">
+      <div className="mx-auto mt-5 flex max-w-74 gap-2">
         {picked ? (
           <>
             <button
               type="button"
-              onClick={() =>
-                run(
-                  () => uploadProfileImage(picked.file),
-                  () => {
-                    close();
-                    toast.success("Profile image updated");
-                  },
-                )
-              }
-              disabled={pending}
+              onClick={handleApply}
+              disabled={pending || !area}
               className={primaryClass}
             >
               Apply
