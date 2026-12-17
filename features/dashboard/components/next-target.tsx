@@ -23,7 +23,7 @@ export function NextTarget({
   return (
     <section
       aria-labelledby="next-target-title"
-      className="flex flex-col overflow-hidden rounded-[20px] border border-accent/30 bg-surface lg:row-span-2"
+      className="flex flex-col overflow-hidden rounded-[20px] border border-accent/30 bg-surface lg:row-span-2 lg:h-[40.5rem]"
     >
       <ExerciseSlider
         exerciseNames={standings.map((s) => s.exercise.name)}
