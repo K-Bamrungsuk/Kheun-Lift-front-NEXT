@@ -38,58 +38,61 @@ export function LeaderboardTable({
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
-          {entries.map((entry) => {
-            const isMe = entry.userId === meId;
-            const isTop3 = entry.rank <= 3;
-            return (
-              <tr key={entry.id} className={isMe ? "bg-accent/10" : ""}>
-                <td className="px-3 py-3 tabular-nums md:px-5">
-                  <RankBadge rank={entry.rank} />
-                </td>
-                <th scope="row" className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
-                  <Link
-                    href={isMe ? "/profile" : `/users/${entry.userId}`}
-                    className="inline-flex min-h-11 items-center gap-3 align-middle transition-colors hover:text-accent"
-                  >
-                    <Avatar src={entry.user.profileImage} alt="" className="size-9 max-sm:hidden" />
-                    <span className="break-all">
-                      {entry.user.username}
-                    </span>
-                  </Link>
-                  {isMe && (
-                    <span className="ml-2 rounded bg-surface-high px-1.5 py-1 align-middle text-[9px] uppercase text-accent">
-                      You
-                    </span>
-                  )}
-                </th>
-                <td className="hidden whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-muted sm:table-cell md:px-5">
-                  <time dateTime={entry.createdAt}>
-                    {formatLiftDateTime(entry.createdAt)}
-                  </time>
-                </td>
-                <td
-                  className={`whitespace-nowrap px-3 py-3 text-right text-base tabular-nums md:px-5 ${isTop3 ? "font-bold" : ""}`}
-                >
-                  <ModalButton
-                    label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
-                    labelledBy="lift-title"
-                    wide
-                    className="inline-flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
-                    trigger={
-                      <>
-                        <Icon name="play" className="size-3.5 text-accent" />
-                        <LiftValue lift={entry} />
-                      </>
-                    }
-                  >
-                    <LiftDetail lift={entry} isOwner={isMe} />
-                  </ModalButton>
-                </td>
-              </tr>
-            );
-          })}
+          {entries.map((entry) => (
+            <LeaderboardRow key={entry.id} entry={entry} isMe={entry.userId === meId} />
+          ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolean }) {
+  const isTop3 = entry.rank <= 3;
+  return (
+    <tr className={isMe ? "bg-accent/10" : ""}>
+      <td className="px-3 py-3 tabular-nums md:px-5">
+        <RankBadge rank={entry.rank} />
+      </td>
+      <th scope="row" className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
+        <Link
+          href={isMe ? "/profile" : `/users/${entry.userId}`}
+          className="inline-flex min-h-11 items-center gap-3 align-middle transition-colors hover:text-accent"
+        >
+          <Avatar src={entry.user.profileImage} alt="" className="size-9 max-sm:hidden" />
+          <span className="break-all">
+            {entry.user.username}
+          </span>
+        </Link>
+        {isMe && (
+          <span className="ml-2 rounded bg-surface-high px-1.5 py-1 align-middle text-[9px] uppercase text-accent">
+            You
+          </span>
+        )}
+      </th>
+      <td className="hidden whitespace-nowrap px-3 py-3 text-right text-xs tabular-nums text-muted sm:table-cell md:px-5">
+        <time dateTime={entry.createdAt}>
+          {formatLiftDateTime(entry.createdAt)}
+        </time>
+      </td>
+      <td
+        className={`whitespace-nowrap px-3 py-3 text-right text-base tabular-nums md:px-5 ${isTop3 ? "font-bold" : ""}`}
+      >
+        <ModalButton
+          label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
+          labelledBy="lift-title"
+          wide
+          className="inline-flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
+          trigger={
+            <>
+              <Icon name="play" className="size-3.5 text-accent" />
+              <LiftValue lift={entry} />
+            </>
+          }
+        >
+          <LiftDetail lift={entry} isOwner={isMe} />
+        </ModalButton>
+      </td>
+    </tr>
   );
 }
