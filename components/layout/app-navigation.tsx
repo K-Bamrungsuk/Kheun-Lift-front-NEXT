@@ -12,7 +12,7 @@ const navigation = [
   { name: "Profile", href: "/profile", icon: "user" },
 ] as const;
 
-export function DesktopNav({ logLift }: { logLift: React.ReactNode }) {
+export function DesktopNav({ logLiftButton }: { logLiftButton: React.ReactNode }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main navigation" className="flex items-center gap-1">
@@ -24,19 +24,7 @@ export function DesktopNav({ logLift }: { logLift: React.ReactNode }) {
           className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium"
         />
       ))}
-      <ModalButton
-        label="Log lift"
-        labelledBy="attempt-title"
-        className="ml-2 flex min-h-11 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
-        trigger={
-          <>
-            <Icon name="plus" className="size-4" />
-            Log lift
-          </>
-        }
-      >
-        {logLift}
-      </ModalButton>
+      {logLiftButton}
     </nav>
   );
 }

@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/ui/icon";
-import { ModalButton } from "@/components/ui/modal";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
 import { closestTargetIndex, itemAtSlide } from "../slide-position";
@@ -12,10 +10,10 @@ import { TargetBody } from "./target-body";
 
 export function NextTarget({
   standings,
-  logLift,
+  logLiftButton,
 }: {
   standings: Standing[];
-  logLift: React.ReactNode;
+  logLiftButton: React.ReactNode;
 }) {
   const [slide, setSlide] = useState(() => closestTargetIndex(standings));
   const standing = itemAtSlide(standings, slide);
@@ -37,19 +35,7 @@ export function NextTarget({
           <ArrowLink href={boardHref(standing)}>
             {standing.exercise.name} leaderboard
           </ArrowLink>
-          <ModalButton
-            label="Log lift"
-            labelledBy="attempt-title"
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-accent/40 pl-3 pr-4 text-sm font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-background"
-            trigger={
-              <>
-                <Icon name="plus" className="size-4" />
-                Log lift
-              </>
-            }
-          >
-            {logLift}
-          </ModalButton>
+          {logLiftButton}
         </div>
       </div>
     </section>

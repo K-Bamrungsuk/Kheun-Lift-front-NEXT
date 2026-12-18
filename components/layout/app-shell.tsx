@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/app/icon.png";
+import { LogLiftButton } from "@/features/lifts/components/log-lift-button";
 import { LogLiftPanel } from "@/features/lifts/components/log-lift-panel";
 import type { User } from "@/features/users/types";
 import { DesktopNav, MobileNav } from "./app-navigation";
@@ -37,7 +38,7 @@ export function AppShell({
           </Link>
           <div className="flex items-center gap-3">
             <div className="hidden md:flex">
-              <DesktopNav logLift={<LogLiftPanel />} />
+              <DesktopNav logLiftButton={<LogLiftButton className="ml-2" />} />
             </div>
             <UserMenu profileImage={user.profileImage} />
           </div>
