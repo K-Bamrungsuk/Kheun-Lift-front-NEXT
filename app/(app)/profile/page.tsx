@@ -1,8 +1,4 @@
 import type { Metadata } from "next";
-import { Avatar } from "@/components/ui/avatar";
-import { Icon } from "@/components/ui/icon";
-import { ModalButton } from "@/components/ui/modal";
-import { Panel } from "@/components/ui/panel";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
@@ -10,9 +6,9 @@ import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe } from "@/features/users/api-server";
 import { UserCard } from "@/features/users/components/user-card";
 import { DeleteAccountButton } from "@/features/users/components/delete-account-button";
+import { EditProfileButton } from "@/features/users/components/edit-profile-button";
 import { ProfileHeader } from "@/features/users/components/profile-header";
-import { ProfileForm } from "@/features/users/forms/profile-form";
-import { ProfileImageForm } from "@/features/users/forms/profile-image-form";
+import { ProfileImageButton } from "@/features/users/components/profile-image-button";
 
 export const metadata: Metadata = { title: "Profile | Kheun Lift" };
 
@@ -25,37 +21,8 @@ export default async function ProfilePage() {
         <UserCard
           user={user}
           label="Lifter profile"
-          action={
-            <ModalButton
-              label="Edit profile"
-              labelledBy="edit-profile-title"
-              className="absolute right-3 top-3 grid size-11 place-items-center rounded-xl border-2 border-border text-muted transition-colors hover:bg-surface-high hover:text-foreground"
-              trigger={<Icon name="pencil" className="size-5" />}
-            >
-              <Panel id="edit-profile-title" title="Edit profile">
-                <ProfileForm user={user} />
-              </Panel>
-            </ModalButton>
-          }
-          avatar={
-            <ModalButton
-              label="Change profile image"
-              labelledBy="image-title"
-              className="relative shrink-0 rounded-full"
-              trigger={
-                <>
-                  <Avatar src={user.profileImage} alt="" className="size-16" />
-                  <span className="absolute -bottom-0.5 -right-0.5 grid size-6 place-items-center rounded-full border-2 border-surface bg-accent text-background">
-                    <Icon name="camera" className="size-3.5" />
-                  </span>
-                </>
-              }
-            >
-              <Panel id="image-title" title="Profile image">
-                <ProfileImageForm user={user} />
-              </Panel>
-            </ModalButton>
-          }
+          action={<EditProfileButton user={user} />}
+          avatar={<ProfileImageButton user={user} />}
         />
         <div className="md:order-first md:col-span-2">
           <PersonalRecords lifts={lifts} />
