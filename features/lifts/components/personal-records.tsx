@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/ui/section-header";
 import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
 import { getExercises } from "../api-server";
 import { bodyWeightMultiple } from "../body-weight-multiple";
@@ -9,14 +10,7 @@ export async function PersonalRecords({ lifts }: { lifts: Lift[] }) {
 
   return (
     <section aria-labelledby="records-title" className="space-y-3">
-      <div>
-        <h2
-          id="records-title"
-          className="text-xs font-semibold uppercase tracking-widest text-muted"
-        >
-          Personal records
-        </h2>
-      </div>
+      <SectionHeader id="records-title" title="Personal records" />
       <ul className="grid grid-cols-3 gap-2.5 text-center">
         {getPersonalRecords(lifts, exercises).map(({ id, name, best }) => (
           <RecordCard key={id} name={name} best={best} />

@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
 import { closestTargetIndex, itemAtSlide } from "../slide-position";
+import { ArrowLink } from "./arrow-link";
 import { ExerciseSlider } from "./exercise-slider";
 import { TargetBody } from "./target-body";
 
@@ -34,13 +34,9 @@ export function NextTarget({
       <div aria-live="polite" className="relative -mt-8 grid gap-5 px-6 pb-6 lg:px-8 lg:pb-8">
         <TargetBody standing={standing} />
         <div className="flex items-center justify-between gap-2">
-          <Link
-            href={boardHref(standing)}
-            className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent transition-colors hover:text-foreground"
-          >
+          <ArrowLink href={boardHref(standing)}>
             {standing.exercise.name} leaderboard
-            <Icon name="arrowRight" className="size-4 shrink-0" />
-          </Link>
+          </ArrowLink>
           <ModalButton
             label="Log lift"
             labelledBy="attempt-title"

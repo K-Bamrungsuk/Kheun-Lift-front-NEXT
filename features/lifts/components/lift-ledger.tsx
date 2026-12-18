@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionHeader } from "@/components/ui/section-header";
 import { matchesStatusFilter } from "../matches-status-filter";
 import type { Lift, StatusFilter } from "../types";
 import { LiftRow } from "./lift-row";
@@ -25,13 +26,7 @@ export function LiftLedger({
       aria-labelledby="lift-ledger-title"
       className={isOwner && lifts.length > 0 ? "min-h-104 space-y-3" : "space-y-3"}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2
-          id="lift-ledger-title"
-          className="text-xs font-semibold uppercase tracking-widest text-muted"
-        >
-          Lift ledger
-        </h2>
+      <SectionHeader id="lift-ledger-title" title="Lift ledger">
         {isOwner ? (
           <LiftStatusFilter lifts={lifts} value={filter} onChange={setFilter} />
         ) : (
@@ -39,7 +34,7 @@ export function LiftLedger({
             {lifts.length} {lifts.length === 1 ? "entry" : "entries"}
           </span>
         )}
-      </div>
+      </SectionHeader>
       {shown.length === 0 ? (
         <p className="rounded-xl bg-surface p-5 text-sm text-muted">{emptyMessage}</p>
       ) : (

@@ -1,24 +1,16 @@
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
+import { SectionHeader } from "@/components/ui/section-header";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
+import { ArrowLink } from "./arrow-link";
 
 export function StandingList({ standings }: { standings: Standing[] }) {
   return (
     <section aria-labelledby="standings-title">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="standings-title" className="text-xs font-semibold uppercase tracking-widest text-muted">
-          Your standings
-        </h2>
-        <Link
-          href="/leaderboard"
-          className="flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-accent transition-colors hover:text-foreground"
-        >
-          Leaderboard
-          <Icon name="arrowRight" className="size-4" />
-        </Link>
-      </div>
+      <SectionHeader id="standings-title" title="Your standings">
+        <ArrowLink href="/leaderboard">Leaderboard</ArrowLink>
+      </SectionHeader>
       <ul className="mt-1 grid gap-2">
         {standings.map((standing) => (
           <li key={standing.exerciseId}>
