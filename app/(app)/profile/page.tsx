@@ -10,6 +10,7 @@ import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe } from "@/features/users/api-server";
 import { UserCard } from "@/features/users/components/user-card";
 import { DeleteAccountButton } from "@/features/users/components/delete-account-button";
+import { ProfileHeader } from "@/features/users/components/profile-header";
 import { ProfileForm } from "@/features/users/forms/profile-form";
 import { ProfileImageForm } from "@/features/users/forms/profile-image-form";
 
@@ -19,14 +20,7 @@ export default async function ProfilePage() {
   const [user, lifts] = await Promise.all([getMe(), getMyLifts()]);
   return (
     <>
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          Profile
-        </h1>
-        <p className="mt-2 text-sm text-muted">
-          Your identity. Your lifts. Your progress.
-        </p>
-      </header>
+      <ProfileHeader />
       <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
         <UserCard
           user={user}
