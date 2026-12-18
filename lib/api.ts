@@ -21,13 +21,15 @@ export async function request<Schema extends z.ZodType>(
   if (typeof init.body === "string") headers.set("Content-Type", "application/json");
 
   const res = await fetch(baseUrl + path, { ...init, headers });
-  const body = await res.json().catch(() => null);
+  const body: unknown = await res.json().catch(() => null);
 
   if (!res.ok) {
-    throw new ApiError(res.status, body?.message ?? "Something went wrong.");
+    const message = z.object({ message: z.string() }).safeParse(body).data?.message;
+    throw new ApiError(res.status, message ?? "Something went wrong.");
   }
 
-  const parsed = schema.safeParse(whole ? body : body?.data);
+  const data = whole ? body : z.object({ data: z.unknown() }).safeParse(body).data?.data;
+  const parsed = schema.safeParse(data);
   if (!parsed.success) {
     console.error(path, z.prettifyError(parsed.error));
     throw new ApiError(502, "Unexpected response from the server.");
