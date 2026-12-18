@@ -4,20 +4,8 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { useCloseModal } from "@/hooks/use-close-modal";
-
-type Query = {
-  exercise?: string | number;
-  gender?: string;
-  weightClass?: string | number;
-};
-
-function href(query: Query) {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (value !== undefined) params.set(key, String(value));
-  }
-  return `/leaderboard?${params}`;
-}
+import { leaderboardHref } from "../board-href";
+import type { LeaderboardQuery } from "../types";
 
 const styles = {
   segment: {
@@ -38,7 +26,7 @@ export function Pill({
   variant = "chip",
   children,
 }: {
-  query: Query;
+  query: LeaderboardQuery;
   active: boolean;
   variant?: keyof typeof styles;
   children: React.ReactNode;
@@ -47,7 +35,7 @@ export function Pill({
   const close = useCloseModal();
   return (
     <Link
-      href={href(query)}
+      href={leaderboardHref(query)}
       onNavigate={(event) => {
         if (!active) return;
         event.preventDefault();

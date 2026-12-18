@@ -20,3 +20,9 @@ export const standingSchema = z.object({
   median: leaderboardEntrySchema.nullable(),
 });
 export type Standing = z.infer<typeof standingSchema>;
+
+export type LeaderboardQuery = {
+  exercise?: string | number;
+  gender?: string;
+  weightClass?: string | number;
+};
