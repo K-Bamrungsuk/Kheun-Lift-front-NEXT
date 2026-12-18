@@ -8,7 +8,8 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { errorMessage } from "@/lib/api";
 import { updateMe } from "../api";
-import { genderSchema, type UpdateUserRequest, type User } from "../types";
+import { profileChanges, profileDefaults } from "../profile-changes";
+import type { User } from "../types";
 
 export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
@@ -16,35 +17,11 @@ export function ProfileForm({ user }: { user: User }) {
   const uid = useId();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const saved = {
-    username: user.username,
-    gender: user.gender ?? "",
-    bodyWeight: user.bodyWeight?.toString() ?? "",
-    height: user.height?.toString() ?? "",
-    dateOfBirth: user.dateOfBirth?.slice(0, 10) ?? "",
-  };
+  const saved = profileDefaults(user);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const username = String(form.get("username")).trim();
-    const gender = genderSchema.safeParse(form.get("gender")).data;
-    const bodyWeight = String(form.get("bodyWeight"));
-    const height = String(form.get("height"));
-    const dateOfBirth = String(form.get("dateOfBirth"));
-
-    const changes: UpdateUserRequest = {};
-    if (username !== saved.username) changes.username = username;
-    if (gender && gender !== saved.gender) changes.gender = gender;
-    if (bodyWeight !== saved.bodyWeight)
-      changes.bodyWeight = Number(bodyWeight);
-    // Go clears height and dateOfBirth when it gets null.
-    if (height !== saved.height) {
-      changes.height = height === "" ? null : Number(height);
-    }
-    if (dateOfBirth !== saved.dateOfBirth) {
-      changes.dateOfBirth = dateOfBirth === "" ? null : dateOfBirth;
-    }
+    const changes = profileChanges(new FormData(event.currentTarget), user);
 
     if (Object.keys(changes).length === 0) {
       close();
