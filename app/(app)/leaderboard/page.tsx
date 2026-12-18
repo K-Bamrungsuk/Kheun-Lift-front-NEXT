@@ -8,25 +8,20 @@ import { getMe } from "@/features/users/api-server";
 
 export const metadata: Metadata = { title: "Leaderboard | Kheun Lift" };
 
-const first = (value: string | string[] | undefined) =>
-  Array.isArray(value) ? value[0] : value;
-
 export default async function LeaderboardPage({
   searchParams,
 }: PageProps<"/leaderboard">) {
   const [params, me] = await Promise.all([searchParams, getMe()]);
-  const { exercises, exercise, gender, classes, weightClass, boards } =
-    await loadLeaderboard(
-      {
-        exercise: first(params.exercise),
-        gender: first(params.gender),
-        weightClass: first(params.weightClass),
-      },
-      me,
-    );
-  const classLabel = classes.find((item) => String(item.id) === weightClass)?.name;
-  const isOwnBoard =
-    me.gender === gender && String(me.weightClass?.id) === weightClass;
+  const {
+    exercises,
+    exercise,
+    gender,
+    classes,
+    weightClass,
+    classLabel,
+    isOwnBoard,
+    boards,
+  } = await loadLeaderboard(params, me);
 
   return (
     <>

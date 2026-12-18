@@ -4,10 +4,18 @@ import type { User } from "@/features/users/types";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 import { getLeaderboard, getWeightClasses } from "./api-server";
 
+const first = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? value[0] : value;
+
 export async function loadLeaderboard(
-  query: { exercise?: string; gender?: string; weightClass?: string },
+  params: Record<string, string | string[] | undefined>,
   me: User,
 ) {
+  const query = {
+    exercise: first(params.exercise),
+    gender: first(params.gender),
+    weightClass: first(params.weightClass),
+  };
   const exercises = await getExercises();
   const exercise = query.exercise
     ? exercises.find((item) => String(item.id) === query.exercise)
@@ -44,6 +52,8 @@ export async function loadLeaderboard(
     gender,
     classes,
     weightClass,
+    classLabel: classes.find((item) => String(item.id) === weightClass)?.name,
+    isOwnBoard: me.gender === gender && String(me.weightClass?.id) === weightClass,
     boards: boards.map((board) => ({
       entries: board.data,
       standing: board.myStanding,
