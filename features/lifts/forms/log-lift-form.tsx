@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
-import { errorMessage } from "@/lib/api";
+import { useSubmit } from "@/hooks/use-submit";
 import { createLift } from "../api";
 import type { Exercise } from "../types";
 
@@ -15,17 +15,14 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
   const router = useRouter();
   const close = useCloseModal();
   const uid = useId();
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const { error, pending, run } = useSubmit();
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const caption = String(form.get("caption")).trim();
 
-    setPending(true);
-    setError("");
-    try {
+    run(async () => {
       await createLift({
         exerciseId: Number(form.get("exerciseId")),
         weight: Number(form.get("weight")),
@@ -37,10 +34,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
       close();
       toast.success("Lift submitted for verification");
       router.refresh();
-    } catch (err) {
-      setError(errorMessage(err));
-      setPending(false);
-    }
+    });
   }
 
   return (

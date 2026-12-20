@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { errorMessage } from "@/lib/api";
+import { useSubmit } from "@/hooks/use-submit";
 import { Icon } from "./icon";
 import { Dialog } from "./modal";
 import { WorkingOverlay } from "./working-overlay";
@@ -17,19 +16,7 @@ export function ConfirmDeleteDialog({
   onCancel: () => void;
   children: React.ReactNode;
 }) {
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
-
-  async function handleConfirm() {
-    setPending(true);
-    setError("");
-    try {
-      await onConfirm();
-    } catch (err) {
-      setError(errorMessage(err));
-      setPending(false);
-    }
-  }
+  const { error, pending, run } = useSubmit();
 
   return (
     <Dialog locked={pending} onClose={onCancel}>
@@ -58,7 +45,7 @@ export function ConfirmDeleteDialog({
           </button>
           <button
             type="button"
-            onClick={handleConfirm}
+            onClick={() => run(onConfirm)}
             disabled={pending}
             className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-danger px-4 font-semibold text-background disabled:opacity-60"
           >

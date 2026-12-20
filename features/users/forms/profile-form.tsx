@@ -1,12 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
-import { errorMessage } from "@/lib/api";
+import { useSubmit } from "@/hooks/use-submit";
 import { updateMe } from "../api";
 import { profileChanges, profileDefaults } from "../profile-changes";
 import type { User } from "../types";
@@ -15,11 +15,10 @@ export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
   const uid = useId();
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const { error, pending, run } = useSubmit();
   const saved = profileDefaults(user);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const changes = profileChanges(new FormData(event.currentTarget), user);
 
@@ -28,17 +27,12 @@ export function ProfileForm({ user }: { user: User }) {
       return;
     }
 
-    setPending(true);
-    setError("");
-    try {
+    run(async () => {
       await updateMe(changes);
       close();
       toast.success("Profile saved");
       router.refresh();
-    } catch (err) {
-      setError(errorMessage(err));
-      setPending(false);
-    }
+    });
   }
 
   return (

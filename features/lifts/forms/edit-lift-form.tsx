@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
-import { errorMessage } from "@/lib/api";
+import { useSubmit } from "@/hooks/use-submit";
 import { updateLiftCaption } from "../api";
 
 export function EditLiftForm({
@@ -16,22 +16,16 @@ export function EditLiftForm({
   onSaved: (caption: string | null) => void;
   onCancel: () => void;
 }) {
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
+  const { error, pending, run } = useSubmit();
   const [value, setValue] = useState(caption ?? "");
   const unchanged = value.trim() === (caption ?? "");
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaving(true);
-    setError("");
-    try {
+    run(async () => {
       const updated = await updateLiftCaption(liftId, value.trim());
       onSaved(updated.caption);
-    } catch (err) {
-      setError(errorMessage(err));
-      setSaving(false);
-    }
+    });
   }
 
   return (
@@ -49,7 +43,7 @@ export function EditLiftForm({
       <div className="flex justify-end gap-2">
         <button
           type="button"
-          disabled={saving}
+          disabled={pending}
           onClick={onCancel}
           className="min-h-11 rounded-xl px-4 text-muted transition-colors hover:bg-surface-high disabled:opacity-60"
         >
@@ -57,12 +51,12 @@ export function EditLiftForm({
         </button>
         <button
           type="submit"
-          disabled={saving || unchanged}
+          disabled={pending || unchanged}
           className="flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-background disabled:opacity-60"
         >
           Save
         </button>
-        {saving && <WorkingOverlay label="Saving" />}
+        {pending && <WorkingOverlay label="Saving" />}
       </div>
       {error && (
         <p className="text-sm text-danger">
