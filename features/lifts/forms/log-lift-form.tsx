@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { useSubmit } from "@/hooks/use-submit";
@@ -107,14 +108,10 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
             {error}
           </p>
         )}
-        <button
-          type="submit"
-          disabled={pending}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
-        >
+        <SubmitButton pending={pending}>
           <Icon name="shieldCheck" />
           Submit lift
-        </button>
+        </SubmitButton>
         {pending && <WorkingOverlay label="Submitting" />}
       </div>
     </form>

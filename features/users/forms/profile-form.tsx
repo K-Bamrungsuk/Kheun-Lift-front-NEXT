@@ -4,6 +4,7 @@ import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { Field } from "@/components/ui/field";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { useSubmit } from "@/hooks/use-submit";
@@ -99,13 +100,9 @@ export function ProfileForm({ user }: { user: User }) {
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60 sm:col-span-2"
-      >
+      <SubmitButton pending={pending} className="sm:col-span-2">
         Save profile
-      </button>
+      </SubmitButton>
       {pending && <WorkingOverlay label="Saving" />}
     </form>
   );

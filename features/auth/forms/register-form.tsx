@@ -7,6 +7,7 @@ import { errorMessage } from "@/lib/api";
 import { login, register } from "../api";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function RegisterForm() {
@@ -59,13 +60,7 @@ export function RegisterForm() {
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
-      >
-        Create account
-      </button>
+      <SubmitButton pending={pending}>Create account</SubmitButton>
       {pending && <WorkingOverlay label="Creating account" />}
     </form>
   );
