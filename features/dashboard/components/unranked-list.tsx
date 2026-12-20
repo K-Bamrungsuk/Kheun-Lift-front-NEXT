@@ -3,8 +3,8 @@ import { ArrowLink } from "./arrow-link";
 
 export function UnrankedList({ exerciseNames }: { exerciseNames: string[] }) {
   return (
-    <section aria-labelledby="standings-title">
-      <SectionHeader id="standings-title" title="Your standings">
+    <section>
+      <SectionHeader title="Your standings">
         <ArrowLink href="/leaderboard">Leaderboard</ArrowLink>
       </SectionHeader>
       <ul className="mt-1 grid gap-2">

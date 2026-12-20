@@ -65,7 +65,7 @@ export function EditLiftForm({
         {saving && <WorkingOverlay label="Saving" />}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-danger">
+        <p className="text-sm text-danger">
           {error}
         </p>
       )}

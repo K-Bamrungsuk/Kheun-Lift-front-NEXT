@@ -12,9 +12,9 @@ export function AccountSwitchLink({
   return (
     <div className="mt-8">
       <p className="flex items-center gap-3 text-sm text-muted">
-        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        <span className="h-px flex-1 bg-border" />
         {question}
-        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+        <span className="h-px flex-1 bg-border" />
       </p>
       <Link
         href={href}

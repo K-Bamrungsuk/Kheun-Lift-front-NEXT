@@ -23,10 +23,9 @@ export function LiftLedger({
   return (
     <section
       id="lift-ledger"
-      aria-labelledby="lift-ledger-title"
       className={isOwner && lifts.length > 0 ? "min-h-104 space-y-3" : "space-y-3"}
     >
-      <SectionHeader id="lift-ledger-title" title="Lift ledger">
+      <SectionHeader title="Lift ledger">
         {isOwner ? (
           <LiftStatusFilter lifts={lifts} value={filter} onChange={setFilter} />
         ) : (

@@ -30,10 +30,6 @@ export function AvatarCropper({
           onZoomChange={setZoom}
           onCropComplete={(_, pixels) => onCropComplete(pixels)}
           mediaProps={{ onError }}
-          cropperProps={{
-            role: "group",
-            "aria-label": "Crop area, drag or use arrow keys",
-          }}
           classes={{
             cropAreaClassName:
               "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",

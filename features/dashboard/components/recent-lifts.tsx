@@ -5,8 +5,8 @@ import { ArrowLink } from "./arrow-link";
 
 export function RecentLifts({ lifts }: { lifts: Lift[] }) {
   return (
-    <section aria-labelledby="recent-lifts-title">
-      <SectionHeader id="recent-lifts-title" title="Recent lifts">
+    <section>
+      <SectionHeader title="Recent lifts">
         <ArrowLink href="/profile#lift-ledger">All lifts</ArrowLink>
       </SectionHeader>
       {lifts.length === 0 ? (

@@ -29,10 +29,7 @@ export function LiftVideo({ lift }: { lift: Lift }) {
       <span className="grid size-14 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
         <Icon name="play" className="ml-0.5 size-6" />
       </span>
-      <span>
-        This video can&apos;t play here.
-        <span className="sr-only"> Open the video link in a new tab.</span>
-      </span>
+      <span>This video can&apos;t play here.</span>
     </a>
   );
 }

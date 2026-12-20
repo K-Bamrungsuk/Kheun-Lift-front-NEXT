@@ -8,11 +8,10 @@ export function EditProfileButton({ user }: { user: User }) {
   return (
     <ModalButton
       label="Edit profile"
-      labelledBy="edit-profile-title"
       className="absolute right-3 top-3 grid size-11 place-items-center rounded-xl border-2 border-border text-muted transition-colors hover:bg-surface-high hover:text-foreground"
       trigger={<Icon name="pencil" className="size-5" />}
     >
-      <Panel id="edit-profile-title" title="Edit profile">
+      <Panel title="Edit profile">
         <ProfileForm user={user} />
       </Panel>
     </ModalButton>

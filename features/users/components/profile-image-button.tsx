@@ -9,7 +9,6 @@ export function ProfileImageButton({ user }: { user: User }) {
   return (
     <ModalButton
       label="Change profile image"
-      labelledBy="image-title"
       className="relative shrink-0 rounded-full"
       trigger={
         <>
@@ -20,7 +19,7 @@ export function ProfileImageButton({ user }: { user: User }) {
         </>
       }
     >
-      <Panel id="image-title" title="Profile image">
+      <Panel title="Profile image">
         <ProfileImageForm user={user} />
       </Panel>
     </ModalButton>

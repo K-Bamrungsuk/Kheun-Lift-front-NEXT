@@ -16,9 +16,6 @@ export default function AuthLayout({
 }) {
   return (
     <div className="grid min-h-dvh bg-background text-foreground lg:grid-cols-2">
-      <a className="skip-link" href="#account-content">
-        Skip to content
-      </a>
       <aside className="hidden flex-col justify-between border-r border-border bg-surface-low p-12 lg:flex xl:p-16">
         <Logo />
         <Tagline className="leading-[1.1] xl:text-6xl" />
@@ -40,11 +37,7 @@ export default function AuthLayout({
             <Tagline className="mt-12 leading-[1.05]" />
           </div>
         </header>
-        <main
-          id="account-content"
-          tabIndex={-1}
-          className="px-5 pb-10 pt-14 sm:px-8 lg:p-0"
-        >
+        <main className="px-5 pb-10 pt-14 sm:px-8 lg:p-0">
           <div className="mx-auto max-w-sm">{children}</div>
         </main>
       </div>

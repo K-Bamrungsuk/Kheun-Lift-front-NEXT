@@ -13,7 +13,7 @@ export async function LogLiftPanel() {
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-accent/10 text-accent">
           <Icon name="alert" className="size-7" />
         </span>
-        <h2 id="attempt-title" className="mt-4 text-lg font-semibold">
+        <h2 className="mt-4 text-lg font-semibold">
           Complete your profile
         </h2>
         <p className="mt-2 text-sm text-muted">
@@ -23,7 +23,7 @@ export async function LogLiftPanel() {
     );
   }
   return (
-    <Panel id="attempt-title" title="Your lift details">
+    <Panel title="Your lift details">
       <LogLiftFormLoader />
     </Panel>
   );

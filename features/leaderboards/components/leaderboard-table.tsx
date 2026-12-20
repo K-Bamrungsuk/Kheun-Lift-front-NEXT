@@ -11,28 +11,25 @@ import { RankBadge } from "./rank-badge";
 export function LeaderboardTable({
   entries,
   meId,
-  caption,
 }: {
   entries: LeaderboardEntry[];
   meId: number;
-  caption: string;
 }) {
   return (
     <div className="overflow-hidden rounded-xl border border-border/60 bg-surface">
       <table className="w-full text-left text-sm">
-        <caption className="sr-only">{caption}</caption>
         <thead className="border-b border-border bg-surface-low text-[10px] uppercase tracking-widest text-muted">
           <tr>
-            <th scope="col" className="w-16 px-3 py-4 font-medium md:px-5">
+            <th className="w-16 px-3 py-4 font-medium md:px-5">
               Rank
             </th>
-            <th scope="col" className="px-3 py-4 font-medium md:px-5">
+            <th className="px-3 py-4 font-medium md:px-5">
               Lifter
             </th>
-            <th scope="col" className="hidden px-3 py-4 text-right font-medium sm:table-cell md:px-5">
+            <th className="hidden px-3 py-4 text-right font-medium sm:table-cell md:px-5">
               Logged
             </th>
-            <th scope="col" className="px-3 py-4 text-right font-medium md:px-5">
+            <th className="px-3 py-4 text-right font-medium md:px-5">
               Best lift
             </th>
           </tr>
@@ -54,7 +51,7 @@ function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolea
       <td className="px-3 py-3 tabular-nums md:px-5">
         <RankBadge rank={entry.rank} />
       </td>
-      <th scope="row" className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
+      <th className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
         <Link
           href={isMe ? "/profile" : `/users/${entry.userId}`}
           className="inline-flex min-h-11 items-center gap-3 align-middle transition-colors hover:text-accent"
@@ -80,7 +77,6 @@ function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolea
       >
         <ModalButton
           label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
-          labelledBy="lift-title"
           wide
           className="inline-flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
           trigger={

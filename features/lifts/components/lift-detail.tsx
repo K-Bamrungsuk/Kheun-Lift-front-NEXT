@@ -51,10 +51,7 @@ export function LiftDetail({
   }
 
   return (
-    <section
-      aria-labelledby="lift-title"
-      className="mt-14 space-y-6 rounded-xl bg-surface p-5 md:p-7"
-    >
+    <section className="mt-14 space-y-6 rounded-xl bg-surface p-5 md:p-7">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar src={lift.user.profileImage} alt="" className="size-12" />
@@ -90,10 +87,7 @@ export function LiftDetail({
           )}
           <div className="space-y-4">
             <header className="flex items-start justify-between gap-3">
-              <h2
-                id="lift-title"
-                className="text-xl font-semibold uppercase tracking-widest text-muted"
-              >
+              <h2 className="text-xl font-semibold uppercase tracking-widest text-muted">
                 {lift.exercise.name} ·{" "}
                 <span className="text-accent">
                   {lift.weightClass.name} class

@@ -37,7 +37,7 @@ export function WorkingOverlay({ label }: { label: string }) {
 
 function DumbbellStairs() {
   return (
-    <svg className="w-48" viewBox="0 0 120 72" aria-hidden="true">
+    <svg className="w-48" viewBox="0 0 120 72">
       <line x1="4" y1="66.5" x2="116" y2="66.5" className="stroke-border" strokeLinecap="round" />
       {STEP_TOPS.map((top, i) => (
         <g key={top}>

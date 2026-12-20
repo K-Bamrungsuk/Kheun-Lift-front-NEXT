@@ -9,8 +9,8 @@ export async function PersonalRecords({ lifts }: { lifts: Lift[] }) {
   const exercises = await getExercises();
 
   return (
-    <section aria-labelledby="records-title" className="space-y-3">
-      <SectionHeader id="records-title" title="Personal records" />
+    <section className="space-y-3">
+      <SectionHeader title="Personal records" />
       <ul className="grid grid-cols-3 gap-2.5 text-center">
         {getPersonalRecords(lifts, exercises).map(({ id, name, best }) => (
           <RecordCard key={id} name={name} best={best} />

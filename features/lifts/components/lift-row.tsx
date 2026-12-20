@@ -11,7 +11,6 @@ export function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
   return (
     <ModalButton
       label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}
-      labelledBy="lift-title"
       wide
       className="grid min-h-21 w-full grid-cols-[1fr_auto] content-center items-center gap-x-3 gap-y-0.5 rounded-xl bg-surface p-4 text-left transition-colors hover:bg-surface-high"
       trigger={

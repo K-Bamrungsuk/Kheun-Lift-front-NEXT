@@ -31,8 +31,8 @@ export default async function ProfilePage() {
           <LiftLedger lifts={lifts} isOwner />
         </div>
       </div>
-      <section aria-labelledby="account-title" className="pt-10">
-        <h2 id="account-title" className="mb-2 text-sm font-semibold">
+      <section className="pt-10">
+        <h2 className="mb-2 text-sm font-semibold">
           Account
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border p-4">
@@ -43,8 +43,8 @@ export default async function ProfilePage() {
           <LogoutButton />
         </div>
       </section>
-      <section aria-labelledby="danger-title">
-        <h2 id="danger-title" className="mb-2 text-sm font-semibold">
+      <section>
+        <h2 className="mb-2 text-sm font-semibold">
           Danger zone
         </h2>
         <div className="flex items-center justify-between gap-4 rounded-xl border border-danger/50 p-4">

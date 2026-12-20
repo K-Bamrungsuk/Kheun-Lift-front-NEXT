@@ -44,12 +44,7 @@ export function MyRank({
 }
 
 function None() {
-  return (
-    <>
-      <span aria-hidden="true" className="text-muted">–</span>
-      <span className="sr-only">none</span>
-    </>
-  );
+  return <span className="text-muted">–</span>;
 }
 
 function NotRankedHint() {

@@ -4,7 +4,7 @@ import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboar
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
-    <div role="status" aria-label="Loading rankings" className="space-y-6">
+    <div className="space-y-6">
       <LeaderboardHeader />
       <div className="space-y-5">
         <div className="mx-auto max-w-2xl overflow-hidden rounded-[20px]">

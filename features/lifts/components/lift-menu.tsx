@@ -32,7 +32,6 @@ export function LiftMenu({
       <button
         type="button"
         aria-label="Lift options"
-        aria-expanded={open}
         disabled={disabled}
         onClick={() => setOpen(!open)}
         className="grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-high hover:text-foreground disabled:opacity-60"

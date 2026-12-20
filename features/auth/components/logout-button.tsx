@@ -43,7 +43,7 @@ export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
       </button>
       {pending && <WorkingOverlay label="Logging out" />}
       {error && (
-        <p role="alert" className={`text-sm text-danger ${inMenu ? "px-3 pb-2" : "w-full"}`}>
+        <p className={`text-sm text-danger ${inMenu ? "px-3 pb-2" : "w-full"}`}>
           {error}
         </p>
       )}

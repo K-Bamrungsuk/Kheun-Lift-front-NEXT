@@ -13,7 +13,6 @@ export function UserMenu({ profileImage }: { profileImage: string | null }) {
       <button
         type="button"
         aria-label="Account menu"
-        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="block rounded-full"
       >

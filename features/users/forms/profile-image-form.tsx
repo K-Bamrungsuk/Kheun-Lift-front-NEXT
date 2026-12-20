@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { Area } from "react-easy-crop";
 import { toast } from "react-toastify";
@@ -22,7 +22,6 @@ const secondaryClass = `${buttonClass} border border-border text-sm transition-c
 export function ProfileImageForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
-  const hintId = useId();
   const [error, setError] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
   const [area, setArea] = useState<Area | null>(null);
@@ -105,11 +104,11 @@ export function ProfileImageForm({ user }: { user: User }) {
           className="mx-auto block size-28"
         />
       )}
-      <p id={hintId} className="mt-3 text-xs text-muted">
+      <p className="mt-3 text-xs text-muted">
         JPEG, PNG or WebP
       </p>
       {error && (
-        <p role="alert" className="mt-3 text-sm text-danger">
+        <p className="mt-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -135,15 +134,12 @@ export function ProfileImageForm({ user }: { user: User }) {
           </>
         ) : (
           <>
-            <label
-              className={`${primaryClass} cursor-pointer outline-offset-4 has-[input:disabled]:cursor-wait has-[input:disabled]:opacity-60 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-accent`}
-            >
+            <label className={`${primaryClass} cursor-pointer outline-offset-4 has-[input:disabled]:cursor-wait has-[input:disabled]:opacity-60 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-accent`}>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleChange}
                 disabled={pending}
-                aria-describedby={hintId}
                 className="sr-only"
               />
               Choose image

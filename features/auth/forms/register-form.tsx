@@ -55,7 +55,7 @@ export function RegisterForm() {
         minLength={6}
       />
       {error && (
-        <p role="alert" className="text-sm text-danger">
+        <p className="text-sm text-danger">
           {error}
         </p>
       )}

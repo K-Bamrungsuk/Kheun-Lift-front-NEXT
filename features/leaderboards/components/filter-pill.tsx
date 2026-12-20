@@ -24,11 +24,13 @@ export function Pill({
   query,
   active,
   variant = "chip",
+  label,
   children,
 }: {
   query: LeaderboardQuery;
   active: boolean;
   variant?: keyof typeof styles;
+  label?: string;
   children: React.ReactNode;
 }) {
   const style = styles[variant];
@@ -36,12 +38,12 @@ export function Pill({
   return (
     <Link
       href={leaderboardHref(query)}
+      aria-label={label}
       onNavigate={(event) => {
         if (!active) return;
         event.preventDefault();
         close();
       }}
-      aria-current={active ? "true" : undefined}
       className={`${style.base} transition-colors ${active ? style.on : style.off}`}
     >
       {children}
@@ -50,12 +52,10 @@ export function Pill({
 }
 
 export function FilterPill({
-  id,
   title,
   value,
   children,
 }: {
-  id: string;
   title: string;
   value: string;
   children: React.ReactNode;
@@ -63,7 +63,6 @@ export function FilterPill({
   return (
     <ModalButton
       label={`${title}: ${value}. Change`}
-      labelledBy={id}
       className="flex h-11 items-center gap-2 rounded-xl border border-border bg-surface-low px-3 text-sm transition-colors hover:bg-surface-high"
       trigger={
         <>
@@ -74,7 +73,7 @@ export function FilterPill({
       }
     >
       <div className="space-y-4 px-5 pb-6 pt-5 md:px-7 md:pt-7">
-        <h2 id={id} className="font-display text-2xl leading-7">
+        <h2 className="font-display text-2xl leading-7">
           {title}
         </h2>
         {children}

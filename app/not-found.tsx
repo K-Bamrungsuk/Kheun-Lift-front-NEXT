@@ -14,7 +14,7 @@ export default function NotFound() {
         className="rounded-xl bg-accent px-5 py-3 font-bold text-background hover:bg-accent/90"
         href="/dashboard"
       >
-        Back to dashboard <span aria-hidden="true">↗</span>
+        Back to dashboard <span>↗</span>
       </Link>
     </main>
   );

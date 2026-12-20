@@ -101,7 +101,7 @@ export function ProfileForm({ user }: { user: User }) {
         defaultValue={saved.dateOfBirth}
       />
       {error && (
-        <p role="alert" className="text-sm text-danger sm:col-span-2">
+        <p className="text-sm text-danger sm:col-span-2">
           {error}
         </p>
       )}

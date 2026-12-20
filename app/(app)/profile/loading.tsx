@@ -4,7 +4,7 @@ import { ProfileHeader } from "@/features/users/components/profile-header";
 // Keep this grid in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
-    <div role="status" aria-label="Loading profile" className="space-y-6">
+    <div className="space-y-6">
       <ProfileHeader />
       <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
         <Skeleton className="h-80" />

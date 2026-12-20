@@ -48,7 +48,6 @@ export function MobileNav({ logLift }: { logLift: React.ReactNode }) {
         {navigation.slice(0, 2).map(item)}
         <ModalButton
           label="Log lift"
-          labelledBy="attempt-title"
           className="-mt-5 flex min-h-16 flex-col items-center gap-1 text-accent"
           trigger={
             <>
@@ -100,7 +99,6 @@ function NavItem({
   return (
     <Link
       href={item.href}
-      aria-current={active ? "page" : undefined}
       className={`${className} transition-colors ${active ? "text-accent md:bg-accent/10" : "text-muted hover:bg-surface-high hover:text-foreground"}`}
     >
       {content}

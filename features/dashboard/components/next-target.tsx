@@ -20,7 +20,6 @@ export function NextTarget({
 
   return (
     <TargetCard
-      labelledBy="next-target-title"
       exerciseNames={standings.map((s) => s.exercise.name)}
       slide={slide}
       onMove={setSlide}

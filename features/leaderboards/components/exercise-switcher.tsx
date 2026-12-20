@@ -36,10 +36,7 @@ export function ExerciseSwitcher({
             onMove={move}
           />
         </div>
-        <h2
-          aria-live="polite"
-          className="relative -mt-8 pb-5 text-center font-display text-3xl leading-tight lg:text-5xl"
-        >
+        <h2 className="relative -mt-8 pb-5 text-center font-display text-3xl leading-tight lg:text-5xl">
           {itemAtSlide(exercises, slide).name}
         </h2>
       </section>

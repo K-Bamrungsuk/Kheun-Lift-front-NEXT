@@ -63,7 +63,6 @@ export function ExerciseBoard({
           gender={gender}
           weightClassId={weightClass}
           meId={meId}
-          caption={`${exercise.name} rankings, ${gender} ${classLabel}`}
         />
       )}
     </div>

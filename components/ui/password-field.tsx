@@ -22,7 +22,6 @@ export function PasswordField(
         type="button"
         onClick={() => setShown(!shown)}
         aria-label="Show password"
-        aria-pressed={shown}
         className="absolute bottom-0 right-0 flex size-12 items-center justify-center text-muted"
       >
         <Icon name={shown ? "eyeOff" : "eye"} />

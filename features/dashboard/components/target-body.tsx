@@ -67,7 +67,7 @@ export function TargetBody({ standing }: { standing: Standing }) {
 function Heading({ note, children }: { note?: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 id="next-target-title" className="text-center font-display text-3xl leading-tight text-balance lg:text-5xl">
+      <h2 className="text-center font-display text-3xl leading-tight text-balance lg:text-5xl">
         {children}
       </h2>
       {note && <p className="mt-2 text-center text-sm text-muted">{note}</p>}

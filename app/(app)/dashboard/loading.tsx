@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
-    <div role="status" aria-label="Loading dashboard" className="space-y-6">
+    <div className="space-y-6">
       <div className="space-y-2">
         <Skeleton className="h-9 w-64 md:h-10" />
         <Skeleton className="h-5 w-44" />

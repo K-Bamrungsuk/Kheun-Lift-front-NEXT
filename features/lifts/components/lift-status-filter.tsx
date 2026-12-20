@@ -47,7 +47,6 @@ function FilterChip({
   return (
     <button
       type="button"
-      aria-pressed={active}
       aria-label={`${filter}, ${count} ${count === 1 ? "lift" : "lifts"}`}
       onClick={onClick}
       className={`flex min-h-11 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-sm md:gap-1.5 md:px-3 tabular-nums transition-colors ${tone} ${dimmed}`}
@@ -55,7 +54,7 @@ function FilterChip({
       {filter === "all" ? (
         <span>All</span>
       ) : (
-        <span aria-hidden="true" className={statusBadge[filter].color}>
+        <span className={statusBadge[filter].color}>
           {statusBadge[filter].glyph}
         </span>
       )}

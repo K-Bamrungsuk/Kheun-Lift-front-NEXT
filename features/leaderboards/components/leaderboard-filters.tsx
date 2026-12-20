@@ -27,15 +27,15 @@ export function LeaderboardFilters({
             variant="segment"
             query={{ exercise: exerciseId, gender: value }}
             active={gender === value}
+            label={value}
           >
             <Icon name={value} />
-            <span className="sr-only">{value}</span>
           </Pill>
         ))}
       </nav>
       {/* A new key remounts the pill after a pick, which closes its modal. */}
       {classLabel && (
-        <FilterPill key={weightClass} id="class-title" title="Class" value={classLabel}>
+        <FilterPill key={weightClass} title="Class" value={classLabel}>
           <nav aria-label="Weight class" className="grid grid-cols-4 gap-2">
             {classes.map((item) => (
               <Pill

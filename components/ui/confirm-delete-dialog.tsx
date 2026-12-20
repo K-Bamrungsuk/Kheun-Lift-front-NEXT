@@ -32,17 +32,17 @@ export function ConfirmDeleteDialog({
   }
 
   return (
-    <Dialog labelledBy="confirm-delete-title" locked={pending} onClose={onCancel}>
+    <Dialog locked={pending} onClose={onCancel}>
       <div className="px-5 pb-6 pt-14 text-center md:px-7">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
-        <h2 id="confirm-delete-title" className="mt-4 text-lg font-semibold">
+        <h2 className="mt-4 text-lg font-semibold">
           {title}
         </h2>
         <p className="mt-2 text-sm text-muted">{children}</p>
         {error && (
-          <p role="alert" className="mt-4 text-sm text-danger">
+          <p className="mt-4 text-sm text-danger">
             {error}
           </p>
         )}

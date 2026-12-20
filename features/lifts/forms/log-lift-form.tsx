@@ -109,7 +109,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
       </div>
       <div className="border-t border-border pt-5">
         {error && (
-          <p role="alert" className="mb-4 text-sm text-danger">
+          <p className="mb-4 text-sm text-danger">
             {error}
           </p>
         )}

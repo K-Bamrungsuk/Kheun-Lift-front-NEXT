@@ -11,7 +11,7 @@ export function LiftStatusBadge({ status }: { status: LiftStatus }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-lg bg-surface-high px-3 py-1.5 text-xs capitalize ${statusBadge[status].color}`}
     >
-      <span aria-hidden="true">{statusBadge[status].glyph}</span>
+      <span>{statusBadge[status].glyph}</span>
       {status}
     </span>
   );

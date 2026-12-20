@@ -6,7 +6,6 @@ import { CloseModal } from "@/hooks/use-close-modal";
 import { Icon } from "./icon";
 
 type DialogProps = {
-  labelledBy: string;
   wide?: boolean;
   children: React.ReactNode;
 };
@@ -38,7 +37,6 @@ export function ModalButton({
 }
 
 export function Dialog({
-  labelledBy,
   wide = false,
   locked = false,
   onClose,
@@ -56,7 +54,6 @@ export function Dialog({
   return createPortal(
     <dialog
       ref={ref}
-      aria-labelledby={labelledBy}
       // Chrome closes a dialog on repeated Esc even when cancel is prevented; "none" stops that.
       closedby={locked ? "none" : undefined}
       onCancel={(event) => {

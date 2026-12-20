@@ -19,7 +19,6 @@ export function PagedLeaderboardTable({
   gender,
   weightClassId,
   meId,
-  caption,
 }: {
   initialEntries: LeaderboardEntry[];
   total: number;
@@ -27,7 +26,6 @@ export function PagedLeaderboardTable({
   gender: string;
   weightClassId?: string;
   meId: number;
-  caption: string;
 }) {
   const [fetched, setFetched] = useState<{ page: number; entries: LeaderboardEntry[] } | null>(null);
   const [loading, setLoading] = useState(false);
@@ -58,7 +56,7 @@ export function PagedLeaderboardTable({
 
   return (
     <div ref={top} className="scroll-mt-24 space-y-3">
-      <LeaderboardTable entries={entries} meId={meId} caption={caption} />
+      <LeaderboardTable entries={entries} meId={meId} />
       {pageCount > 1 && (
         <div className="flex items-center justify-between gap-3">
           <button
@@ -67,9 +65,9 @@ export function PagedLeaderboardTable({
             onClick={() => goTo(page - 1)}
             className={pagerButton}
           >
-            <span aria-hidden="true">‹</span> Prev
+            <span>‹</span> Prev
           </button>
-          <p aria-live="polite" className="text-sm text-muted">
+          <p className="text-sm text-muted">
             Page {page} of {pageCount}
           </p>
           <button
@@ -78,12 +76,12 @@ export function PagedLeaderboardTable({
             onClick={() => goTo(page + 1)}
             className={pagerButton}
           >
-            Next <span aria-hidden="true">›</span>
+            Next <span>›</span>
           </button>
         </div>
       )}
       {error && (
-        <p role="alert" className="text-sm text-danger">
+        <p className="text-sm text-danger">
           {error}
         </p>
       )}
