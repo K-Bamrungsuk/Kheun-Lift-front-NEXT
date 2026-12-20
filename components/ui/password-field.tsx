@@ -24,7 +24,7 @@ export function PasswordField(
         aria-label="Show password"
         className="absolute bottom-0 right-0 flex size-12 items-center justify-center text-muted"
       >
-        <Icon name={shown ? "eyeOff" : "eye"} />
+        <Icon name={shown ? "eye" : "eyeOff"} />
       </button>
     </div>
   );
