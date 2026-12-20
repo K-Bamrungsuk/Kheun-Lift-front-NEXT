@@ -53,23 +53,7 @@ export function LiftDetail({
   return (
     <section className="mt-14 space-y-6 rounded-xl bg-surface p-5 md:p-7">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <Avatar src={lift.user.profileImage} alt="" className="size-12" />
-          <div className="min-w-0">
-            <Link
-              href={isOwner ? "/profile" : `/users/${lift.userId}`}
-              className="block truncate text-base font-semibold underline-offset-4 hover:underline"
-            >
-              {lift.user.username}
-            </Link>
-            <time
-              dateTime={lift.createdAt}
-              className="block text-sm tabular-nums text-muted"
-            >
-              {formatLiftDateTime(lift.createdAt)}
-            </time>
-          </div>
-        </div>
+        <LiftAuthor lift={lift} isOwner={isOwner} />
         {isOwner && (
           <LiftMenu
             disabled={editing}
@@ -85,26 +69,7 @@ export function LiftDetail({
               <LiftVideo lift={lift} />
             </div>
           )}
-          <div className="space-y-4">
-            <header className="flex items-start justify-between gap-3">
-              <h2 className="text-xl font-semibold uppercase tracking-widest text-muted">
-                {lift.exercise.name} ·{" "}
-                <span className="text-accent">
-                  {lift.weightClass.name} class
-                </span>
-              </h2>
-              <LiftStatusBadge status={lift.status} />
-            </header>
-            <p className="flex items-baseline gap-1.5 tabular-nums">
-              <span className="text-4xl font-semibold text-accent">
-                {lift.weight}
-              </span>
-              <span className="text-sm text-muted">kg</span>
-              <span className="ml-2 text-2xl text-muted">×</span>
-              <span className="text-3xl">{lift.reps}</span>
-              <span className="text-sm text-muted">rep</span>
-            </p>
-          </div>
+          <LiftSummary lift={lift} />
         </div>
       </ViewTransition>
       <ViewTransition default="none" update="auto">
@@ -143,5 +108,52 @@ export function LiftDetail({
         hideProgressBar
       />
     </section>
+  );
+}
+
+function LiftAuthor({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      <Avatar src={lift.user.profileImage} alt="" className="size-12" />
+      <div className="min-w-0">
+        <Link
+          href={isOwner ? "/profile" : `/users/${lift.userId}`}
+          className="block truncate text-base font-semibold underline-offset-4 hover:underline"
+        >
+          {lift.user.username}
+        </Link>
+        <time
+          dateTime={lift.createdAt}
+          className="block text-sm tabular-nums text-muted"
+        >
+          {formatLiftDateTime(lift.createdAt)}
+        </time>
+      </div>
+    </div>
+  );
+}
+
+function LiftSummary({ lift }: { lift: Lift }) {
+  return (
+    <div className="space-y-4">
+      <header className="flex items-start justify-between gap-3">
+        <h2 className="text-xl font-semibold uppercase tracking-widest text-muted">
+          {lift.exercise.name} ·{" "}
+          <span className="text-accent">
+            {lift.weightClass.name} class
+          </span>
+        </h2>
+        <LiftStatusBadge status={lift.status} />
+      </header>
+      <p className="flex items-baseline gap-1.5 tabular-nums">
+        <span className="text-4xl font-semibold text-accent">
+          {lift.weight}
+        </span>
+        <span className="text-sm text-muted">kg</span>
+        <span className="ml-2 text-2xl text-muted">×</span>
+        <span className="text-3xl">{lift.reps}</span>
+        <span className="text-sm text-muted">rep</span>
+      </p>
+    </div>
   );
 }
