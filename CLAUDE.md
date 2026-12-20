@@ -116,8 +116,12 @@ The goal is code a new developer can read quickly. Keep each change small.
   cookie from `cookies()` as a `Cookie` header. In production, Go sets the cookie
   `Domain` to `.<domain>` so `app.<domain>` also gets it.
 - Go endpoints match the old Express API: `/auth`, `/users`, `/exercises`,
-  `/lifts`, `/leaderboards`, `/weight-classes`. Every success answer is
+  `/lifts`, `/leaderboards`, `/weight-classes`, plus new `/admin`. Every success answer is
   `{message, data}`; `request` returns the parsed `data`.
-- No endpoint exists yet to verify or reject lifts.
+- Admins (`role: "admin"` in `/users/me`, set by SQL in the Neon console) review
+  lifts on `/admin`: `GET /admin/lifts?status=&cursor=` and
+  `PATCH /admin/lifts/:id/status`. Non-admins get `notFound()`; Go enforces the
+  real check (403). A rejected lift carries `rejectReason`, and the owner resubmits
+  it as a new lift.
 - `PATCH /lifts/:id` edits a caption and `DELETE /lifts/:id` deletes a lift.
   The lift detail modal calls both.
