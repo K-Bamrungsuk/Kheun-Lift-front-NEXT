@@ -102,6 +102,10 @@ The goal is code a new developer can read quickly. Keep each change small.
   than about 5 levels, or one component holds several jobs, split out a
   component. Example: `lift-detail.tsx` keeps `EditLiftForm`, `LiftMenu` and
   `ConfirmDeleteDialog` out of its own body.
+- **Markup.** Give an icon-only button an `aria-label`, and keep
+  `focus-visible` styles, `htmlFor`, `alt`, and `sr-only` on hidden inputs.
+  Leave out `role`, other `aria-*` attributes, sr-only text, table
+  `<caption>` and skip links: screen-reader users are not this app's audience.
 
 ## How the apps fit together
 

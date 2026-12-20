@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { errorMessage } from "@/lib/api";
 import { login } from "../api";
@@ -32,11 +33,19 @@ export function LoginForm() {
   return (
     <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-5">
       <Field id="email" label="Email" type="email" autoComplete="email" />
-      <PasswordField
-        id="password"
-        label="Password"
-        autoComplete="current-password"
-      />
+      <div>
+        <PasswordField
+          id="password"
+          label="Password"
+          autoComplete="current-password"
+        />
+        <Link
+          href="/forgot-password"
+          className="ml-auto flex min-h-11 w-fit items-center text-xs font-semibold text-muted transition-colors hover:text-accent"
+        >
+          Forgot password?
+        </Link>
+      </div>
       {error && (
         <p className="text-sm text-danger">
           {error}

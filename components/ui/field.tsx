@@ -13,7 +13,7 @@ export function Field({
         id={id}
         name={id}
         required
-        className="mt-2 min-h-12 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-base"
+        className="mt-2 min-h-12 w-full min-w-0 rounded-lg border border-border bg-background px-4 text-base read-only:pointer-events-none read-only:caret-transparent read-only:text-muted"
         {...props}
       />
     </div>

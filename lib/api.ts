@@ -24,6 +24,10 @@ export async function request<Schema extends z.ZodType>(
   const body: unknown = await res.json().catch(() => null);
 
   if (!res.ok) {
+    const retryAfter = res.headers.get("Retry-After");
+    if (res.status === 429 && retryAfter) {
+      throw new ApiError(429, `Too many tries. Try again in ${retryAfter} ${retryAfter === "1" ? "second" : "seconds"}.`);
+    }
     const message = z.object({ message: z.string() }).safeParse(body).data?.message;
     throw new ApiError(res.status, message ?? "Something went wrong.");
   }
