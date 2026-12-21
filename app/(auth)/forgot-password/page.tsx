@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
 import { AuthPageLink } from "@/features/auth/components/auth-page-link";
 import { ForgotPasswordForm } from "@/features/auth/forms/forgot-password-form";
-
-export const metadata: Metadata = { title: "Forgot password | Kheun Lift" };
 
 export default function ForgotPasswordPage() {
   return (

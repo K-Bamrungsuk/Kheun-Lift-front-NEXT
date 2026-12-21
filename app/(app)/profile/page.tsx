@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
@@ -9,8 +8,6 @@ import { DeleteAccountButton } from "@/features/users/components/delete-account-
 import { EditProfileButton } from "@/features/users/components/edit-profile-button";
 import { ProfileHeader } from "@/features/users/components/profile-header";
 import { ProfileImageButton } from "@/features/users/components/profile-image-button";
-
-export const metadata: Metadata = { title: "Profile | Kheun Lift" };
 
 export default async function ProfilePage() {
   const [user, lifts] = await Promise.all([getMe(), getMyLifts()]);

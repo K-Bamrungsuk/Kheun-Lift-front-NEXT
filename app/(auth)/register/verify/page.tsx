@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { VerifyRegistrationForm } from "@/features/auth/forms/verify-registration-form";
-
-export const metadata: Metadata = { title: "Verify email | Kheun Lift" };
 
 export default async function VerifyRegistrationPage({
   searchParams,

@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
 import { Icon } from "@/components/ui/icon";
 import { ExerciseBoard } from "@/features/leaderboards/components/exercise-board";
 import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 import { ExerciseSwitcher } from "@/features/leaderboards/components/exercise-switcher";
 import { loadLeaderboard } from "@/features/leaderboards/load-leaderboard";
 import { getMe } from "@/features/users/api-server";
-
-export const metadata: Metadata = { title: "Leaderboard | Kheun Lift" };
 
 export default async function LeaderboardPage({
   searchParams,

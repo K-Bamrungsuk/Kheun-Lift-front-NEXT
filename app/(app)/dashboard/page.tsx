@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getMyStandings } from "@/features/leaderboards/api-server";
 import { UnrankedTarget } from "@/features/dashboard/components/unranked-target";
 import { NextTarget } from "@/features/dashboard/components/next-target";
@@ -9,8 +8,6 @@ import { LogLiftButton } from "@/features/lifts/components/log-lift-button";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getMe } from "@/features/users/api-server";
 import { isProfileComplete } from "@/features/users/is-profile-complete";
-
-export const metadata: Metadata = { title: "Dashboard | Kheun Lift" };
 
 export default async function DashboardPage() {
   const [user, lifts, standings, exercises] = await Promise.all([

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUserLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
@@ -6,8 +5,6 @@ import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe, getUser } from "@/features/users/api-server";
 import { UserCard } from "@/features/users/components/user-card";
 import { notFoundOnBadRequest } from "@/lib/api-server";
-
-export const metadata: Metadata = { title: "Lifter | Kheun Lift" };
 
 export default async function UserPage({ params }: PageProps<"/users/[id]">) {
   const { id } = await params;

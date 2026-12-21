@@ -1,8 +1,5 @@
-import type { Metadata } from "next";
 import { AuthPageLink } from "@/features/auth/components/auth-page-link";
 import { LoginForm } from "@/features/auth/forms/login-form";
-
-export const metadata: Metadata = { title: "Log in | Kheun Lift" };
 
 export default function LoginPage() {
   return (
