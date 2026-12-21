@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function AccountSwitchLink({
+export function AuthPageLink({
   question,
   label,
   href,

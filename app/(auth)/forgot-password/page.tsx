@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AccountSwitchLink } from "@/features/auth/components/account-switch-link";
+import { AuthPageLink } from "@/features/auth/components/auth-page-link";
 import { ForgotPasswordForm } from "@/features/auth/forms/forgot-password-form";
 
 export const metadata: Metadata = { title: "Forgot password | Kheun Lift" };
@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
         Enter your email and we&apos;ll send you a 6-digit code.
       </p>
       <ForgotPasswordForm />
-      <AccountSwitchLink
+      <AuthPageLink
         question="Remembered it?"
         label="Back to log in"
         href="/login"

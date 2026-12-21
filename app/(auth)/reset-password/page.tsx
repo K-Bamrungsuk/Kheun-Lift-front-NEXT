@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { AccountSwitchLink } from "@/features/auth/components/account-switch-link";
+import { AuthPageLink } from "@/features/auth/components/auth-page-link";
 import { ResetPasswordForm } from "@/features/auth/forms/reset-password-form";
 
 export const metadata: Metadata = { title: "Reset password | Kheun Lift" };
@@ -15,7 +15,7 @@ export default function ResetPasswordPage() {
       <Suspense>
         <ResetPasswordForm />
       </Suspense>
-      <AccountSwitchLink
+      <AuthPageLink
         question="Remembered it?"
         label="Back to log in"
         href="/login"
