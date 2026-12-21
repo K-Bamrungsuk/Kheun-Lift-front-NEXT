@@ -43,7 +43,7 @@ export function ResendOtpButton({
         type="button"
         disabled={wait > 0 || sending}
         onClick={handleClick}
-        className="ml-auto flex min-h-11 items-center text-xs font-semibold text-muted transition-colors enabled:hover:text-accent disabled:font-normal tabular-nums"
+        className="ml-auto flex min-h-11 items-center text-xs font-semibold text-muted underline-offset-4 transition-colors enabled:hover:text-accent enabled:hover:underline disabled:font-normal tabular-nums"
       >
         {wait > 0 ? `Send a new OTP in ${wait}s` : "Send a new OTP"}
       </button>

@@ -41,7 +41,7 @@ export function LoginForm() {
         />
         <Link
           href="/forgot-password"
-          className="ml-auto flex min-h-11 w-fit items-center text-xs font-semibold text-muted transition-colors hover:text-accent"
+          className="ml-auto flex min-h-11 w-fit items-center text-xs font-semibold text-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
         >
           Forgot password?
         </Link>
