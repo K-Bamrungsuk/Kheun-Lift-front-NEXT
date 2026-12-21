@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 
-export function ResendCodeButton({
+export function ResendOtpButton({
   send,
   sentMessage,
 }: {
@@ -45,9 +45,9 @@ export function ResendCodeButton({
         onClick={handleClick}
         className="ml-auto flex min-h-11 items-center text-xs font-semibold text-muted transition-colors enabled:hover:text-accent disabled:font-normal tabular-nums"
       >
-        {wait > 0 ? `Send a new code in ${wait}s` : "Send a new code"}
+        {wait > 0 ? `Send a new OTP in ${wait}s` : "Send a new OTP"}
       </button>
-      {sending && <WorkingOverlay label="Sending code" />}
+      {sending && <WorkingOverlay label="Sending OTP" />}
     </>
   );
 }

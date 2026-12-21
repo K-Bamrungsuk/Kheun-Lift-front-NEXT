@@ -6,7 +6,7 @@ export default function ForgotPasswordPage() {
     <>
       <h1 className="text-3xl font-black">Forgot your password?</h1>
       <p className="mt-2 text-sm text-muted">
-        Enter your email and we&apos;ll send you a 6-digit code.
+        Enter your email and we&apos;ll send you a 6-digit OTP.
       </p>
       <ForgotPasswordForm />
       <AuthPageLink

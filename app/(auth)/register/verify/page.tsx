@@ -8,7 +8,7 @@ export default function VerifyRegistrationPage({ searchParams }: PageProps<"/reg
     <>
       <h1 className="text-3xl font-black">Verify your email</h1>
       <p className="mt-2 text-sm text-muted">
-        Check your inbox for a 6-digit code. It expires in 10 minutes.
+        Check your inbox for a 6-digit OTP. It expires in 10 minutes.
       </p>
       <Suspense>
         <EmailForm searchParams={searchParams} />
@@ -20,7 +20,7 @@ export default function VerifyRegistrationPage({ searchParams }: PageProps<"/reg
         </Link>{" "}
         or{" "}
         <Link href="/forgot-password" className="font-semibold text-accent hover:underline">
-          reset your password
+          Reset your password
         </Link>
         .
       </p>

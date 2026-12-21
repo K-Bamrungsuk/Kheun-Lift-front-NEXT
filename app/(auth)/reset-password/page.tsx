@@ -7,7 +7,7 @@ export default function ResetPasswordPage() {
     <>
       <h1 className="text-3xl font-black">Reset your password</h1>
       <p className="mt-2 text-sm text-muted">
-        If the email has an account, a 6-digit code is on its way. It expires in 10 minutes.
+        If the email has an account, a 6-digit OTP is on its way. It expires in 10 minutes.
       </p>
       <Suspense>
         <ResetPasswordForm />

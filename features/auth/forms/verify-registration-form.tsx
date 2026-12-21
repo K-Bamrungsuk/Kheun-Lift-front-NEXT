@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
 import { register, verifyRegistration } from "../api";
-import { CodeField } from "../components/code-field";
-import { ResendCodeButton } from "../components/resend-code-button";
+import { OtpField } from "../components/otp-field";
+import { ResendOtpButton } from "../components/resend-otp-button";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -22,7 +22,7 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
     const form = new FormData(event.currentTarget);
     const body = {
       email: String(form.get("email")),
-      code: String(form.get("code")),
+      otp: String(form.get("otp")),
       password: String(form.get("password")),
     };
     setError("");
@@ -42,10 +42,10 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
     <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-5">
       <Field id="email" label="Email" type="email" autoComplete="email" defaultValue={email} readOnly />
       <div>
-        <CodeField />
-        <ResendCodeButton
+        <OtpField />
+        <ResendOtpButton
           send={register}
-          sentMessage="If this email is not registered yet, a new code is on its way."
+          sentMessage="If this email is not registered yet, a new OTP is on its way."
         />
       </div>
       <PasswordField

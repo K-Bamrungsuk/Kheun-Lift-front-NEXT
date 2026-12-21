@@ -35,8 +35,8 @@ export function RegisterForm() {
           {error}
         </p>
       )}
-      <SubmitButton pending={pending}>Send code</SubmitButton>
-      {pending && <WorkingOverlay label="Sending code" />}
+      <SubmitButton pending={pending}>Send OTP</SubmitButton>
+      {pending && <WorkingOverlay label="Sending OTP" />}
     </form>
   );
 }
