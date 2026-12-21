@@ -6,8 +6,10 @@ const post = (path: string, body?: object) =>
 
 export const login = (email: string, password: string) => post("/auth/login", { email, password });
 
-export const register = (body: { username: string; email: string; password: string }) =>
-  post("/auth/register", body);
+export const register = (email: string) => post("/auth/register", { email });
+
+export const verifyRegistration = (body: { email: string; code: string; password: string }) =>
+  post("/auth/register/verify", body);
 
 export const forgotPassword = (email: string) => post("/auth/password/forgot", { email });
 

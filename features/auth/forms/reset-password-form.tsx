@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
-import { resetPassword } from "../api";
+import { forgotPassword, resetPassword } from "../api";
 import { CodeField } from "../components/code-field";
 import { ResendCodeButton } from "../components/resend-code-button";
 import { Field } from "@/components/ui/field";
@@ -43,7 +43,10 @@ export function ResetPasswordForm() {
       <Field id="email" label="Email" type="email" autoComplete="email" defaultValue={email} readOnly={email !== ""} />
       <div>
         <CodeField />
-        <ResendCodeButton />
+        <ResendCodeButton
+          send={forgotPassword}
+          sentMessage="If the email has an account, a new code is on its way."
+        />
       </div>
       <PasswordField
         id="password"

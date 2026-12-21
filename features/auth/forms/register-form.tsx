@@ -2,11 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
 import { errorMessage } from "@/lib/api";
-import { login, register } from "../api";
+import { register } from "../api";
 import { Field } from "@/components/ui/field";
-import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 
@@ -17,51 +15,28 @@ export function RegisterForm() {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const email = String(form.get("email"));
-    const password = String(form.get("password"));
+    const email = String(new FormData(event.currentTarget).get("email"));
     setError("");
     startTransition(async () => {
       try {
-        await register({ username: String(form.get("username")), email, password });
+        await register(email);
+        router.push(`/register/verify?email=${encodeURIComponent(email)}`);
       } catch (err) {
         setError(errorMessage(err));
-        return;
       }
-
-      // Go sets no session on register, so log in now; if that fails, the user logs in by hand.
-      const next = await login(email, password).then(
-        () => "/dashboard",
-        () => "/login",
-      );
-      toast.success("Account created");
-      router.replace(next);
-      router.refresh();
     });
   }
 
   return (
     <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-5">
-      <Field
-        id="username"
-        label="Username"
-        autoComplete="username"
-        maxLength={20}
-      />
       <Field id="email" label="Email" type="email" autoComplete="email" />
-      <PasswordField
-        id="password"
-        label="Password"
-        autoComplete="new-password"
-        minLength={6}
-      />
       {error && (
         <p className="text-sm text-danger">
           {error}
         </p>
       )}
-      <SubmitButton pending={pending}>Create account</SubmitButton>
-      {pending && <WorkingOverlay label="Creating account" />}
+      <SubmitButton pending={pending}>Send code</SubmitButton>
+      {pending && <WorkingOverlay label="Sending code" />}
     </form>
   );
 }
