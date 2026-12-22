@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
-import { closestTargetIndex, itemAtSlide } from "../slide-position";
+import { closestTargetIndex } from "../slide-position";
 import { ArrowLink } from "./arrow-link";
 import { TargetBody } from "./target-body";
 import { TargetCard } from "./target-card";
@@ -15,14 +15,14 @@ export function NextTarget({
   standings: Standing[];
   logLiftButton: React.ReactNode;
 }) {
-  const [slide, setSlide] = useState(() => closestTargetIndex(standings));
-  const standing = itemAtSlide(standings, slide);
+  const [index, setIndex] = useState(() => closestTargetIndex(standings));
+  const standing = standings[index];
 
   return (
     <TargetCard
       exerciseNames={standings.map((s) => s.exercise.name)}
-      slide={slide}
-      onMove={setSlide}
+      index={index}
+      onSelect={setIndex}
     >
       <TargetBody standing={standing} />
       <div className="flex items-center justify-between gap-2">

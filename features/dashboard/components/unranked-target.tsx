@@ -1,20 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { itemAtSlide } from "../slide-position";
 import { TargetCard } from "./target-card";
 
 export function UnrankedTarget({ exerciseNames }: { exerciseNames: string[] }) {
-  const [slide, setSlide] = useState(0);
+  const [index, setIndex] = useState(0);
 
   return (
     <TargetCard
       exerciseNames={exerciseNames}
-      slide={slide}
-      onMove={setSlide}
+      index={index}
+      onSelect={setIndex}
     >
       <h2 className="text-center font-display text-3xl leading-tight text-balance lg:text-5xl">
-        {itemAtSlide(exerciseNames, slide)}
+        {exerciseNames[index]}
       </h2>
       <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-low px-3 py-4 sm:px-5">
         <div>

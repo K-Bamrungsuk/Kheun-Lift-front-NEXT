@@ -13,9 +13,3 @@ export function closestTargetIndex(standings: Standing[]) {
   });
   return best;
 }
-
-export function itemAtSlide<T>(items: T[], slide: number) {
-  const count = items.length;
-  // slide goes below 0 when the user clicks left, and % keeps the minus sign in JS.
-  return items[((slide % count) + count) % count];
-}
