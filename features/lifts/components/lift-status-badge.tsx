@@ -1,10 +1,14 @@
+import { Icon } from "@/components/ui/icon";
 import type { LiftStatus } from "../types";
 
 export const statusBadge = {
-  verified: { glyph: "✓", color: "text-accent" },
+  verified: {
+    glyph: <Icon name="verified" className="size-4 fill-current stroke-none" />,
+    color: "text-accent",
+  },
   pending: { glyph: "◷", color: "text-muted" },
   rejected: { glyph: "⊘", color: "text-danger" },
-} satisfies Record<LiftStatus, { glyph: string; color: string }>;
+} satisfies Record<LiftStatus, { glyph: React.ReactNode; color: string }>;
 
 export function LiftStatusBadge({ status }: { status: LiftStatus }) {
   return (
