@@ -8,7 +8,7 @@ import { ModalButton } from "@/components/ui/modal";
 const navigation = [
   { name: "Home", href: "/dashboard", icon: "home" },
   { name: "Feed", icon: "play" },
-  { name: "Leaderboard", href: "/leaderboard", icon: "trophy" },
+  { name: "Leaderboard", href: "/leaderboard", icon: "leaderboard" },
   { name: "Profile", href: "/profile", icon: "user" },
 ] as const;
 
