@@ -1,12 +1,12 @@
 const medals = [
   "bg-accent text-background",
-  "bg-[#c3ccd9] text-background",
-  "bg-[#c58f61] text-background",
+  "bg-silver text-background",
+  "bg-bronze text-background",
 ];
 function rankStyle(rank: number) {
   if (rank <= 3) return medals[rank - 1];
   if (rank === 4) return "border border-accent text-accent";
-  if (rank === 5) return "border border-[#c3ccd9] text-[#c3ccd9]";
+  if (rank === 5) return "border border-silver text-silver";
   return "text-muted";
 }
 

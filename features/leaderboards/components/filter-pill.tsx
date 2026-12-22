@@ -35,7 +35,6 @@ export function FilterPill({
   useLayoutEffect(() => {
     const pill = ref.current;
     if (!active || !pill?.parentElement) return;
-    // scrollIntoView could also scroll the page, so move only the row.
     const row = pill.parentElement;
     row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
   }, [active]);

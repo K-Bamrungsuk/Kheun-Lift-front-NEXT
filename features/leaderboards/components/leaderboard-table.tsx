@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
-import { Icon } from "@/components/ui/icon";
-import { ModalButton } from "@/components/ui/modal";
-import { LiftDetail } from "@/features/lifts/components/lift-detail";
-import { LiftValue } from "@/features/lifts/components/lift-value";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LeaderboardEntry } from "../types";
+import { LiftButton } from "./lift-button";
 import { RankBadge } from "./rank-badge";
 
 export function LeaderboardTable({
@@ -72,19 +69,7 @@ function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolea
         </time>
       </td>
       <td className="whitespace-nowrap px-3 py-3 text-right text-base tabular-nums md:px-5">
-        <ModalButton
-          label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
-          wide
-          className="inline-flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
-          trigger={
-            <>
-              <Icon name="play" className="size-3.5 text-accent" />
-              <LiftValue lift={entry} />
-            </>
-          }
-        >
-          <LiftDetail lift={entry} isOwner={isMe} />
-        </ModalButton>
+        <LiftButton lift={entry} isOwner={isMe} />
       </td>
     </tr>
   );

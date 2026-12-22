@@ -20,7 +20,7 @@ function Place({ rank, entry, meId }: { rank: number; entry?: LeaderboardEntry; 
   const card = `flex min-w-0 flex-col items-center gap-1 rounded-xl border px-2 text-center md:px-4 ${
     isFirst
       ? "border-accent bg-surface-high py-5 md:py-7"
-      : `bg-surface ${rank === 2 ? "border-[#c3ccd9] py-4 md:py-5" : "border-[#c58f61] py-3 md:py-4"}`
+      : `bg-surface ${rank === 2 ? "border-silver py-4 md:py-5" : "border-bronze py-3 md:py-4"}`
   }`;
 
   if (!entry) {
