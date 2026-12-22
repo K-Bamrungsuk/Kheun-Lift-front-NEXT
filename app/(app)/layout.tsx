@@ -24,7 +24,7 @@ function ShellSkeleton() {
   return (
     <div className="min-h-dvh bg-background">
       <div className="h-16 md:h-20 border-b border-border/60 bg-surface-low/95" />
-      <div className="mx-auto max-w-xl px-4 pt-6 md:max-w-6xl md:px-8 md:pt-10">
+      <div className="mx-auto max-w-xl px-4 pt-6 md:max-w-6xl md:px-8 md:pt-10 xl:max-w-400">
         <Skeleton className="h-80" />
       </div>
     </div>

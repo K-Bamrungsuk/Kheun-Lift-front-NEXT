@@ -17,7 +17,7 @@ export function AppShell({
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-surface-low/95 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-        <div className="flex min-h-16 items-center gap-3 px-4 md:min-h-20 lg:gap-6">
+        <div className="flex min-h-16 items-center gap-3 px-4 md:min-h-20 lg:gap-6 xl:mx-auto xl:max-w-400 xl:px-8">
           <Link
             href="/dashboard"
             className="flex min-h-11 shrink-0 items-center gap-3"
@@ -36,7 +36,7 @@ export function AppShell({
         </div>
       </header>
       {/* On mobile, the bottom padding leaves room for MobileNav */}
-      <main className="mx-auto max-w-xl space-y-6 px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-6 md:max-w-6xl md:px-8 md:pb-12 md:pt-10">
+      <main className="mx-auto max-w-xl space-y-6 px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-6 md:max-w-6xl md:px-8 md:pb-12 md:pt-10 xl:max-w-400">
         {children}
       </main>
       <MobileNav logLift={<LogLiftPanel />} />
