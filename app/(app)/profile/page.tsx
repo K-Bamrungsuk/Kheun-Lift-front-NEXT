@@ -21,11 +21,13 @@ export default async function ProfilePage() {
           action={<EditProfileButton user={user} />}
           avatar={<ProfileImageButton user={user} />}
         />
-        <div className="md:order-first md:col-span-2">
-          <PersonalRecords lifts={lifts} />
-        </div>
-        <div className="min-w-0">
-          <LiftLedger lifts={lifts} isOwner />
+        <div className="grid min-w-0 grid-cols-1 gap-6 md:contents xl:grid">
+          <div className="md:order-first md:col-span-2 xl:col-span-1">
+            <PersonalRecords lifts={lifts} />
+          </div>
+          <div className="min-w-0">
+            <LiftLedger lifts={lifts} isOwner />
+          </div>
         </div>
       </div>
       <section className="pt-10">
