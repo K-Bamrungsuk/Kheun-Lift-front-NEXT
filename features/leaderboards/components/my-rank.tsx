@@ -23,7 +23,7 @@ export function MyRank({
       <span className="min-w-17 md:min-w-21">
         <RankBadge rank={me.rank} />
       </span>
-      <div>
+      <div className="mr-3">
         <p className="text-sm">
           <Link href="/profile" className="py-3 font-display text-base text-accent hover:underline">
             You
@@ -31,6 +31,7 @@ export function MyRank({
           <span className="ml-2 text-muted">of {total}</span>
         </p>
         {gap > 0 && <p className="text-xs text-muted">{gap} kg to podium</p>}
+        {me.rank === 1 && <p className="font-display text-sm text-accent">None stand above you</p>}
       </div>
       <LiftButton lift={me} isOwner />
     </div>
