@@ -34,13 +34,13 @@ export default async function DashboardPage() {
         )}
       </header>
       {standings.length > 0 ? (
-        <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
+        <div className="grid gap-4 lg:grid-cols-[7fr_5fr] xl:grid-cols-[5fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-5">
           <NextTarget standings={standings} logLiftButton={<LogLiftButton className="shrink-0" />} />
           <StandingList standings={standings} />
           <RecentLifts lifts={lifts.slice(0, 3)} />
         </div>
       ) : !isProfileComplete(user) ? (
-        <div className="grid gap-4 lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-5">
+        <div className="grid gap-4 lg:grid-cols-[7fr_5fr] xl:grid-cols-[5fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-5">
           <UnrankedTarget exerciseNames={exerciseNames} />
           <UnrankedList exerciseNames={exerciseNames} />
           <RecentLifts lifts={lifts.slice(0, 3)} />

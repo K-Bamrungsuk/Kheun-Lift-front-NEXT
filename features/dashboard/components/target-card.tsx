@@ -24,7 +24,7 @@ export function TargetCard({
           <>
             <ExerciseImage
               name={name}
-              sizes="(min-width: 1024px) 680px, 100vw"
+              sizes="(min-width: 1280px) 950px, (min-width: 1024px) 680px, 100vw"
               className="absolute inset-0 h-full"
             />
             <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-surface" />
