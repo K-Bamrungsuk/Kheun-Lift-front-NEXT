@@ -17,26 +17,20 @@ export function AppShell({
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-surface-low/95 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-        <div className="mx-auto flex min-h-16 md:min-h-20 max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
+        <div className="flex min-h-16 items-center gap-3 px-4 md:min-h-20 lg:gap-6">
           <Link
             href="/dashboard"
             className="flex min-h-11 shrink-0 items-center gap-3"
             aria-label="Kheun Lift home"
           >
             <Image src={logo} alt="" className="size-11 rounded-xl" />
-            <span>
-              <span className="block text-xs font-semibold tracking-[0.2em] text-accent">
-                KHEUN LIFT
-              </span>
-              <span className="mt-0.5 block text-sm text-muted md:hidden lg:block">
-                Your strength. On record.
-              </span>
+            <span className="font-display text-3xl leading-none md:text-xl lg:text-3xl">
+              <span className="text-accent">KHEUN</span> LIFT
             </span>
           </Link>
-          <div className="flex items-center gap-3">
-            <div className="hidden md:flex">
-              <DesktopNav logLiftButton={<LogLiftButton className="ml-2" />} />
-            </div>
+          <DesktopNav />
+          <div className="ml-auto flex items-center gap-3">
+            <LogLiftButton className="max-md:hidden" />
             <UserMenu profileImage={user.profileImage} />
           </div>
         </div>

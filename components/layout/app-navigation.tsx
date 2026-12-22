@@ -12,10 +12,10 @@ const navigation = [
   { name: "Profile", href: "/profile", icon: "user" },
 ] as const;
 
-export function DesktopNav({ logLiftButton }: { logLiftButton: React.ReactNode }) {
+export function DesktopNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main navigation" className="flex items-center gap-1">
+    <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
       {navigation.map((item) => (
         <NavItem
           key={item.name}
@@ -24,7 +24,6 @@ export function DesktopNav({ logLiftButton }: { logLiftButton: React.ReactNode }
           className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-medium"
         />
       ))}
-      {logLiftButton}
     </nav>
   );
 }
