@@ -27,7 +27,7 @@ function Place({ rank, entry, meId }: { rank: number; entry?: LeaderboardEntry; 
     return (
       <div className={card}>
         <RankBadge rank={rank} />
-        <p className={`grid place-items-center text-sm text-muted ${isFirst ? "min-h-36 md:min-h-42" : "min-h-32 md:min-h-38"}`}>
+        <p className={`grid place-items-center text-sm text-muted ${isFirst ? "min-h-36 md:min-h-38" : "min-h-32 md:min-h-35"}`}>
           Open
         </p>
       </div>
@@ -41,7 +41,7 @@ function Place({ rank, entry, meId }: { rank: number; entry?: LeaderboardEntry; 
       <Link
         href={isMe ? "/profile" : `/users/${entry.userId}`}
         className={`mt-2 flex w-full flex-col items-center gap-1 font-medium transition-colors hover:text-accent ${
-          isFirst ? "text-base text-accent md:text-lg" : "text-sm md:text-base"
+          isFirst ? "text-base md:text-lg" : "text-sm md:text-base"
         }`}
       >
         <Avatar
@@ -49,26 +49,22 @@ function Place({ rank, entry, meId }: { rank: number; entry?: LeaderboardEntry; 
           alt=""
           className={isFirst ? "size-14 md:size-16" : "size-12 md:size-14"}
         />
-        <span className="max-w-full truncate">{isMe ? "You" : entry.user.username}</span>
+        <span className="max-w-full truncate">{entry.user.username}</span>
       </Link>
       <ModalButton
         label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
         wide
-        className="flex min-h-11 w-full flex-col items-center justify-center rounded-lg tabular-nums transition-colors hover:bg-foreground/5"
+        className="flex min-h-11 w-full items-center justify-center rounded-lg tabular-nums transition-colors hover:bg-foreground/5"
         trigger={
-          <>
-            <span
-              className={`whitespace-nowrap font-display ${
-                isFirst ? "text-2xl text-accent md:text-4xl" : "text-xl md:text-3xl"
-              }`}
-            >
+          <span className="flex flex-col items-center whitespace-nowrap md:flex-row md:items-baseline md:gap-2">
+            <span className={isFirst ? "text-2xl text-accent md:text-4xl" : "text-xl md:text-3xl"}>
               {entry.weight}
               <span className="ml-0.5 text-xs">kg</span>
             </span>
-            <span className="text-xs text-muted md:text-sm">
-              {entry.reps} {entry.reps === 1 ? "rep" : "reps"}
+            <span className="text-xs text-muted md:text-sm lg:text-lg">
+              × {entry.reps} {entry.reps === 1 ? "rep" : "reps"}
             </span>
-          </>
+          </span>
         }
       >
         <LiftDetail lift={entry} isOwner={isMe} />
