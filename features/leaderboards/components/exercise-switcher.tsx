@@ -1,46 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { ExerciseSlider } from "@/features/dashboard/components/exercise-slider";
-import { itemAtSlide } from "@/features/dashboard/slide-position";
 import type { Exercise } from "@/features/lifts/types";
 
 export function ExerciseSwitcher({
   exercises,
   initial,
+  headers,
   children,
 }: {
   exercises: Exercise[];
   initial: number;
+  headers: React.ReactNode[];
   children: React.ReactNode[];
 }) {
-  const [slide, setSlide] = useState(initial);
+  const [selected, setSelected] = useState(initial);
 
-  function move(next: number) {
-    setSlide(next);
+  function select(index: number) {
+    setSelected(index);
     const url = new URL(window.location.href);
-    url.searchParams.set("exercise", String(itemAtSlide(exercises, next).id));
+    url.searchParams.set("exercise", String(exercises[index].id));
     window.history.replaceState(null, "", url);
   }
 
   return (
     <>
-      <section
-        aria-label="Exercise"
-        className="mx-auto flex w-full max-w-2xl flex-col overflow-hidden rounded-[20px] border border-accent/30 bg-surface"
-      >
-        <div className="flex aspect-[8/5] flex-col">
-          <ExerciseSlider
-            exerciseNames={exercises.map((item) => item.name)}
-            slide={slide}
-            onMove={move}
-          />
-        </div>
-        <h2 className="relative -mt-8 pb-5 text-center font-display text-3xl leading-tight lg:text-5xl">
-          {itemAtSlide(exercises, slide).name}
-        </h2>
-      </section>
-      {itemAtSlide(children, slide)}
+      {headers[selected]}
+      <div className="flex border-b border-border">
+        {exercises.map((exercise, index) => (
+          <button
+            key={exercise.id}
+            type="button"
+            onClick={() => select(index)}
+            className={`-mb-px min-h-12 flex-auto border-b-2 font-display text-xl leading-none transition-colors md:min-h-14 md:flex-1 md:text-2xl ${index === selected ? "border-accent text-accent" : "border-transparent text-muted hover:text-foreground"}`}
+          >
+            {exercise.name}
+          </button>
+        ))}
+      </div>
+      {children[selected]}
     </>
   );
 }

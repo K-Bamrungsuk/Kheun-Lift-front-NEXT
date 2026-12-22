@@ -4,19 +4,15 @@ import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboar
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
-    <div className="space-y-6">
-      <LeaderboardHeader />
-      <div className="space-y-5">
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-[20px]">
-          <Skeleton className="aspect-[8/5] min-h-56 rounded-none" />
-          <Skeleton className="h-7 rounded-none lg:h-12.5" />
-        </div>
+    <div className="mx-auto max-w-200 space-y-5">
+      <LeaderboardHeader>
         <div className="flex gap-2">
           <Skeleton className="h-11 w-24" />
           <Skeleton className="h-11 w-32" />
         </div>
-        <Skeleton className="h-96" />
-      </div>
+      </LeaderboardHeader>
+      <Skeleton className="h-12 md:h-14" />
+      <Skeleton className="h-96" />
     </div>
   );
 }

@@ -1,7 +1,7 @@
-import { Icon } from "@/components/ui/icon";
 import { ExerciseBoard } from "@/features/leaderboards/components/exercise-board";
-import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 import { ExerciseSwitcher } from "@/features/leaderboards/components/exercise-switcher";
+import { LeaderboardFilters } from "@/features/leaderboards/components/leaderboard-filters";
+import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 import { loadLeaderboard } from "@/features/leaderboards/load-leaderboard";
 import { getMe } from "@/features/users/api-server";
 
@@ -21,39 +21,35 @@ export default async function LeaderboardPage({
   } = await loadLeaderboard(params, me);
 
   return (
-    <>
-      <LeaderboardHeader />
-      <section aria-label="Rankings" className="space-y-5">
-        <ExerciseSwitcher
-          key={exercise.id}
-          exercises={exercises}
-          initial={exercises.indexOf(exercise)}
-        >
-          {boards.map((board, index) => (
-            <ExerciseBoard
-              key={exercises[index].id}
-              {...board}
-              exercise={exercises[index]}
+    <div className="mx-auto max-w-200 space-y-5">
+      <ExerciseSwitcher
+        key={exercise.id}
+        exercises={exercises}
+        initial={exercises.indexOf(exercise)}
+        headers={boards.map((board, index) => (
+          <LeaderboardHeader key={exercises[index].id} total={board.standing.total}>
+            <LeaderboardFilters
+              exerciseId={exercises[index].id}
               gender={gender}
               classes={classes}
               weightClass={weightClass}
               classLabel={classLabel}
-              meId={me.id}
-              isOwnBoard={isOwnBoard}
             />
-          ))}
-        </ExerciseSwitcher>
-        <aside className="flex items-start gap-3 rounded-xl bg-surface-low p-4 text-sm leading-6 text-muted">
-          <Icon
-            name="shieldCheck"
-            className="mt-0.5 size-5 shrink-0 text-accent"
+          </LeaderboardHeader>
+        ))}
+      >
+        {boards.map((board, index) => (
+          <ExerciseBoard
+            key={exercises[index].id}
+            {...board}
+            exercise={exercises[index]}
+            gender={gender}
+            weightClass={weightClass}
+            meId={me.id}
+            isOwnBoard={isOwnBoard}
           />
-          <p>
-            Only verified lifts are ranked. Each lifter appears once, with
-            their best lift.
-          </p>
-        </aside>
-      </section>
-    </>
+        ))}
+      </ExerciseSwitcher>
+    </div>
   );
 }
