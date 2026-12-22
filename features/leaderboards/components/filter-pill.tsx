@@ -1,83 +1,56 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
-import { ModalButton } from "@/components/ui/modal";
-import { useCloseModal } from "@/hooks/use-close-modal";
 import { leaderboardHref } from "../board-href";
 import type { LeaderboardQuery } from "../types";
 
 const styles = {
   segment: {
-    base: "flex items-center justify-center rounded-lg px-2 text-center leading-tight",
-    on: "bg-surface-high font-semibold text-accent shadow-sm shadow-black/30",
+    base: "gap-1.5 px-4",
+    on: "bg-surface-high font-semibold text-accent",
     off: "text-muted hover:text-foreground",
   },
   chip: {
-    base: "flex min-h-11 shrink-0 items-center justify-center rounded-lg border px-3 text-sm tabular-nums",
-    on: "border-accent/25 bg-accent/10 text-accent",
-    off: "border-border bg-surface text-muted hover:bg-surface-high",
+    base: "shrink-0 border px-3 tabular-nums focus-visible:-outline-offset-2",
+    on: "border-accent/50 bg-accent/10 font-semibold text-accent",
+    off: "border-border bg-surface-low text-muted hover:bg-surface-high",
   },
 };
 
-export function Pill({
+export function FilterPill({
   query,
   active,
-  variant = "chip",
-  label,
+  variant,
   children,
 }: {
   query: LeaderboardQuery;
   active: boolean;
-  variant?: keyof typeof styles;
-  label?: string;
+  variant: keyof typeof styles;
   children: React.ReactNode;
 }) {
+  const ref = useRef<HTMLAnchorElement>(null);
   const style = styles[variant];
-  const close = useCloseModal();
+
+  useLayoutEffect(() => {
+    const pill = ref.current;
+    if (!active || !pill?.parentElement) return;
+    // scrollIntoView could also scroll the page, so move only the row.
+    const row = pill.parentElement;
+    row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
+  }, [active]);
+
   return (
     <Link
+      ref={ref}
       href={leaderboardHref(query)}
-      aria-label={label}
+      scroll={false}
       onNavigate={(event) => {
-        if (!active) return;
-        event.preventDefault();
-        close();
+        if (active) event.preventDefault();
       }}
-      className={`${style.base} transition-colors ${active ? style.on : style.off}`}
+      className={`flex min-h-11 items-center justify-center rounded-lg text-sm transition-colors ${style.base} ${active ? style.on : style.off}`}
     >
       {children}
     </Link>
-  );
-}
-
-export function FilterPill({
-  title,
-  value,
-  children,
-}: {
-  title: string;
-  value: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <ModalButton
-      label={`${title}: ${value}. Change`}
-      className="flex h-11 items-center gap-2 rounded-xl border border-border bg-surface-low px-3 text-sm transition-colors hover:bg-surface-high"
-      trigger={
-        <>
-          <span className="text-muted">{title}</span>
-          <span className="font-semibold capitalize text-accent">{value}</span>
-          <Icon name="chevronDown" className="size-4 text-muted" />
-        </>
-      }
-    >
-      <div className="space-y-4 px-5 pb-6 pt-5 md:px-7 md:pt-7">
-        <h2 className="font-display text-2xl leading-7">
-          {title}
-        </h2>
-        {children}
-      </div>
-    </ModalButton>
   );
 }

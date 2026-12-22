@@ -52,7 +52,6 @@ export async function loadLeaderboard(
     gender,
     classes,
     weightClass,
-    classLabel: classes.find((item) => String(item.id) === weightClass)?.name,
     isOwnBoard: me.gender === gender && String(me.weightClass?.id) === weightClass,
     boards: boards.map((board) => ({
       entries: board.data,

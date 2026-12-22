@@ -2,6 +2,7 @@ import type { Exercise } from "@/features/lifts/types";
 import type { LeaderboardEntry, Standing } from "../types";
 import { MyRank } from "./my-rank";
 import { PagedLeaderboardTable } from "./paged-leaderboard-table";
+import { Podium } from "./podium";
 
 export function ExerciseBoard({
   entries,
@@ -11,6 +12,7 @@ export function ExerciseBoard({
   weightClass,
   meId,
   isOwnBoard,
+  filters,
 }: {
   entries: LeaderboardEntry[];
   standing: Standing;
@@ -19,14 +21,17 @@ export function ExerciseBoard({
   weightClass?: string;
   meId: number;
   isOwnBoard: boolean;
+  filters: React.ReactNode;
 }) {
   return (
     <div className="space-y-5">
-      <MyRank standing={standing} isOwnBoard={isOwnBoard} />
+      {filters}
+      <MyRank standing={standing} isOwnBoard={isOwnBoard} podiumWeight={entries[2]?.weight} />
       {entries.length === 0 ? (
-        <p className="rounded-xl bg-surface p-5 text-sm text-muted">
-          No verified lifts yet for this exercise and class.
-        </p>
+        <>
+          <Podium entries={entries} meId={meId} />
+          <p className="text-center text-sm text-muted">No verified lifts yet</p>
+        </>
       ) : (
         <PagedLeaderboardTable
           key={`${gender}-${weightClass}`}

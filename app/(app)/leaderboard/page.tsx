@@ -15,28 +15,16 @@ export default async function LeaderboardPage({
     gender,
     classes,
     weightClass,
-    classLabel,
     isOwnBoard,
     boards,
   } = await loadLeaderboard(params, me);
 
   return (
-    <div className="mx-auto max-w-200 space-y-5">
+    <div className="mx-auto max-w-240 space-y-5">
+      <LeaderboardHeader />
       <ExerciseSwitcher
-        key={exercise.id}
         exercises={exercises}
         initial={exercises.indexOf(exercise)}
-        headers={boards.map((board, index) => (
-          <LeaderboardHeader key={exercises[index].id} total={board.standing.total}>
-            <LeaderboardFilters
-              exerciseId={exercises[index].id}
-              gender={gender}
-              classes={classes}
-              weightClass={weightClass}
-              classLabel={classLabel}
-            />
-          </LeaderboardHeader>
-        ))}
       >
         {boards.map((board, index) => (
           <ExerciseBoard
@@ -47,6 +35,14 @@ export default async function LeaderboardPage({
             weightClass={weightClass}
             meId={me.id}
             isOwnBoard={isOwnBoard}
+            filters={
+              <LeaderboardFilters
+                exerciseId={exercises[index].id}
+                gender={gender}
+                classes={classes}
+                weightClass={weightClass}
+              />
+            }
           />
         ))}
       </ExerciseSwitcher>
