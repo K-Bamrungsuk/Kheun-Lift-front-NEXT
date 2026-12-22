@@ -1,90 +1,59 @@
-import { passTarget } from "../pass-target";
-import type { LeaderboardEntry, Standing } from "../types";
+import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
+import { ModalButton } from "@/components/ui/modal";
+import { LiftDetail } from "@/features/lifts/components/lift-detail";
 import { LiftValue } from "@/features/lifts/components/lift-value";
+import type { Standing } from "../types";
+import { RankBadge } from "./rank-badge";
 
 export function MyRank({
-  standing,
+  standing: { me, total },
   isOwnBoard,
+  podiumWeight,
 }: {
   standing: Standing;
   isOwnBoard: boolean;
+  podiumWeight?: number;
 }) {
-  const { me, above, total } = standing;
-  if (!me && !isOwnBoard) return null;
+  if (!me) return isOwnBoard ? <NotRanked /> : null;
+  const gap = Number(((podiumWeight ?? 0) - me.weight).toFixed(1));
 
   return (
-    <div className="grid grid-cols-2 items-center gap-x-8 gap-y-4 rounded-xl border border-accent/35 bg-surface p-5 sm:grid-cols-[auto_1fr_auto]">
+    <div className="flex min-h-17 items-center rounded-xl border border-transparent bg-accent/10 px-3 md:px-5">
+      <span className="min-w-17 md:min-w-21">
+        <RankBadge rank={me.rank} />
+      </span>
       <div>
-        <p className="text-[10px] uppercase tracking-widest text-muted">Your rank</p>
-        <p className="mt-1.5 text-3xl font-display leading-none tabular-nums text-accent">
-          {me ? me.rank : <None />}
-          {total > 0 && (
-            <>
-              {" "}
-              <span className="font-sans text-sm font-normal text-muted">of {total}</span>
-            </>
-          )}
+        <p className="text-sm">
+          <Link href="/profile" className="py-3 font-medium text-accent hover:underline">
+            You
+          </Link>
+          <span className="ml-2 text-muted">of {total}</span>
         </p>
+        {gap > 0 && <p className="text-xs text-muted">{gap} kg to podium</p>}
       </div>
-      <div className="text-right sm:order-last">
-        <p className="text-[10px] uppercase tracking-widest text-muted">Your best</p>
-        <p className="mt-2 text-lg font-semibold">
-          {me ? <LiftValue lift={me} /> : <None />}
-        </p>
-      </div>
-      <div className="col-span-2 border-t border-border pt-4 sm:col-span-1 sm:flex sm:flex-col sm:justify-center sm:self-stretch sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
-        {!me && <NotRankedHint />}
-        {me && above && <PassHint above={above} />}
-        {me && !above && (
-          <p className="font-display text-2xl leading-tight tracking-wide text-accent">None stand above you</p>
-        )}
-      </div>
+      <ModalButton
+        label={`Your best lift, ${me.weight} kg for ${me.reps} reps`}
+        wide
+        className="ml-auto flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
+        trigger={
+          <>
+            <Icon name="play" className="size-3.5 text-accent" />
+            <LiftValue lift={me} />
+          </>
+        }
+      >
+        <LiftDetail lift={me} isOwner />
+      </ModalButton>
     </div>
   );
 }
 
-function None() {
-  return <span className="text-muted">–</span>;
-}
-
-function NotRankedHint() {
+function NotRanked() {
   return (
-    <>
-      <p className="font-display text-2xl leading-tight tracking-wide text-accent">Not ranked yet</p>
-      <p className="mt-1 text-sm text-muted">
-        Log a lift with a video. Once it&apos;s verified, you&apos;re on the board.
-      </p>
-    </>
-  );
-}
-
-function PassHint({ above }: { above: LeaderboardEntry }) {
-  return (
-    <>
-      <p className="text-[10px] uppercase tracking-widest text-muted">
-        To pass{" "}
-        <span className="text-xs normal-case tracking-normal text-foreground">
-          {above.user.username} · <LiftValue lift={above} />
-        </span>
-      </p>
-      <div className="mt-2.5">
-        <PassChips target={above} />
-      </div>
-    </>
-  );
-}
-
-function PassChips({ target }: { target: LeaderboardEntry }) {
-  const [moreReps, moreWeight] = passTarget(target);
-  return (
-    <div className="flex flex-wrap items-center gap-2 font-semibold">
-      <span className="rounded-lg bg-surface-high px-3 py-1.5">
-        <LiftValue lift={moreReps} />
-      </span>
-      <span className="text-[10px] font-normal uppercase tracking-widest text-muted">or</span>
-      <span className="rounded-lg bg-surface-high px-3 py-1.5">
-        <LiftValue lift={moreWeight} />
-      </span>
-    </div>
+    <p className="rounded-xl bg-accent/10 px-3 py-4 text-sm text-muted md:px-5">
+      <span className="mr-2 font-medium text-accent">Not ranked yet</span>
+      Log a lift with a video. Once it&apos;s verified, you&apos;re on the board.
+    </p>
   );
 }
