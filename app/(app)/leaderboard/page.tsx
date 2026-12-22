@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import { ExerciseBoard } from "@/features/leaderboards/components/exercise-board";
 import { ExerciseSwitcher } from "@/features/leaderboards/components/exercise-switcher";
 import { LeaderboardFilters } from "@/features/leaderboards/components/leaderboard-filters";
 import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
+import { MyRank } from "@/features/leaderboards/components/my-rank";
 import { loadLeaderboard } from "@/features/leaderboards/load-leaderboard";
 import { getMe } from "@/features/users/api-server";
 
@@ -19,9 +21,22 @@ export default async function LeaderboardPage({
   } = await loadLeaderboard(params, me);
 
   return (
-    <div className="mx-auto max-w-240 space-y-5">
+    <div className="mx-auto max-w-240 space-y-5 xl:max-w-none">
       <LeaderboardHeader />
-      <ExerciseSwitcher exercises={exercises}>
+      <ExerciseSwitcher
+        exercises={exercises}
+        sidebars={boards.map((board, index) => (
+          <Fragment key={exercises[index].id}>
+            <LeaderboardFilters
+              exerciseId={exercises[index].id}
+              gender={gender}
+              classes={classes}
+              weightClass={weightClass}
+            />
+            <MyRank standing={board.standing} isOwnBoard={isOwnBoard} podiumWeight={board.entries[2]?.weight} />
+          </Fragment>
+        ))}
+      >
         {boards.map((board, index) => (
           <ExerciseBoard
             key={exercises[index].id}
@@ -30,15 +45,6 @@ export default async function LeaderboardPage({
             gender={gender}
             weightClass={weightClass}
             meId={me.id}
-            isOwnBoard={isOwnBoard}
-            filters={
-              <LeaderboardFilters
-                exerciseId={exercises[index].id}
-                gender={gender}
-                classes={classes}
-                weightClass={weightClass}
-              />
-            }
           />
         ))}
       </ExerciseSwitcher>

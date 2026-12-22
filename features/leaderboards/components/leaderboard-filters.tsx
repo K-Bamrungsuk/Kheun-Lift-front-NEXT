@@ -2,6 +2,9 @@ import { Icon } from "@/components/ui/icon";
 import { genderSchema, type WeightClass } from "@/features/users/types";
 import { FilterPill } from "./filter-pill";
 
+const frame = "rounded-xl border border-border/60 bg-surface p-4";
+const heading = "mb-2 text-xs uppercase tracking-widest text-muted";
+
 export function LeaderboardFilters({
   exerciseId,
   gender,
@@ -14,31 +17,37 @@ export function LeaderboardFilters({
   weightClass?: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
-      <div className="flex shrink-0 self-start rounded-xl border border-border bg-surface-low p-0.5">
-        {genderSchema.options.map((value) => (
-          <FilterPill
-            key={value}
-            variant="segment"
-            query={{ exercise: exerciseId, gender: value }}
-            active={gender === value}
-          >
-            <Icon name={value} className="size-4" />
-            <span className="capitalize">{value}</span>
-          </FilterPill>
-        ))}
+    <div className="flex flex-col gap-3 lg:flex-row xl:flex-col">
+      <div className={frame}>
+        <p className={heading}>Gender</p>
+        <div className="flex w-fit rounded-xl border border-border bg-surface-low p-0.5">
+          {genderSchema.options.map((value) => (
+            <FilterPill
+              key={value}
+              variant="segment"
+              query={{ exercise: exerciseId, gender: value }}
+              active={gender === value}
+            >
+              <Icon name={value} className="size-4" />
+              <span className="capitalize">{value}</span>
+            </FilterPill>
+          ))}
+        </div>
       </div>
-      <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
-        {classes.map((item) => (
-          <FilterPill
-            key={item.id}
-            variant="chip"
-            query={{ exercise: exerciseId, gender, weightClass: item.id }}
-            active={String(item.id) === weightClass}
-          >
-            {item.name}
-          </FilterPill>
-        ))}
+      <div className={`${frame} min-w-0 lg:grow`}>
+        <p className={heading}>Weight class</p>
+        <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] xl:mx-0 xl:grid xl:grid-cols-4 xl:overflow-visible xl:px-0">
+          {classes.map((item) => (
+            <FilterPill
+              key={item.id}
+              variant="chip"
+              query={{ exercise: exerciseId, gender, weightClass: item.id }}
+              active={String(item.id) === weightClass}
+            >
+              {item.name}
+            </FilterPill>
+          ))}
+        </div>
       </div>
     </div>
   );
