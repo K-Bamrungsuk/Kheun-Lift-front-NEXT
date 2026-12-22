@@ -5,7 +5,8 @@ const medals = [
 ];
 function rankStyle(rank: number) {
   if (rank <= 3) return medals[rank - 1];
-  if (rank <= 5) return "border border-accent text-accent";
+  if (rank === 4) return "border border-accent text-accent";
+  if (rank === 5) return "border border-[#c3ccd9] text-[#c3ccd9]";
   return "text-muted";
 }
 

@@ -45,13 +45,12 @@ export function LeaderboardTable({
 }
 
 function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolean }) {
-  const isTop3 = entry.rank <= 3;
   return (
     <tr className={isMe ? "bg-accent/10" : ""}>
-      <td className="px-3 py-3 tabular-nums md:px-5">
+      <td className="px-3 py-3 md:px-5">
         <RankBadge rank={entry.rank} />
       </td>
-      <th className={`px-3 py-3 md:px-5 ${isTop3 ? "font-bold" : "font-medium"}`}>
+      <th className="px-3 py-3 font-medium md:px-5">
         <Link
           href={isMe ? "/profile" : `/users/${entry.userId}`}
           className="inline-flex min-h-11 items-center gap-3 align-middle transition-colors hover:text-accent"
@@ -72,9 +71,7 @@ function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolea
           {formatLiftDateTime(entry.createdAt)}
         </time>
       </td>
-      <td
-        className={`whitespace-nowrap px-3 py-3 text-right text-base tabular-nums md:px-5 ${isTop3 ? "font-bold" : ""}`}
-      >
+      <td className="whitespace-nowrap px-3 py-3 text-right text-base tabular-nums md:px-5">
         <ModalButton
           label={`${entry.weight} kg for ${entry.reps} reps by ${entry.user.username}`}
           wide

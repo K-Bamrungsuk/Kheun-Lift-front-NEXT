@@ -6,6 +6,7 @@ import { errorMessage } from "@/lib/api";
 import { getLeaderboardPage } from "../api";
 import type { LeaderboardEntry } from "../types";
 import { LeaderboardTable } from "./leaderboard-table";
+import { Podium } from "./podium";
 
 const PAGE_SIZE = 100;
 
@@ -33,6 +34,7 @@ export function PagedLeaderboardTable({
   const top = useRef<HTMLDivElement>(null);
   const page = fetched?.page ?? 1;
   const entries = fetched?.entries ?? initialEntries;
+  const listed = page === 1 ? entries.slice(3) : entries;
   const pageCount = Math.ceil(total / PAGE_SIZE);
 
   async function goTo(next: number) {
@@ -55,8 +57,9 @@ export function PagedLeaderboardTable({
   }
 
   return (
-    <div ref={top} className="scroll-mt-24 space-y-3">
-      <LeaderboardTable entries={entries} meId={meId} />
+    <div ref={top} className="scroll-mt-24 space-y-5">
+      {page === 1 && <Podium entries={entries} meId={meId} />}
+      {listed.length > 0 && <LeaderboardTable entries={listed} meId={meId} />}
       {pageCount > 1 && (
         <div className="flex items-center justify-between gap-3">
           <button
