@@ -1,4 +1,3 @@
-import { Icon } from "@/components/ui/icon";
 import { ModalButton } from "@/components/ui/modal";
 import { LiftDetail } from "@/features/lifts/components/lift-detail";
 import { LiftValue } from "@/features/lifts/components/lift-value";
@@ -9,12 +8,12 @@ export function LiftButton({ lift, isOwner }: { lift: LeaderboardEntry; isOwner:
     <ModalButton
       label={`${lift.weight} kg for ${lift.reps} reps by ${lift.user.username}`}
       wide
-      className="ml-auto flex min-h-11 w-34 items-center justify-between gap-1.5 rounded-full border border-border bg-surface-low px-3 transition-colors hover:border-accent/60 hover:bg-surface-high"
+      className="ml-auto flex min-h-11 w-36 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-low transition-colors hover:border-accent/60 hover:bg-surface-high"
       trigger={
-        <>
-          <Icon name="play" className="size-3.5 text-accent" />
+        <span className="whitespace-nowrap">
           <LiftValue lift={lift} />
-        </>
+          <span className="ml-1 text-xs text-muted">{lift.reps === 1 ? "rep" : "reps"}</span>
+        </span>
       }
     >
       <LiftDetail lift={lift} isOwner={isOwner} />
