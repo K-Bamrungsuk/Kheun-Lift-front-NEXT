@@ -1,28 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Exercise } from "@/features/lifts/types";
 import { ExerciseImage } from "./exercise-image";
 
 export function ExerciseSwitcher({
   exercises,
-  initial,
   children,
 }: {
   exercises: Exercise[];
-  initial: number;
   children: React.ReactNode[];
 }) {
-  const [selected, setSelected] = useState(initial);
-  const [lastInitial, setLastInitial] = useState(initial);
-
-  if (initial !== lastInitial) {
-    setLastInitial(initial);
-    setSelected(initial);
-  }
+  const exerciseId = useSearchParams().get("exercise");
+  const selected = Math.max(0, exercises.findIndex((item) => String(item.id) === exerciseId));
 
   function select(index: number) {
-    setSelected(index);
     const url = new URL(window.location.href);
     url.searchParams.set("exercise", String(exercises[index].id));
     window.history.replaceState(null, "", url);

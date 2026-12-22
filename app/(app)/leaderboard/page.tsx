@@ -11,7 +11,6 @@ export default async function LeaderboardPage({
   const [params, me] = await Promise.all([searchParams, getMe()]);
   const {
     exercises,
-    exercise,
     gender,
     classes,
     weightClass,
@@ -22,10 +21,7 @@ export default async function LeaderboardPage({
   return (
     <div className="mx-auto max-w-240 space-y-5">
       <LeaderboardHeader />
-      <ExerciseSwitcher
-        exercises={exercises}
-        initial={exercises.indexOf(exercise)}
-      >
+      <ExerciseSwitcher exercises={exercises}>
         {boards.map((board, index) => (
           <ExerciseBoard
             key={exercises[index].id}

@@ -48,7 +48,6 @@ export async function loadLeaderboard(
   const [classes, boards] = await Promise.all([classesPromise, boardsPromise]);
   return {
     exercises,
-    exercise,
     gender,
     classes,
     weightClass,
