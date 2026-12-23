@@ -13,5 +13,6 @@ export const config = {
     "/profile/:path*",
     "/leaderboard/:path*",
     "/users/:path*",
+    "/admin/:path*",
   ],
 };

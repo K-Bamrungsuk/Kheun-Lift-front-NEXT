@@ -15,6 +15,7 @@ export const userSchema = z.object({
   id: z.number(),
   username: z.string(),
   email: z.string(),
+  role: z.enum(["user", "admin"]),
   profileImage: z.string().nullable(),
   bodyWeight: z.number().nullable(),
   height: z.number().nullable(),

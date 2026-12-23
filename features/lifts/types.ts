@@ -3,7 +3,8 @@ import { userSchema, weightClassSchema } from "@/features/users/types";
 
 export const liftStatusSchema = z.enum(["pending", "verified", "rejected", "revoked"]);
 export type LiftStatus = z.infer<typeof liftStatusSchema>;
-export type StatusFilter = LiftStatus | "all";
+export const statusFilterSchema = z.enum(["all", ...liftStatusSchema.options]);
+export type StatusFilter = z.infer<typeof statusFilterSchema>;
 
 export const rejectCategorySchema = z.enum([
   "range_of_motion",

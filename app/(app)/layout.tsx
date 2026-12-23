@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMe } from "@/features/users/api-server";
@@ -33,6 +34,7 @@ function ShellSkeleton() {
 
 async function SignedInShell({ children }: { children: React.ReactNode }) {
   const user = await getMe();
+  if (user.role === "admin") redirect("/admin");
   return (
     <AppShell user={user}>
       {!isProfileComplete(user) && <CompleteProfileNotice />}
