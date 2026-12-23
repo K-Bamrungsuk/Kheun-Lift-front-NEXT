@@ -1,34 +1,33 @@
 import { notFound, redirect } from "next/navigation";
-import { z } from "zod";
 import { getLiftsForAdmin, requireAdmin } from "@/features/admin/api-server";
 import { LiftQueue } from "@/features/admin/components/lift-queue";
 import { LiftQueueFilters } from "@/features/admin/components/lift-queue-filters";
 import { LiftQueueHeader, queueGrid } from "@/features/admin/components/lift-queue-header";
 import { StatusCards } from "@/features/admin/components/status-cards";
 import { queueHref } from "@/features/admin/queue-href";
+import { adminLiftQuerySchema } from "@/features/admin/types";
 import { getExercises } from "@/features/lifts/api-server";
-import { statusFilterSchema } from "@/features/lifts/types";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 
-const querySchema = z.object({
-  status: statusFilterSchema.default("pending"),
-  exerciseId: z.coerce.number().int().positive().optional(),
-  search: z.string().trim().optional(),
-  page: z.coerce.number().int().positive().default(1),
-});
-
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
+  // Admins only, anyone else gets a 404.
   await requireAdmin();
-  const query = querySchema.safeParse(await searchParams);
+
+  // Check the filters and page number in the URL.
+  const query = adminLiftQuerySchema.safeParse(await searchParams);
   if (!query.success) notFound();
   const params = query.data;
+
+  // Load the lifts and the exercise names together.
   const [liftPage, exercises] = await Promise.all([
     getLiftsForAdmin(params),
     getExercises(),
   ]).catch(notFoundOnBadRequest);
+
+  // The URL names an exercise that does not exist.
   if (params.exerciseId && !exercises.some((item) => item.id === params.exerciseId)) notFound();
 
-  // Reviewing every lift on the last page leaves that page empty.
+  // Past the last page, for example after reviewing every lift on it: go to the last one.
   const lastPage = Math.max(1, Math.ceil(liftPage.total / liftPage.pageSize));
   if (params.page > lastPage) redirect(queueHref({ ...params, page: lastPage }));
 
@@ -38,6 +37,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <StatusCards counts={liftPage.counts} params={params} />
       <div className={queueGrid}>
         <LiftQueueFilters params={params} exercises={exercises} />
+        {/* The key resets the selected lift when the filters or page change. */}
         <LiftQueue key={queueHref(params)} liftPage={liftPage} params={params} />
       </div>
     </div>
