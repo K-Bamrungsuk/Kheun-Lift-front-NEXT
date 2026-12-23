@@ -1,6 +1,7 @@
+import { FilterPill } from "@/components/ui/filter-pill";
 import { Icon } from "@/components/ui/icon";
 import { genderSchema, type WeightClass } from "@/features/users/types";
-import { FilterPill } from "./filter-pill";
+import { leaderboardHref } from "../board-href";
 
 const frame = "rounded-xl border border-border/60 bg-surface p-4";
 const heading = "mb-2 text-xs uppercase tracking-widest text-muted";
@@ -25,7 +26,7 @@ export function LeaderboardFilters({
             <FilterPill
               key={value}
               variant="segment"
-              query={{ exercise: exerciseId, gender: value }}
+              href={leaderboardHref({ exercise: exerciseId, gender: value })}
               active={gender === value}
             >
               <Icon name={value} className="size-4" />
@@ -41,7 +42,7 @@ export function LeaderboardFilters({
             <FilterPill
               key={item.id}
               variant="chip"
-              query={{ exercise: exerciseId, gender, weightClass: item.id }}
+              href={leaderboardHref({ exercise: exerciseId, gender, weightClass: item.id })}
               active={String(item.id) === weightClass}
             >
               {item.name}

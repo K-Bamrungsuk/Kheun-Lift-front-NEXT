@@ -2,8 +2,6 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
-import { leaderboardHref } from "../board-href";
-import type { LeaderboardQuery } from "../types";
 
 const styles = {
   segment: {
@@ -12,21 +10,23 @@ const styles = {
     off: "text-muted hover:text-foreground",
   },
   chip: {
-    base: "shrink-0 border px-3 tabular-nums focus-visible:-outline-offset-2",
+    base: "shrink-0 border px-3 tabular-nums focus-visible:-outline-offset-2!",
     on: "border-accent/50 bg-accent/10 font-semibold text-accent",
     off: "border-border bg-surface-low text-muted hover:bg-surface-high",
   },
 };
 
 export function FilterPill({
-  query,
+  href,
   active,
   variant,
+  replace,
   children,
 }: {
-  query: LeaderboardQuery;
+  href: string;
   active: boolean;
   variant: keyof typeof styles;
+  replace?: boolean;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -42,7 +42,8 @@ export function FilterPill({
   return (
     <Link
       ref={ref}
-      href={leaderboardHref(query)}
+      href={href}
+      replace={replace}
       scroll={false}
       onNavigate={(event) => {
         if (active) event.preventDefault();
