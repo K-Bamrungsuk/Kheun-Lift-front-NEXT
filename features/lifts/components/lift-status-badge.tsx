@@ -8,6 +8,7 @@ export const statusBadge = {
   },
   pending: { glyph: "◷", color: "text-muted" },
   rejected: { glyph: "⊘", color: "text-danger" },
+  revoked: { glyph: "↺", color: "text-warning" },
 } satisfies Record<LiftStatus, { glyph: React.ReactNode; color: string }>;
 
 export function LiftStatusBadge({ status }: { status: LiftStatus }) {

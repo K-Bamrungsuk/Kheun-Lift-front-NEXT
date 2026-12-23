@@ -13,6 +13,7 @@ import { formatLiftDateTime } from "../format-lift-date";
 import type { Lift } from "../types";
 import { LiftCaption } from "./lift-caption";
 import { LiftMenu } from "./lift-menu";
+import { LiftRejectReason } from "./lift-reject-reason";
 import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftVideo } from "./lift-video";
 
@@ -154,6 +155,7 @@ function LiftSummary({ lift }: { lift: Lift }) {
         <span className="text-3xl">{lift.reps}</span>
         <span className="text-sm text-muted">rep</span>
       </p>
+      <LiftRejectReason lift={lift} />
     </div>
   );
 }

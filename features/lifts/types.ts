@@ -1,9 +1,19 @@
 import { z } from "zod";
 import { userSchema, weightClassSchema } from "@/features/users/types";
 
-export const liftStatusSchema = z.enum(["pending", "verified", "rejected"]);
+export const liftStatusSchema = z.enum(["pending", "verified", "rejected", "revoked"]);
 export type LiftStatus = z.infer<typeof liftStatusSchema>;
 export type StatusFilter = LiftStatus | "all";
+
+export const rejectCategorySchema = z.enum([
+  "range_of_motion",
+  "lockout",
+  "spotter_help",
+  "log_mismatch",
+  "video_problem",
+  "other",
+]);
+export type RejectCategory = z.infer<typeof rejectCategorySchema>;
 
 export const liftSchema = z.object({
   id: z.number(),
@@ -16,6 +26,9 @@ export const liftSchema = z.object({
   caption: z.string().nullable(),
   videoUrl: z.string().nullable(),
   status: liftStatusSchema,
+  // nullish: Go's leaderboard JSON omits both, and leaderboardEntrySchema extends this
+  rejectCategory: rejectCategorySchema.nullish(),
+  rejectReason: z.string().nullish(),
   createdAt: z.string(),
   updatedAt: z.string(),
   user: userSchema.pick({ username: true, profileImage: true }),

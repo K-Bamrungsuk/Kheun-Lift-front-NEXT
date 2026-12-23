@@ -2,7 +2,7 @@ import { matchesStatusFilter } from "../matches-status-filter";
 import type { Lift, StatusFilter } from "../types";
 import { statusBadge } from "./lift-status-badge";
 
-const filters: StatusFilter[] = ["all", "verified", "pending", "rejected"];
+const filters: StatusFilter[] = ["all", "verified", "pending", "rejected", "revoked"];
 
 export function LiftStatusFilter({
   lifts,
@@ -13,9 +13,14 @@ export function LiftStatusFilter({
   value: StatusFilter;
   onChange: (filter: StatusFilter) => void;
 }) {
+  const hasRevoked = lifts.some((lift) => lift.status === "revoked");
+  const visible = filters.filter(
+    (filter) => filter !== "revoked" || hasRevoked || value === "revoked",
+  );
+
   return (
     <div className="ml-auto flex flex-wrap gap-1.5 md:gap-2">
-      {filters.map((filter) => (
+      {visible.map((filter) => (
         <FilterChip
           key={filter}
           filter={filter}
