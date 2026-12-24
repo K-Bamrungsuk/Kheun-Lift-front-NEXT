@@ -13,14 +13,9 @@ export function LiftStatusFilter({
   value: StatusFilter;
   onChange: (filter: StatusFilter) => void;
 }) {
-  const hasRevoked = lifts.some((lift) => lift.status === "revoked");
-  const visible = filters.filter(
-    (filter) => filter !== "revoked" || hasRevoked || value === "revoked",
-  );
-
   return (
-    <div className="ml-auto flex flex-wrap gap-1.5 md:gap-2">
-      {visible.map((filter) => (
+    <div className="grid w-full grid-cols-5 gap-1 xl:flex xl:w-auto xl:gap-2">
+      {filters.map((filter) => (
         <FilterChip
           key={filter}
           filter={filter}
@@ -54,16 +49,15 @@ function FilterChip({
       type="button"
       aria-label={`${filter}, ${count} ${count === 1 ? "lift" : "lifts"}`}
       onClick={onClick}
-      className={`flex min-h-11 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-sm md:gap-1.5 md:px-3 tabular-nums transition-colors ${tone} ${dimmed}`}
+      className={`flex min-h-11 flex-col items-center justify-center rounded-lg border text-xs tabular-nums transition-colors xl:flex-row xl:gap-1.5 xl:px-3 xl:text-sm ${tone} ${dimmed}`}
     >
-      {filter === "all" ? (
-        <span>All</span>
-      ) : (
-        <span className={statusBadge[filter].color}>
-          {statusBadge[filter].glyph}
-        </span>
-      )}
-      ({count})
+      <span className="capitalize xl:order-1">{filter}</span>
+      <span className="flex gap-1 xl:contents">
+        {filter !== "all" && (
+          <span className={statusBadge[filter].color}>{statusBadge[filter].glyph}</span>
+        )}
+        <span className="xl:order-2">({count})</span>
+      </span>
     </button>
   );
 }

@@ -23,7 +23,7 @@ export function LiftLedger({
   return (
     <section
       id="lift-ledger"
-      className={isOwner && lifts.length > 0 ? "min-h-104 space-y-3" : "space-y-3"}
+      className={isOwner && lifts.length > 0 ? "min-h-111 space-y-3 xl:min-h-104" : "space-y-3"}
     >
       <SectionHeader title="Lift ledger">
         {isOwner ? (
