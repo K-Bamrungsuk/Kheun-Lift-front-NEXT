@@ -153,7 +153,7 @@ export function LiftQueue({
           />
         )}
       </div>
-      <aside key={selected?.id} className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
+      <aside key={selected?.id} className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
         {(isDesktop && panel) || (
           <p className="p-5 text-sm text-muted">Select a lift to review.</p>
         )}
