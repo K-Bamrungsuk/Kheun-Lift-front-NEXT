@@ -7,15 +7,18 @@ export default function Loading() {
   return (
     <div className="space-y-6">
       <ProfileHeader />
-      <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
-        <Skeleton className="h-80" />
-        <div className="grid min-w-0 grid-cols-1 gap-6 md:contents xl:grid">
-          <div className="space-y-3 md:order-first md:col-span-2 xl:col-span-1">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="space-y-6">
+          <Skeleton className="h-78 md:h-80" />
+          <Skeleton className="h-32 md:h-34 lg:aspect-square lg:h-auto" />
+        </div>
+        <div className="space-y-6">
+          <div className="space-y-3">
             <SectionHeader title="Personal records" />
             <div className="grid grid-cols-3 gap-2.5">
-              <Skeleton className="h-62 md:h-91 lg:h-98 xl:h-95 2xl:h-110" />
-              <Skeleton className="h-62 md:h-91 lg:h-98 xl:h-95 2xl:h-110" />
-              <Skeleton className="h-62 md:h-91 lg:h-98 xl:h-95 2xl:h-110" />
+              <Skeleton className="h-62 sm:h-75 md:h-91 lg:h-84 xl:h-95 2xl:h-110" />
+              <Skeleton className="h-62 sm:h-75 md:h-91 lg:h-84 xl:h-95 2xl:h-110" />
+              <Skeleton className="h-62 sm:h-75 md:h-91 lg:h-84 xl:h-95 2xl:h-110" />
             </div>
           </div>
           <Skeleton className="h-72" />

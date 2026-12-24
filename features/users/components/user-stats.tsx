@@ -1,4 +1,4 @@
-import { Icon } from "@/components/ui/icon";
+import { Fact } from "@/components/ui/fact";
 import type { UserProfile } from "../types";
 
 export function UserStats({ user }: { user: UserProfile }) {
@@ -13,37 +13,30 @@ export function UserStats({ user }: { user: UserProfile }) {
     : "—";
 
   return (
-    <dl className="grid grid-cols-2 gap-2.5">
-      <Stat icon="user" label="Gender">
-        <span className="capitalize">{user.gender ?? "—"}</span>
-      </Stat>
-      <Stat icon="weight" label="Body weight">
-        {user.bodyWeight != null ? `${user.bodyWeight} kg` : "—"}
-      </Stat>
-      <Stat label="Height">
-        {user.height != null ? `${user.height} cm` : "—"}
-      </Stat>
-      <Stat label="Born">{born}</Stat>
-    </dl>
-  );
-}
-
-function Stat({
-  icon,
-  label,
-  children,
-}: {
-  icon?: React.ComponentProps<typeof Icon>["name"];
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-lg bg-surface-high p-3">
-      <dt className="flex items-center gap-1.5 text-xs text-muted">
-        {icon && <Icon name={icon} className="size-4" />}
-        {label}
-      </dt>
-      <dd className="mt-2 text-sm">{children}</dd>
+    <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+      {user.email && (
+        <div className="col-span-2">
+          <Fact label="Email">
+            <p className="wrap-anywhere text-sm">{user.email}</p>
+          </Fact>
+        </div>
+      )}
+      <Fact label="Gender">
+        <p className="text-sm capitalize">{user.gender ?? "—"}</p>
+      </Fact>
+      <Fact label="Body weight">
+        <p className="text-sm tabular-nums">
+          {user.bodyWeight != null ? `${user.bodyWeight} kg` : "—"}
+        </p>
+      </Fact>
+      <Fact label="Height">
+        <p className="text-sm tabular-nums">
+          {user.height != null ? `${user.height} cm` : "—"}
+        </p>
+      </Fact>
+      <Fact label="Born">
+        <p className="text-sm tabular-nums">{born}</p>
+      </Fact>
     </div>
   );
 }

@@ -39,8 +39,8 @@ export const publicUserSchema = userSchema.pick({
 });
 export type PublicUser = z.infer<typeof publicUserSchema>;
 
-// Only the profile page has dateOfBirth, because GET /users/:id leaves it out.
-export type UserProfile = PublicUser & Partial<Pick<User, "dateOfBirth">>;
+// Only the profile page has dateOfBirth and email, because GET /users/:id leaves them out.
+export type UserProfile = PublicUser & Partial<Pick<User, "dateOfBirth" | "email">>;
 
 export type UpdateUserRequest = {
   username?: string;

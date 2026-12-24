@@ -3,6 +3,7 @@ import { getUserLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
 import { getMe, getUser } from "@/features/users/api-server";
+import { AchievementsCard } from "@/features/users/components/achievements-card";
 import { UserCard } from "@/features/users/components/user-card";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 
@@ -14,9 +15,12 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
   if (user.id === me.id) redirect("/profile");
 
   return (
-    <div className="grid items-start gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
-      <UserCard user={user} label="Lifter profile" heading="h1" />
-      <div className="min-w-0 space-y-6">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="space-y-6">
+        <UserCard user={user} label="Lifter profile" heading="h1" />
+        <AchievementsCard />
+      </div>
+      <div className="space-y-6">
         <PersonalRecords lifts={lifts} />
         <LiftLedger lifts={lifts} isOwner={false} empty="No verified lifts yet." />
       </div>

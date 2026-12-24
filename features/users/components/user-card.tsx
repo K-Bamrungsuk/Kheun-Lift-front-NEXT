@@ -1,5 +1,5 @@
 import { Avatar } from "@/components/ui/avatar";
-import { Icon } from "@/components/ui/icon";
+import { WeightClassBadge } from "@/features/lifts/components/weight-class-badge";
 import type { UserProfile } from "../types";
 import { UserStats } from "./user-stats";
 
@@ -27,14 +27,13 @@ export function UserCard({
             {user.username}
           </Heading>
           {user.weightClass && (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-accent/25 bg-accent/10 px-2.5 py-1 text-xs text-accent">
-              <Icon name="weight" className="size-3.5" />
-              {user.weightClass.name}
-            </p>
+            <div className="mt-2 flex">
+              <WeightClassBadge name={user.weightClass.name} />
+            </div>
           )}
         </div>
       </div>
-      <div className="mt-6">
+      <div className="mt-5 border-t border-border pt-5">
         <UserStats user={user} />
       </div>
     </section>
