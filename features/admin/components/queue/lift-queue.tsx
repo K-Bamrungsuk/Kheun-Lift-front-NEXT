@@ -12,7 +12,7 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { Dialog } from "@/components/ui/modal";
-import { Spinner } from "@/components/ui/spinner";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { applyReview } from "../../apply-review";
 import { queueHref, userLiftsHref } from "../../queue-href";
 import type { AdminLiftParams, LiftForAdmin, LiftPageForAdmin } from "../../types";
@@ -134,7 +134,7 @@ export function LiftQueue({
             </ViewTransition>
           ))}
         </ul>
-        {lifts.length === 0 && total > 0 && <Spinner />}
+        {lifts.length === 0 && total > 0 && <WorkingOverlay label="Loading" />}
         {total === 0 && (
           <p className="p-5 text-sm text-muted">
             {search
