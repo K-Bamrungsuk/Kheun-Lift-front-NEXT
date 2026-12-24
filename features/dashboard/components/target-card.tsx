@@ -1,5 +1,5 @@
-import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
-import { ExerciseSlider } from "@/features/leaderboards/components/exercise-slider";
+import { ExerciseImage } from "@/features/lifts/components/exercise-image";
+import { ExerciseSlider } from "./exercise-slider";
 
 export function TargetCard({
   exerciseNames,

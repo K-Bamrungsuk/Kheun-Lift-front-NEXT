@@ -1,9 +1,9 @@
 import { SectionHeader } from "@/components/ui/section-header";
-import { ExerciseImage } from "@/features/leaderboards/components/exercise-image";
 import { getExercises } from "../api-server";
 import { bodyWeightMultiple } from "../body-weight-multiple";
 import { getPersonalRecords } from "../get-personal-records";
 import type { Lift } from "../types";
+import { ExerciseImage } from "./exercise-image";
 
 export async function PersonalRecords({ lifts }: { lifts: Lift[] }) {
   const exercises = await getExercises();

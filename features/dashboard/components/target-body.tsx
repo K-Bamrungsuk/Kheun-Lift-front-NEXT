@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { LiftValue } from "@/features/lifts/components/lift-value";
-import { leadText } from "@/features/leaderboards/lead-text";
 import type { LeaderboardEntry, Standing } from "@/features/leaderboards/types";
+import { leadText } from "../lead-text";
 
 export function TargetBody({ standing }: { standing: Standing }) {
   const { exercise, me, above, below, median, total } = standing;

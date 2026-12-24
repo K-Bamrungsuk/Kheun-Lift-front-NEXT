@@ -1,8 +1,8 @@
 import { Avatar } from "@/components/ui/avatar";
 import { formatLiftDate } from "@/features/lifts/format-lift-date";
 import type { User } from "@/features/users/types";
+import { AdminBadge } from "./admin-badge";
 import { Fact } from "./fact";
-import { adminBadge } from "./lifters/user-summary";
 
 export function ProfileCard({
   user,
@@ -23,7 +23,7 @@ export function ProfileCard({
           <p className="text-[10px] uppercase tracking-widest text-muted">{label}</p>
           <div className="mt-1 flex items-center gap-2">
             <h1 className="truncate text-xl font-semibold">{user.username}</h1>
-            {user.role === "admin" && adminBadge}
+            {user.role === "admin" && <AdminBadge />}
           </div>
           <p className="truncate text-sm text-muted">{user.email}</p>
         </div>

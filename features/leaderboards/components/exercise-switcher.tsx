@@ -1,8 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { ExerciseImage } from "@/features/lifts/components/exercise-image";
 import type { Exercise } from "@/features/lifts/types";
-import { ExerciseImage } from "./exercise-image";
 
 export function ExerciseSwitcher({
   exercises,
