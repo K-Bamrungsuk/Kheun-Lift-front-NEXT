@@ -31,7 +31,7 @@ export function AppShell({
           <DesktopNav />
           <div className="ml-auto flex items-center gap-3">
             <LogLiftButton className="max-md:hidden" />
-            <UserMenu profileImage={user.profileImage} />
+            <UserMenu profileImage={user.profileImage} links={[{ name: "Profile", href: "/profile" }]} />
           </div>
         </div>
       </header>

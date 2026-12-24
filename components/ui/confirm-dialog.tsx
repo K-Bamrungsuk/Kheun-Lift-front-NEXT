@@ -5,13 +5,15 @@ import { Icon } from "./icon";
 import { Dialog } from "./modal";
 import { WorkingOverlay } from "./working-overlay";
 
-export function ConfirmDeleteDialog({
+export function ConfirmDialog({
   title,
+  confirmLabel = "Delete",
   onConfirm,
   onCancel,
   children,
 }: {
   title: string;
+  confirmLabel?: string;
   onConfirm: () => Promise<void>;
   onCancel: () => void;
   children: React.ReactNode;
@@ -49,7 +51,7 @@ export function ConfirmDeleteDialog({
             disabled={pending}
             className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-danger px-4 font-semibold text-background disabled:opacity-60"
           >
-            Delete
+            {confirmLabel}
           </button>
           {pending && <WorkingOverlay label="Deleting" />}
         </div>

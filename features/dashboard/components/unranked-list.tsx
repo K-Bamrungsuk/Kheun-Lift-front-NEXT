@@ -1,5 +1,5 @@
 import { SectionHeader } from "@/components/ui/section-header";
-import { ArrowLink } from "./arrow-link";
+import { ArrowLink } from "@/components/ui/arrow-link";
 
 export function UnrankedList({ exerciseNames }: { exerciseNames: string[] }) {
   return (

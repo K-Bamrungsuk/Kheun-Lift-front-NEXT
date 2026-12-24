@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { deleteMe } from "../api";
 
 export function DeleteAccountButton() {
@@ -23,13 +23,13 @@ export function DeleteAccountButton() {
         Delete account
       </button>
       {confirming && (
-        <ConfirmDeleteDialog
+        <ConfirmDialog
           title="Delete your account?"
           onConfirm={handleDelete}
           onCancel={() => setConfirming(false)}
         >
           Your profile and lifts will be removed. This cannot be undone.
-        </ConfirmDeleteDialog>
+        </ConfirmDialog>
       )}
     </>
   );

@@ -3,7 +3,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
-import { ArrowLink } from "./arrow-link";
+import { ArrowLink } from "@/components/ui/arrow-link";
 
 export function StandingList({ standings }: { standings: Standing[] }) {
   return (

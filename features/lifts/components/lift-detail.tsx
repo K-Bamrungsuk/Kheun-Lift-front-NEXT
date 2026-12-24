@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
 import { Avatar } from "@/components/ui/avatar";
-import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";
@@ -92,7 +92,7 @@ export function LiftDetail({
         )}
       </ViewTransition>
       {confirming && (
-        <ConfirmDeleteDialog
+        <ConfirmDialog
           title="Delete this lift?"
           onConfirm={handleDelete}
           onCancel={() => setConfirming(false)}
@@ -100,7 +100,7 @@ export function LiftDetail({
           {lift.status === "verified" &&
             "This verified lift counts toward the leaderboard, so your rank may change. "}
           This cannot be undone.
-        </ConfirmDeleteDialog>
+        </ConfirmDialog>
       )}
       <ToastContainer
         containerId="lift-detail"

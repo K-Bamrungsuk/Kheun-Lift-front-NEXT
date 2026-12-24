@@ -1,7 +1,7 @@
 import { SectionHeader } from "@/components/ui/section-header";
 import { LiftRow } from "@/features/lifts/components/lift-row";
 import type { Lift } from "@/features/lifts/types";
-import { ArrowLink } from "./arrow-link";
+import { ArrowLink } from "@/components/ui/arrow-link";
 
 export function RecentLifts({ lifts }: { lifts: Lift[] }) {
   return (
