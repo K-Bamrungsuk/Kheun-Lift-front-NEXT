@@ -62,7 +62,6 @@ export function RejectLiftForm({
           className="mt-2 w-full min-w-0 rounded-lg border border-border bg-background px-4 py-3 text-base"
         />
       </div>
-      <p className="text-sm text-muted">This can&apos;t be undone.</p>
       <div className="flex gap-2">
         <button
           type="button"

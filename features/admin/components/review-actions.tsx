@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useSubmit } from "@/hooks/use-submit";
 import { updateLiftStatus } from "../api";
 import { RejectLiftForm } from "../forms/reject-lift-form";
 import type { ActionProps, LiftForAdmin, ReviewProps, UpdateLiftStatusRequest } from "../types";
+import { ConfirmReviewDialog } from "./confirm-review-dialog";
+
+type Review = Omit<UpdateLiftStatusRequest, "currentStatus">;
 
 export function ReviewActions({
   lift,
@@ -13,7 +17,7 @@ export function ReviewActions({
   onReload,
   onRejectingChange,
 }: ReviewProps) {
-  const { error, pending, review, isPending, canReview } = useReview(lift, onReviewed);
+  const { error, pending, setReview, confirmDialog, isPending, canReview } = useReview(lift, onReviewed);
   if (!canReview) return null;
 
   return (
@@ -23,7 +27,7 @@ export function ReviewActions({
           submitLabel={isPending ? "Reject lift" : "Revoke lift"}
           pending={pending}
           onSubmit={(category, reason) =>
-            review({ status: isPending ? "rejected" : "revoked", category, reason })
+            setReview({ status: isPending ? "rejected" : "revoked", category, reason })
           }
           onCancel={() => onRejectingChange(false)}
         />
@@ -33,7 +37,7 @@ export function ReviewActions({
             <button
               type="button"
               disabled={pending}
-              onClick={() => review({ status: "verified" })}
+              onClick={() => setReview({ status: "verified" })}
               className="min-h-12 w-full rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
             >
               Verify lift
@@ -49,6 +53,7 @@ export function ReviewActions({
           </button>
         </div>
       )}
+      {confirmDialog}
       {error && <ReviewError error={error} onReload={onReload} />}
       {pending && <WorkingOverlay label="Saving" />}
     </div>
@@ -61,7 +66,7 @@ export function QuickActions({
   onReload,
   onReject,
 }: ActionProps & { onReject: () => void }) {
-  const { error, pending, review, isPending, canReview } = useReview(lift, onReviewed);
+  const { error, pending, setReview, confirmDialog, isPending, canReview } = useReview(lift, onReviewed);
   if (!canReview) return null;
 
   return (
@@ -71,7 +76,7 @@ export function QuickActions({
           <button
             type="button"
             disabled={pending}
-            onClick={() => review({ status: "verified" })}
+            onClick={() => setReview({ status: "verified" })}
             className="min-h-11 rounded-lg border border-accent/50 bg-accent/10 px-3 text-sm text-accent transition-colors hover:bg-accent/20 disabled:opacity-60"
           >
             Verify
@@ -86,6 +91,7 @@ export function QuickActions({
           {isPending ? "Reject" : "Revoke"}
         </button>
       </div>
+      {confirmDialog}
       {error && <ReviewError error={error} onReload={onReload} />}
       {pending && <WorkingOverlay label="Saving" />}
     </div>
@@ -94,16 +100,27 @@ export function QuickActions({
 
 function useReview(lift: LiftForAdmin, onReviewed: (lift: LiftForAdmin) => void) {
   const { error, pending, run } = useSubmit();
+  const [review, setReview] = useState<Review | null>(null);
   const isPending = lift.status === "pending";
-  const canReview = isPending || lift.status === "verified";
+  const canReview = !lift.deletedAt && (isPending || lift.status === "verified");
 
-  function review(body: Omit<UpdateLiftStatusRequest, "currentStatus">) {
-    run(async () => {
+  // Closes before saving, so an error shows next to its "Reload list" button.
+  async function save(body: Review) {
+    setReview(null);
+    await run(async () => {
       onReviewed(await updateLiftStatus(lift.id, { currentStatus: lift.status, ...body }));
     });
   }
 
-  return { error, pending, review, isPending, canReview };
+  const confirmDialog = review && (
+    <ConfirmReviewDialog
+      status={review.status}
+      onConfirm={() => save(review)}
+      onCancel={() => setReview(null)}
+    />
+  );
+
+  return { error, pending, setReview, confirmDialog, isPending, canReview };
 }
 
 function ReviewError({ error, onReload }: { error: string; onReload: () => void }) {
