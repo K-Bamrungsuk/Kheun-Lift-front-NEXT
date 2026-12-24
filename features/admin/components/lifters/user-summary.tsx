@@ -1,7 +1,7 @@
 import { Avatar } from "@/components/ui/avatar";
 import type { UserForAdmin } from "../../types";
 import { AdminBadge } from "../admin-badge";
-import { WeightClassBadge } from "../weight-class-badge";
+import { WeightClassBadge } from "@/features/lifts/components/weight-class-badge";
 
 export function UserSummary({ user }: { user: UserForAdmin }) {
   return (

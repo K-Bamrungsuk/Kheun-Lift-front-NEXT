@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
+import { LiftFacts } from "@/features/lifts/components/lift-facts";
 import { rejectCategoryLabels } from "@/features/lifts/components/lift-reject-reason";
 import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
-import { LiftValue } from "@/features/lifts/components/lift-value";
 import { LiftVideo } from "@/features/lifts/components/lift-video";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LiftForAdmin, ReviewProps } from "../../types";
-import { Fact } from "../fact";
 import { ReviewActions } from "./review-actions";
-import { WeightClassBadge } from "../weight-class-badge";
 
 const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
 
@@ -39,24 +37,7 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
             <p className="wrap-anywhere text-sm text-muted">{lift.user.email}</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-5">
-          <Fact label="Exercise">
-            <span className="font-display text-xl">{lift.exercise.name}</span>
-          </Fact>
-          <Fact label="Load">
-            <span className="font-display text-xl">
-              <LiftValue lift={lift} />
-            </span>
-          </Fact>
-          <Fact label="Weight class">
-            <WeightClassBadge name={lift.weightClass.name} />
-          </Fact>
-          <Fact label="Submitted">
-            <time dateTime={lift.createdAt} className="text-sm tabular-nums">
-              {formatLiftDateTime(lift.createdAt)}
-            </time>
-          </Fact>
-        </div>
+        <LiftFacts lift={lift} />
       </header>
       {lift.videoUrl && (
         <div className="overflow-hidden rounded-lg border border-border">

@@ -2,7 +2,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { formatLiftDate } from "@/features/lifts/format-lift-date";
 import type { User } from "@/features/users/types";
 import { AdminBadge } from "./admin-badge";
-import { Fact } from "./fact";
+import { Fact } from "@/components/ui/fact";
 
 export function ProfileCard({
   user,
