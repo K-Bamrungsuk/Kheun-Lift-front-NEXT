@@ -1,6 +1,15 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { UserMenu } from "@/components/layout/user-menu";
 import { Icon } from "@/components/ui/icon";
-import { LogoutButton } from "@/features/auth/components/logout-button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { AdminNav } from "@/features/admin/components/admin-nav";
+import { getMe } from "@/features/users/api-server";
+
+const links = [
+  { name: "Lift Queue", href: "/admin", icon: "dumbbell", className: "md:hidden" },
+  { name: "Lifters", href: "/admin/users", icon: "users", className: "md:hidden" },
+] as const;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,16 +27,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               ADMIN
             </span>
           </Link>
-          <nav className="ml-6 max-md:hidden">
-            <Link
-              href="/admin"
-              className="flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-2 underline-offset-8"
-            >
-              Lift Queue
-            </Link>
-          </nav>
+          <div className="ml-6 max-md:hidden">
+            {/* usePathname suspends on /admin/users/[id] under cacheComponents */}
+            <Suspense>
+              <AdminNav links={links} />
+            </Suspense>
+          </div>
           <div className="ml-auto">
-            <LogoutButton />
+            <Suspense fallback={<Skeleton className="size-11 rounded-full" />}>
+              <Account />
+            </Suspense>
           </div>
         </div>
       </header>
@@ -35,5 +44,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {children}
       </main>
     </div>
+  );
+}
+
+async function Account() {
+  const me = await getMe();
+  return (
+    <UserMenu
+      profileImage={me.profileImage}
+      links={[{ name: "Profile", href: "/admin/profile" }, ...links]}
+    />
   );
 }
