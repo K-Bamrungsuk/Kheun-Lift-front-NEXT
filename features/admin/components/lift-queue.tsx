@@ -4,30 +4,25 @@ import {
   addTransitionType,
   startTransition,
   useEffect,
+  useLayoutEffect,
   useState,
   useSyncExternalStore,
   ViewTransition,
 } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { Avatar } from "@/components/ui/avatar";
 import { Dialog } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
-import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
-import { LiftValue } from "@/features/lifts/components/lift-value";
-import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import { applyReview } from "../apply-review";
-import { queueHref } from "../queue-href";
+import { queueHref, userLiftsHref } from "../queue-href";
 import type { AdminLiftParams, LiftForAdmin, LiftPageForAdmin } from "../types";
 import { LiftReview } from "./lift-review";
 import { Pagination } from "./pagination";
+import { cellGrid, QueueRow } from "./queue-row";
 import { QuickActions } from "./review-actions";
-import { WeightClassBadge } from "./weight-class-badge";
 
 const onReviewOnly = { "lift-reviewed": "auto", default: "none" };
 const desktopQuery = "(min-width: 64rem)";
-const cellGrid =
-  "grid min-w-0 grow gap-x-4 p-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]";
 const actionCell = "w-44 shrink-0 pr-4 max-md:hidden";
 
 function subscribeToDesktop(onChange: () => void) {
@@ -39,9 +34,11 @@ function subscribeToDesktop(onChange: () => void) {
 export function LiftQueue({
   liftPage,
   params,
+  userId,
 }: {
   liftPage: LiftPageForAdmin;
   params: AdminLiftParams & { page: number };
+  userId?: number;
 }) {
   const { status, search } = params;
   const router = useRouter();
@@ -59,6 +56,9 @@ export function LiftQueue({
     if (reviewed.length > 0) router.refresh();
   }, [reviewed, router]);
 
+  // Next keeps a left page mounted but hidden, so its video would keep playing.
+  useLayoutEffect(() => () => setSelection(null), []);
+
   // Reapplied on every refresh: one that started before a later review still lists that lift.
   const { lifts, total, pageSize } = reviewed.reduce(
     (page, lift) => applyReview(page, lift, status),
@@ -67,9 +67,10 @@ export function LiftQueue({
   const selected = lifts.find((lift) => lift.id === selection?.id);
 
   function handleReviewed(lift: LiftForAdmin) {
+    const next = status === "all" ? lift : lifts[lifts.findIndex(({ id }) => id === lift.id) + 1];
     setSelection((current) => {
       if (current?.id !== lift.id) return current;
-      return status === "all" ? { id: lift.id, rejecting: false } : null;
+      return next ? { id: next.id, rejecting: false } : null;
     });
     startTransition(() => {
       if (status !== "all") addTransitionType("lift-reviewed");
@@ -86,12 +87,12 @@ export function LiftQueue({
 
   const panel = selected && selection && (
     <LiftReview
-      key={selected.id}
       lift={selected}
       rejecting={selection.rejecting}
       onRejectingChange={(rejecting) => setSelection({ id: selected.id, rejecting })}
       onReviewed={handleReviewed}
       onReload={handleReload}
+      linkUser={!userId}
     />
   );
 
@@ -100,7 +101,7 @@ export function LiftQueue({
       <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface lg:col-span-2">
         <div className="flex border-b border-border bg-surface-low text-[10px] font-medium uppercase tracking-widest text-muted max-md:hidden">
           <div className={`${cellGrid} py-3`}>
-            <span>Athlete</span>
+            <span>{userId ? "Weight class" : "Lifter"}</span>
             <span>Lift &amp; load</span>
             <span>Submitted</span>
           </div>
@@ -114,7 +115,8 @@ export function LiftQueue({
               >
                 <QueueRow
                   lift={lift}
-                  showStatus={status === "all"}
+                  showUser={!userId}
+                  showStatus={!!userId || status === "all"}
                   onSelect={() => {
                     if (lift.id !== selected?.id) setSelection({ id: lift.id, rejecting: false });
                   }}
@@ -145,61 +147,22 @@ export function LiftQueue({
             page={params.page}
             pageSize={pageSize}
             total={total}
-            href={(page) => queueHref({ ...params, page })}
+            href={(page) =>
+              userId ? userLiftsHref(userId, { ...params, page }) : queueHref({ ...params, page })
+            }
           />
         )}
       </div>
-      <aside className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
+      <aside key={selected?.id} className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
         {(isDesktop && panel) || (
           <p className="p-5 text-sm text-muted">Select a lift to review.</p>
         )}
       </aside>
       {!isDesktop && panel && (
-        <Dialog wide onClose={() => setSelection(null)}>
+        <Dialog key={selected.id} wide onClose={() => setSelection(null)}>
           <div className="pt-12">{panel}</div>
         </Dialog>
       )}
     </>
-  );
-}
-
-function QueueRow({
-  lift,
-  showStatus,
-  onSelect,
-}: {
-  lift: LiftForAdmin;
-  showStatus: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={`${cellGrid} grid-cols-2 items-center gap-y-3 text-left focus-visible:-outline-offset-2!`}
-    >
-      <span className="flex min-w-0 items-center gap-3 max-md:col-span-2">
-        <Avatar src={lift.user.profileImage} alt="" className="size-10 lg:max-xl:hidden" />
-        <span className="min-w-0">
-          <span className="block truncate text-sm font-medium">{lift.user.username}</span>
-          <span className="block truncate text-xs text-muted">{lift.user.email}</span>
-          <span className="mt-2 block">
-            <WeightClassBadge name={lift.weightClass.name} />
-          </span>
-        </span>
-      </span>
-      <span className="min-w-0">
-        <span className="block font-display text-2xl leading-7">
-          <LiftValue lift={lift} />
-        </span>
-        <span className="block font-display text-lg leading-6 text-muted">{lift.exercise.name}</span>
-      </span>
-      <span className="space-y-1.5">
-        <time dateTime={lift.createdAt} className="block text-xs tabular-nums text-muted">
-          {formatLiftDateTime(lift.createdAt)}
-        </time>
-        {showStatus && <LiftStatusBadge status={lift.status} />}
-      </span>
-    </button>
   );
 }

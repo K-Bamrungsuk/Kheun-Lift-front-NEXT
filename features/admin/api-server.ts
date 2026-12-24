@@ -1,8 +1,14 @@
 import { notFound } from "next/navigation";
 import { getMe } from "@/features/users/api-server";
 import { serverFetch } from "@/lib/api-server";
-import { liftQuery } from "./queue-href";
-import { liftPageForAdminSchema, type AdminLiftParams } from "./types";
+import { adminQuery } from "./queue-href";
+import {
+  liftPageForAdminSchema,
+  userForAdminSchema,
+  userLiftPageForAdminSchema,
+  userPageForAdminSchema,
+  type AdminLiftParams,
+} from "./types";
 
 export async function requireAdmin() {
   const me = await getMe();
@@ -10,4 +16,13 @@ export async function requireAdmin() {
 }
 
 export const getLiftsForAdmin = (params: AdminLiftParams) =>
-  serverFetch(`/admin/lifts?${liftQuery(params)}`, liftPageForAdminSchema);
+  serverFetch(`/admin/lifts?${adminQuery(params)}`, liftPageForAdminSchema);
+
+export const getUsersForAdmin = (params: Partial<AdminLiftParams>) =>
+  serverFetch(`/admin/users?${adminQuery(params)}`, userPageForAdminSchema);
+
+export const getUserForAdmin = (id: string) =>
+  serverFetch(`/admin/users/${encodeURIComponent(id)}`, userForAdminSchema);
+
+export const getUserLiftsForAdmin = (id: string, params: AdminLiftParams) =>
+  serverFetch(`/admin/users/${encodeURIComponent(id)}/lifts?${adminQuery(params)}`, userLiftPageForAdminSchema);

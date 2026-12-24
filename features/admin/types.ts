@@ -5,8 +5,13 @@ import {
   statusFilterSchema,
   type LiftStatus,
   type RejectCategory,
-  type StatusFilter,
 } from "@/features/lifts/types";
+import { userSchema, weightClassSchema } from "@/features/users/types";
+
+export const liftCountKeySchema = z.enum([...liftStatusSchema.options, "deleted"]);
+export type LiftCountKey = z.infer<typeof liftCountKeySchema>;
+export const userLiftFilterSchema = z.enum(["all", ...liftCountKeySchema.options]);
+export type UserLiftFilter = z.infer<typeof userLiftFilterSchema>;
 
 export const liftForAdminSchema = liftSchema.extend({
   user: liftSchema.shape.user.extend({ email: z.string() }),
@@ -24,6 +29,25 @@ export const liftPageForAdminSchema = z.object({
 });
 export type LiftPageForAdmin = z.infer<typeof liftPageForAdminSchema>;
 
+export const userForAdminSchema = userSchema
+  .pick({ id: true, username: true, email: true, profileImage: true, role: true, createdAt: true })
+  .extend({
+    weightClass: weightClassSchema.pick({ name: true }).nullable(),
+    liftCounts: z.record(liftCountKeySchema, z.number()),
+  });
+export type UserForAdmin = z.infer<typeof userForAdminSchema>;
+
+export const userPageForAdminSchema = z.object({
+  users: z.array(userForAdminSchema),
+  total: z.number(),
+  pageSize: z.number(),
+});
+export type UserPageForAdmin = z.infer<typeof userPageForAdminSchema>;
+
+export const userLiftPageForAdminSchema = liftPageForAdminSchema.extend({
+  counts: z.record(liftCountKeySchema, z.number()),
+});
+
 export const adminLiftQuerySchema = z.object({
   status: statusFilterSchema.default("pending"),
   exerciseId: z.coerce.number().int().positive().optional(),
@@ -31,8 +55,14 @@ export const adminLiftQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
 });
 
+export const adminUserQuerySchema = adminLiftQuerySchema.pick({ search: true, page: true });
+
+export const userLiftQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({
+  status: userLiftFilterSchema.default("all"),
+});
+
 export type AdminLiftParams = {
-  status: StatusFilter;
+  status: UserLiftFilter;
   exerciseId?: number;
   search?: string;
   page?: number;

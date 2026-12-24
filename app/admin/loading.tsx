@@ -1,12 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { LiftQueueHeader, queueGrid } from "@/features/admin/components/lift-queue-header";
+import { AdminPageHeader, queueGrid } from "@/features/admin/components/admin-page-header";
 import { statusCardGrid } from "@/features/admin/components/status-cards";
 
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {
   return (
     <div className="space-y-6">
-      <LiftQueueHeader />
+      <AdminPageHeader eyebrow="Moderation &amp; verification" title="Lift Verification Queue" />
       <div className="space-y-3">
         <Skeleton className="h-6 w-36" />
         <div className={statusCardGrid}>

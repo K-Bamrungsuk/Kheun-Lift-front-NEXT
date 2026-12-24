@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getLiftsForAdmin, requireAdmin } from "@/features/admin/api-server";
 import { LiftQueue } from "@/features/admin/components/lift-queue";
 import { LiftQueueFilters } from "@/features/admin/components/lift-queue-filters";
-import { LiftQueueHeader, queueGrid } from "@/features/admin/components/lift-queue-header";
+import { AdminPageHeader, queueGrid } from "@/features/admin/components/admin-page-header";
 import { StatusCards } from "@/features/admin/components/status-cards";
 import { queueHref } from "@/features/admin/queue-href";
 import { adminLiftQuerySchema } from "@/features/admin/types";
@@ -33,7 +33,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
   return (
     <div className="space-y-6">
-      <LiftQueueHeader />
+      <AdminPageHeader eyebrow="Moderation &amp; verification" title="Lift Verification Queue" />
       <StatusCards counts={liftPage.counts} params={params} />
       <div className={queueGrid}>
         <LiftQueueFilters params={params} exercises={exercises} />

@@ -1,10 +1,9 @@
-import type { StatusFilter } from "@/features/lifts/types";
-import type { LiftForAdmin, LiftPageForAdmin } from "./types";
+import type { LiftForAdmin, LiftPageForAdmin, UserLiftFilter } from "./types";
 
 export function applyReview(
   page: LiftPageForAdmin,
   reviewed: LiftForAdmin,
-  filter: StatusFilter,
+  filter: UserLiftFilter,
 ): LiftPageForAdmin {
   if (filter === "all") {
     const lifts = page.lifts.map((lift) => {

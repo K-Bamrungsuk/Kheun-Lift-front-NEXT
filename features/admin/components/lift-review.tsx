@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { rejectCategoryLabels } from "@/features/lifts/components/lift-reject-reason";
 import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
@@ -5,12 +6,13 @@ import { LiftValue } from "@/features/lifts/components/lift-value";
 import { LiftVideo } from "@/features/lifts/components/lift-video";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LiftForAdmin, ReviewProps } from "../types";
+import { Fact } from "./fact";
 import { ReviewActions } from "./review-actions";
 import { WeightClassBadge } from "./weight-class-badge";
 
 const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
 
-export function LiftReview(props: ReviewProps) {
+export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boolean }) {
   const { lift } = props;
   return (
     <section className="space-y-5 p-5">
@@ -22,7 +24,18 @@ export function LiftReview(props: ReviewProps) {
         <div className="flex items-center gap-3">
           <Avatar src={lift.user.profileImage} alt="" className="size-12" />
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold">{lift.user.username}</h2>
+            <h2 className="truncate text-lg font-semibold">
+              {linkUser ? (
+                <Link
+                  href={`/admin/users/${lift.userId}`}
+                  className="underline decoration-border underline-offset-4 hover:text-accent focus-visible:-outline-offset-2!"
+                >
+                  {lift.user.username}
+                </Link>
+              ) : (
+                lift.user.username
+              )}
+            </h2>
             <p className="wrap-anywhere text-sm text-muted">{lift.user.email}</p>
           </div>
         </div>
@@ -52,26 +65,18 @@ export function LiftReview(props: ReviewProps) {
       )}
       {lift.caption && (
         <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
-          <p className={heading}>Athlete notes</p>
+          <p className={heading}>Lifter notes</p>
           <p className="max-h-40 overflow-y-auto whitespace-pre-line wrap-anywhere">{lift.caption}</p>
         </div>
       )}
       {lift.status !== "pending" && <ReviewRecord lift={lift} />}
-      {lift.deletedAt ? (
-        <p className="text-sm text-muted">This lift was deleted.</p>
-      ) : (
-        <ReviewActions key={lift.status} {...props} />
+      {lift.deletedAt && (
+        <p className="text-sm text-muted">
+          Deleted <time dateTime={lift.deletedAt}>{formatLiftDateTime(lift.deletedAt)}</time>
+        </p>
       )}
+      <ReviewActions key={lift.status} {...props} />
     </section>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <p className="mb-1.5 text-[10px] font-medium uppercase tracking-widest text-muted">{label}</p>
-      {children}
-    </div>
   );
 }
 
