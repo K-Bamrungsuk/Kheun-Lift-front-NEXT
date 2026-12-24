@@ -1,5 +1,5 @@
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import type { UpdateLiftStatusRequest } from "../types";
+import type { UpdateLiftStatusRequest } from "../../types";
 
 const confirmText = {
   verified: {

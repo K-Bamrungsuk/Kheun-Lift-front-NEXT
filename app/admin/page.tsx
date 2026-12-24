@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import { getLiftsForAdmin, requireAdmin } from "@/features/admin/api-server";
-import { LiftQueue } from "@/features/admin/components/lift-queue";
-import { LiftQueueFilters } from "@/features/admin/components/lift-queue-filters";
+import { LiftQueue } from "@/features/admin/components/queue/lift-queue";
+import { LiftQueueFilters } from "@/features/admin/components/queue/lift-queue-filters";
 import { AdminPageHeader, queueGrid } from "@/features/admin/components/admin-page-header";
-import { StatusCards } from "@/features/admin/components/status-cards";
+import { StatusCards } from "@/features/admin/components/queue/status-cards";
 import { queueHref } from "@/features/admin/queue-href";
 import { adminLiftQuerySchema } from "@/features/admin/types";
 import { getExercises } from "@/features/lifts/api-server";

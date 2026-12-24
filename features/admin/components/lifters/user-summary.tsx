@@ -1,6 +1,6 @@
 import { Avatar } from "@/components/ui/avatar";
-import type { UserForAdmin } from "../types";
-import { WeightClassBadge } from "./weight-class-badge";
+import type { UserForAdmin } from "../../types";
+import { WeightClassBadge } from "../weight-class-badge";
 
 export const adminBadge = (
   <span className="rounded border border-accent/40 bg-accent/10 px-1.5 text-[10px] font-semibold tracking-widest text-accent">

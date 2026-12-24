@@ -1,9 +1,9 @@
 import { FilterPill } from "@/components/ui/filter-pill";
 import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { statusFilterSchema, type Exercise } from "@/features/lifts/types";
-import { queueHref } from "../queue-href";
-import type { AdminLiftParams } from "../types";
-import { AdminSearch } from "./admin-search";
+import { queueHref } from "../../queue-href";
+import type { AdminLiftParams } from "../../types";
+import { AdminSearch } from "../admin-search";
 
 export function LiftQueueFilters({
   params: { status, exerciseId, search },

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { formatLiftDate } from "@/features/lifts/format-lift-date";
-import { userListHref } from "../queue-href";
-import { liftCountKeySchema, type UserPageForAdmin } from "../types";
+import { userListHref } from "../../queue-href";
+import { liftCountKeySchema, type UserPageForAdmin } from "../../types";
 import { countBadge } from "./count-badge";
-import { Pagination } from "./pagination";
+import { Pagination } from "../pagination";
 import { UserSummary } from "./user-summary";
 
 const rowGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_repeat(5,5.5rem)_7rem] lg:items-center lg:gap-x-3";

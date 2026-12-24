@@ -5,10 +5,10 @@ import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { LiftVideo } from "@/features/lifts/components/lift-video";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
-import type { LiftForAdmin, ReviewProps } from "../types";
-import { Fact } from "./fact";
+import type { LiftForAdmin, ReviewProps } from "../../types";
+import { Fact } from "../fact";
 import { ReviewActions } from "./review-actions";
-import { WeightClassBadge } from "./weight-class-badge";
+import { WeightClassBadge } from "../weight-class-badge";
 
 const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
 

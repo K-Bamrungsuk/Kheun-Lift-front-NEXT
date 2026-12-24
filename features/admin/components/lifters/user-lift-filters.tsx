@@ -1,6 +1,6 @@
 import { FilterPill } from "@/components/ui/filter-pill";
-import { userLiftsHref } from "../queue-href";
-import { userLiftFilterSchema, type LiftCountKey, type UserLiftFilter } from "../types";
+import { userLiftsHref } from "../../queue-href";
+import { userLiftFilterSchema, type LiftCountKey, type UserLiftFilter } from "../../types";
 import { countBadge } from "./count-badge";
 
 export function UserLiftFilters({

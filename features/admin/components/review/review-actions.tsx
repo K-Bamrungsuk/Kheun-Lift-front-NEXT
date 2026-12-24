@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useSubmit } from "@/hooks/use-submit";
-import { updateLiftStatus } from "../api";
-import { RejectLiftForm } from "../forms/reject-lift-form";
-import type { ActionProps, LiftForAdmin, ReviewProps, UpdateLiftStatusRequest } from "../types";
+import { updateLiftStatus } from "../../api";
+import { RejectLiftForm } from "../../forms/reject-lift-form";
+import type { ActionProps, LiftForAdmin, ReviewProps, UpdateLiftStatusRequest } from "../../types";
 import { ConfirmReviewDialog } from "./confirm-review-dialog";
 
 type Review = Omit<UpdateLiftStatusRequest, "currentStatus">;

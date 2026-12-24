@@ -2,8 +2,8 @@ import { Avatar } from "@/components/ui/avatar";
 import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
-import type { LiftForAdmin } from "../types";
-import { WeightClassBadge } from "./weight-class-badge";
+import type { LiftForAdmin } from "../../types";
+import { WeightClassBadge } from "../weight-class-badge";
 
 export const cellGrid =
   "grid min-w-0 grow gap-x-4 p-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]";

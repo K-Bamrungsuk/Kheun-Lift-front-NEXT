@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { AdminPageHeader, queueGrid } from "@/features/admin/components/admin-page-header";
-import { statusCardGrid } from "@/features/admin/components/status-cards";
+import { statusCardGrid } from "@/features/admin/components/queue/status-cards";
 
 // Keep this layout in step with page.tsx so nothing shifts when the data arrives.
 export default function Loading() {

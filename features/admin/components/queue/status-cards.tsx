@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { liftStatusSchema } from "@/features/lifts/types";
-import { queueHref } from "../queue-href";
-import type { AdminLiftParams, LiftPageForAdmin } from "../types";
+import { queueHref } from "../../queue-href";
+import type { AdminLiftParams, LiftPageForAdmin } from "../../types";
 
 export const statusCardGrid = "grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4";
 
