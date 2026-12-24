@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { errorMessage } from "@/lib/api";
 import { register, verifyRegistration } from "../api";
 import { OtpField } from "../components/otp-field";
 import { ResendOtpButton } from "../components/resend-otp-button";
+import { useAuthSubmit } from "../use-auth-submit";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -14,8 +13,7 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function VerifyRegistrationForm({ email }: { email: string }) {
   const router = useRouter();
-  const [error, setError] = useState("");
-  const [pending, startTransition] = useTransition();
+  const { error, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,16 +23,11 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
       otp: String(form.get("otp")),
       password: String(form.get("password")),
     };
-    setError("");
-    startTransition(async () => {
-      try {
-        await verifyRegistration(body);
-        toast.success("Account created");
-        router.replace("/dashboard");
-        router.refresh();
-      } catch (err) {
-        setError(errorMessage(err));
-      }
+    run(async () => {
+      await verifyRegistration(body);
+      toast.success("Account created");
+      router.replace("/dashboard");
+      router.refresh();
     });
   }
 

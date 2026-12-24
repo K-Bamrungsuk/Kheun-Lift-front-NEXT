@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
-import { errorMessage } from "@/lib/api";
 import { forgotPassword, resetPassword } from "../api";
 import { OtpField } from "../components/otp-field";
 import { ResendOtpButton } from "../components/resend-otp-button";
+import { useAuthSubmit } from "../use-auth-submit";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -15,8 +14,7 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 export function ResetPasswordForm() {
   const router = useRouter();
   const email = useSearchParams().get("email") ?? "";
-  const [error, setError] = useState("");
-  const [pending, startTransition] = useTransition();
+  const { error, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,15 +24,10 @@ export function ResetPasswordForm() {
       otp: String(form.get("otp")),
       password: String(form.get("password")),
     };
-    setError("");
-    startTransition(async () => {
-      try {
-        await resetPassword(body);
-        toast.success("Password updated. Please log in.");
-        router.replace("/login");
-      } catch (err) {
-        setError(errorMessage(err));
-      }
+    run(async () => {
+      await resetPassword(body);
+      toast.success("Password updated. Please log in.");
+      router.replace("/login");
     });
   }
 

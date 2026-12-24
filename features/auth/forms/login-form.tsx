@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { errorMessage } from "@/lib/api";
 import { login } from "../api";
+import { useAuthSubmit } from "../use-auth-submit";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -12,21 +11,15 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function LoginForm() {
   const router = useRouter();
-  const [error, setError] = useState("");
-  const [pending, startTransition] = useTransition();
+  const { error, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    setError("");
-    startTransition(async () => {
-      try {
-        await login(String(form.get("email")), String(form.get("password")));
-        router.replace("/dashboard");
-        router.refresh();
-      } catch (err) {
-        setError(errorMessage(err));
-      }
+    run(async () => {
+      await login(String(form.get("email")), String(form.get("password")));
+      router.replace("/dashboard");
+      router.refresh();
     });
   }
 

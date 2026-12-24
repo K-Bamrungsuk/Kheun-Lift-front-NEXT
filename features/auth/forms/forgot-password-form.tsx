@@ -1,29 +1,22 @@
 "use client";
 
-import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { errorMessage } from "@/lib/api";
 import { forgotPassword } from "../api";
+import { useAuthSubmit } from "../use-auth-submit";
 import { Field } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function ForgotPasswordForm() {
   const router = useRouter();
-  const [error, setError] = useState("");
-  const [pending, startTransition] = useTransition();
+  const { error, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = String(new FormData(event.currentTarget).get("email"));
-    setError("");
-    startTransition(async () => {
-      try {
-        await forgotPassword(email);
-        router.push(`/reset-password?email=${encodeURIComponent(email)}`);
-      } catch (err) {
-        setError(errorMessage(err));
-      }
+    run(async () => {
+      await forgotPassword(email);
+      router.push(`/reset-password?email=${encodeURIComponent(email)}`);
     });
   }
 
