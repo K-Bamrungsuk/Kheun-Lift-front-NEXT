@@ -2,13 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function LiftCaption({
-  username,
-  caption,
-}: {
-  username: string;
-  caption: string;
-}) {
+export function LiftCaption({ caption }: { caption: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
@@ -26,9 +20,9 @@ export function LiftCaption({
     <div>
       <p
         ref={ref}
-        className={`whitespace-pre-line break-words text-base leading-6 ${expanded ? "" : "line-clamp-3"}`}
+        className={`whitespace-pre-line wrap-anywhere text-sm ${expanded ? "" : "line-clamp-3"}`}
       >
-        <span className="font-semibold">{username}:</span> {caption}
+        {caption}
       </p>
       {clamped && !expanded && (
         <button

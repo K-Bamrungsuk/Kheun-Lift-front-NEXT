@@ -9,13 +9,15 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { deleteLift } from "../api";
 import { EditLiftForm } from "../forms/edit-lift-form";
-import { formatLiftDateTime } from "../format-lift-date";
 import type { Lift } from "../types";
 import { LiftCaption } from "./lift-caption";
+import { LiftFacts } from "./lift-facts";
 import { LiftMenu } from "./lift-menu";
 import { LiftRejectReason } from "./lift-reject-reason";
 import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftVideo } from "./lift-video";
+
+const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
 
 export function LiftDetail({
   lift,
@@ -52,30 +54,37 @@ export function LiftDetail({
   }
 
   return (
-    <section className="mt-14 space-y-6 rounded-xl bg-surface p-5 md:p-7">
-      <div className="flex items-center justify-between gap-3">
-        <LiftAuthor lift={lift} isOwner={isOwner} />
-        {isOwner && (
-          <LiftMenu
-            disabled={editing}
-            onEdit={() => changeEditing(true)}
-            onDelete={() => setConfirming(true)}
-          />
-        )}
-      </div>
+    <section className="mt-14 space-y-5 rounded-xl bg-surface p-5 md:p-7">
       <ViewTransition default="none" update="auto">
-        <div className="space-y-5">
-          {lift.videoUrl && (
-            <div className="-mx-5 md:-mx-7">
-              <LiftVideo lift={lift} />
-            </div>
-          )}
-          <LiftSummary lift={lift} />
-        </div>
+        <header className="space-y-5 border-b border-border pb-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className={heading}>Lift details</h2>
+            <LiftStatusBadge status={lift.status} />
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <LiftAuthor lift={lift} isOwner={isOwner} />
+            {isOwner && (
+              <LiftMenu
+                disabled={editing}
+                onEdit={() => changeEditing(true)}
+                onDelete={() => setConfirming(true)}
+              />
+            )}
+          </div>
+          <LiftFacts lift={lift} />
+        </header>
       </ViewTransition>
+      {lift.videoUrl && (
+        <ViewTransition default="none" update="auto">
+          <div className="overflow-hidden rounded-lg border border-border">
+            <LiftVideo lift={lift} />
+          </div>
+        </ViewTransition>
+      )}
       <ViewTransition default="none" update="auto">
         {(editing || caption) && (
-          <div className="border-t border-border pt-6">
+          <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4">
+            <p className={heading}>Lifter notes</p>
             {editing ? (
               <EditLiftForm
                 liftId={lift.id}
@@ -84,12 +93,13 @@ export function LiftDetail({
                 onCancel={() => changeEditing(false)}
               />
             ) : (
-              caption && (
-                <LiftCaption username={lift.user.username} caption={caption} />
-              )
+              caption && <LiftCaption caption={caption} />
             )}
           </div>
         )}
+      </ViewTransition>
+      <ViewTransition default="none" update="auto">
+        <LiftRejectReason lift={lift} />
       </ViewTransition>
       {confirming && (
         <ConfirmDialog
@@ -116,46 +126,12 @@ function LiftAuthor({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
       <Avatar src={lift.user.profileImage} alt="" className="size-12" />
-      <div className="min-w-0">
-        <Link
-          href={isOwner ? "/profile" : `/users/${lift.userId}`}
-          className="block truncate text-base font-semibold underline-offset-4 hover:underline"
-        >
-          {lift.user.username}
-        </Link>
-        <time
-          dateTime={lift.createdAt}
-          className="block text-sm tabular-nums text-muted"
-        >
-          {formatLiftDateTime(lift.createdAt)}
-        </time>
-      </div>
-    </div>
-  );
-}
-
-function LiftSummary({ lift }: { lift: Lift }) {
-  return (
-    <div className="space-y-4">
-      <header className="flex items-start justify-between gap-3">
-        <h2 className="text-xl font-semibold uppercase tracking-widest text-muted">
-          {lift.exercise.name} ·{" "}
-          <span className="text-accent">
-            {lift.weightClass.name} class
-          </span>
-        </h2>
-        <LiftStatusBadge status={lift.status} />
-      </header>
-      <p className="flex items-baseline gap-1.5 tabular-nums">
-        <span className="text-4xl font-semibold text-accent">
-          {lift.weight}
-        </span>
-        <span className="text-sm text-muted">kg</span>
-        <span className="ml-2 text-2xl text-muted">×</span>
-        <span className="text-3xl">{lift.reps}</span>
-        <span className="text-sm text-muted">rep</span>
-      </p>
-      <LiftRejectReason lift={lift} />
+      <Link
+        href={isOwner ? "/profile" : `/users/${lift.userId}`}
+        className="truncate text-lg font-semibold underline decoration-border underline-offset-4 hover:text-accent focus-visible:-outline-offset-2!"
+      >
+        {lift.user.username}
+      </Link>
     </div>
   );
 }
