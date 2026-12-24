@@ -94,14 +94,16 @@ The goal is code a new developer can read quickly. Keep each change small.
   a local shape) stays in that file.
 - **Folders.** In `features/<name>/`, forms go in `forms/`, every other
   component in `components/`, and plain `.ts` files (helpers, loaders, their
-  tests) sit at the feature root next to `api.ts` and `types.ts`. A file name
+  tests) sit at the feature root next to `api.ts` and `types.ts`. When
+  `components/` gets hard to scan, group it by screen, as `features/admin/`
+  does with `queue/`, `review/` and `lifters/`. A file name
   ends with its job: `-form`, `-dialog`, `-button`, `-menu`, `-badge`. At the
   repo root, add a folder such as `hooks/` or `utils/` only once it would hold
   two files.
 - **Nesting.** Use early returns instead of nested `if`. When JSX nests more
   than about 5 levels, or one component holds several jobs, split out a
   component. Example: `lift-detail.tsx` keeps `EditLiftForm`, `LiftMenu` and
-  `ConfirmDeleteDialog` out of its own body.
+  `ConfirmDialog` out of its own body.
 - **Markup.** Give an icon-only button an `aria-label`, and keep
   `focus-visible` styles, `htmlFor`, `alt`, and `sr-only` on hidden inputs.
   Leave out `role`, other `aria-*` attributes, sr-only text, table
@@ -122,10 +124,15 @@ The goal is code a new developer can read quickly. Keep each change small.
 - Go endpoints match the old Express API: `/auth`, `/users`, `/exercises`,
   `/lifts`, `/leaderboards`, `/weight-classes`, plus new `/admin`. Every success answer is
   `{message, data}`; `request` returns the parsed `data`.
-- Admins (`role: "admin"` in `/users/me`, set by SQL in the Neon console) review
-  lifts on `/admin`: `GET /admin/lifts?status=&cursor=` and
-  `PATCH /admin/lifts/:id/status`. Non-admins get `notFound()`; Go enforces the
-  real check (403). A rejected lift carries `rejectReason`, and the owner resubmits
-  it as a new lift.
+- Admins (`role: "admin"` in `/users/me`, set by SQL in the Neon console) use
+  only `/admin/*` pages; the `(app)` layout redirects them there. Everyone else
+  gets `notFound()` from `requireAdmin()`; Go enforces the real check (403).
+- Admin endpoints: `GET /admin/lifts`, `GET /admin/users`, `GET /admin/users/:id`
+  and `GET /admin/users/:id/lifts`. Lists take `?page=` (50 per page) and return
+  `total` and `pageSize`. `PATCH /admin/lifts/:id/status` allows only
+  pending → verified, pending → rejected and verified → revoked, and answers 409
+  when `currentStatus` is out of date.
+- A rejected or revoked lift carries `rejectCategory` and maybe `rejectReason`.
+  Both are final: the owner submits a new lift.
 - `PATCH /lifts/:id` edits a caption and `DELETE /lifts/:id` deletes a lift.
   The lift detail modal calls both.

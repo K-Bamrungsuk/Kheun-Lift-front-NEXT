@@ -15,6 +15,9 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `/profile` shows details, records and the lift ledger, with log out and
   delete account buttons. Log out is also in the account menu in the header.
 - `/users/[id]` shows another lifter's verified lifts.
+- `/admin` is the lift queue: verify, reject or revoke. Admins only.
+- `/admin/users` finds lifters, and `/admin/users/[id]` shows one lifter's lifts.
+- `/admin/profile` changes the admin's image, logs out or deletes the account.
 - Log lift, edit profile, profile image and lift detail open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh
   closes them.
@@ -22,7 +25,7 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 ## Structure
 
 - `app/` holds routes only. `(app)` is the signed-in group with the shell.
-  `(auth)` holds login and register.
+  `(auth)` holds login and register. `admin/` has its own layout and is for admins only.
 - `features/<name>/` holds `forms/`, `components/` for everything else,
   `api.ts` for browser calls, `api-server.ts` for server calls, `types.ts`, and
   plain helper `.ts` files.
