@@ -4,6 +4,7 @@ import { serverFetch } from "@/lib/api-server";
 import { adminQuery } from "./queue-href";
 import {
   aiLogPageSchema,
+  aiCheckStatsSchema,
   liftPageForAdminSchema,
   userForAdminSchema,
   userLiftPageForAdminSchema,
@@ -22,6 +23,8 @@ export const getLiftsForAdmin = (params: AdminLiftParams) =>
 
 export const getAiLogs = (params: AiLogParams) =>
   serverFetch(`/admin/video-check-logs?${adminQuery(params)}`, aiLogPageSchema);
+
+export const getAiCheckStats = () => serverFetch("/admin/video-check-stats", aiCheckStatsSchema);
 
 export const getUsersForAdmin = (params: Partial<AdminLiftParams>) =>
   serverFetch(`/admin/users?${adminQuery(params)}`, userPageForAdminSchema);

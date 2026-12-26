@@ -96,6 +96,35 @@ export const aiLogPageSchema = z.object({
 });
 export type AiLogPage = z.infer<typeof aiLogPageSchema>;
 
+export const aiCheckStatsSchema = z.object({
+  flagged: z.object({ lifts: z.number(), verified: z.number(), rejected: z.number(), pending: z.number() }),
+  unflagged: z.object({ lifts: z.number(), verified: z.number(), rejected: z.number() }),
+  autoRejected: z.number(),
+  overturned: z.number(),
+  missed: z.number(),
+  cantOpen: z.number(),
+  failed: z.number(),
+  waiting: z.number(),
+  unclear: z.object({
+    outOf: z.number(),
+    exercise: z.number(),
+    reps: z.number(),
+    weight: z.number(),
+    spotterTouch: z.number(),
+  }),
+  flags: z.array(
+    z.object({
+      flag: aiFlagSchema,
+      lifts: z.number(),
+      verified: z.number(),
+      rejected: z.number(),
+      confirmed: z.number(),
+      pending: z.number(),
+    }),
+  ),
+});
+export type AiCheckStats = z.infer<typeof aiCheckStatsSchema>;
+
 export const adminLiftQuerySchema = z.object({
   status: statusFilterSchema.default("pending"),
   exerciseId: z.coerce.number().int().positive().optional(),
