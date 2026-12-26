@@ -7,9 +7,12 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 
 ## Screens
 
-- `/login` and `/register`. Registering logs the user in right away.
-- `/dashboard` shows your rank in your weight class for each exercise, and who to pass next. New users see a notice asking for gender and
-  body weight until they fill it in.
+- `/login`.
+- `/register` emails a 6-digit OTP. `/register/verify` takes the OTP, a password and the
+  User Agreement, then logs the user in.
+- `/forgot-password` emails an OTP, and `/reset-password` sets the new password.
+- `/dashboard` shows your rank in your weight class for each exercise, and who to pass
+  next. New users see a notice asking for gender and body weight until they fill it in.
 - `/leaderboard` ranks verified lifts by exercise, gender and weight class.
   The URL holds the filters.
 - `/profile` shows details, records and the lift ledger, with log out and
@@ -18,14 +21,14 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `/admin` is the lift queue: verify, reject or revoke. Admins only.
 - `/admin/users` finds lifters, and `/admin/users/[id]` shows one lifter's lifts.
 - `/admin/profile` changes the admin's image, logs out or deletes the account.
-- Log lift, edit profile, profile image and lift detail open as modals
+- Log lift, edit profile, profile image, lift detail and the User Agreement open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh
   closes them.
 
 ## Structure
 
 - `app/` holds routes only. `(app)` is the signed-in group with the shell.
-  `(auth)` holds login and register. `admin/` has its own layout and is for admins only.
+  `(auth)` holds login, sign-up and password reset. `admin/` has its own layout and is for admins only.
 - `features/<name>/` holds `forms/`, `components/` for everything else,
   `api.ts` for browser calls, `api-server.ts` for server calls, `types.ts`, and
   plain helper `.ts` files.
@@ -35,7 +38,7 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `lib/api.ts` and `lib/api-server.ts` call Go. The server version forwards
   the session cookie.
 - `proxy.ts` sends visitors without a `kheun_session` cookie to `/login`.
-  The `(app)` layout then checks the session with Go.
+  The signed-in and admin pages then check the session with Go.
 
 ## Design
 
@@ -53,6 +56,5 @@ IBM Plex Sans Thai draws Thai text.
 - `npm run lint`
 - `npx --no-install tsc --noEmit --incremental false`
 - `npm test` runs the Vitest unit tests (`*.test.ts`).
-- `npx playwright test` runs browser tests in `tests/`. Start `npm run dev` first.
 
 Do not run a production build without explicit approval. Rule 5 in `CLAUDE.md` sets this.

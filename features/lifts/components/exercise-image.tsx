@@ -3,7 +3,7 @@ import benchPress from "@/public/exercises/bench_press.png";
 import squat from "@/public/exercises/barbell_squat.png";
 import deadlift from "@/public/exercises/deadlift.png";
 
-// Keys must match the spelling in the Exercise table of the database.
+// Keys must match the spelling in the Exercises table of the database.
 const exerciseImages: Record<string, StaticImageData> = {
   "Squat": squat,
   "Bench Press": benchPress,

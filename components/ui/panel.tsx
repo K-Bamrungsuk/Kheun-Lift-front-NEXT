@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Spinner } from "./spinner";
 
-// Children load inside Suspense so the heading shows at once; cacheComponents flags uncached fetches outside Suspense.
+// Children load inside Suspense so the heading shows at once.
 export function Panel({
   title,
   children,

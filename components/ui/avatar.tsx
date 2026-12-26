@@ -18,7 +18,7 @@ export function Avatar({
     );
   }
 
-  // PLAN: profile images use <img>, not next/image, because next.config has no remotePatterns for R2.
+  // Profile images use <img>, not next/image, because next.config has no remotePatterns for R2.
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={alt} className={`${base} object-cover`} />;
 }

@@ -7,7 +7,7 @@ import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftValue } from "./lift-value";
 
 export function LiftRow({ lift, isOwner }: { lift: Lift; isOwner: boolean }) {
-  // min-h-21 matches StandingRow's height so the two dashboard lists line up
+  // min-h-21 keeps this row about as tall as StandingRow, its neighbour on the dashboard.
   return (
     <ModalButton
       label={`${lift.exercise.name}, ${lift.weight} kg × ${lift.reps}, ${lift.status}`}

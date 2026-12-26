@@ -10,21 +10,17 @@ import { getExercises } from "@/features/lifts/api-server";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
-  // Admins only, anyone else gets a 404.
   await requireAdmin();
 
-  // Check the filters and page number in the URL.
   const query = adminLiftQuerySchema.safeParse(await searchParams);
   if (!query.success) notFound();
   const params = query.data;
 
-  // Load the lifts and the exercise names together.
   const [liftPage, exercises] = await Promise.all([
     getLiftsForAdmin(params),
     getExercises(),
   ]).catch(notFoundOnBadRequest);
 
-  // The URL names an exercise that does not exist.
   if (params.exerciseId && !exercises.some((item) => item.id === params.exerciseId)) notFound();
 
   // Past the last page, for example after reviewing every lift on it: go to the last one.
