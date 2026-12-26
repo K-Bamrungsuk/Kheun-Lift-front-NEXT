@@ -1,5 +1,5 @@
 import { AuthPageLink } from "@/features/auth/components/auth-page-link";
-import { ForgotPasswordForm } from "@/features/auth/forms/forgot-password-form";
+import { SendOtpForm } from "@/features/auth/forms/send-otp-form";
 
 export default function ForgotPasswordPage() {
   return (
@@ -8,7 +8,7 @@ export default function ForgotPasswordPage() {
       <p className="mt-2 text-sm text-muted">
         Enter your email and we&apos;ll send you a 6-digit OTP.
       </p>
-      <ForgotPasswordForm />
+      <SendOtpForm flow="reset" />
       <AuthPageLink
         question="Remembered it?"
         label="Back to log in"

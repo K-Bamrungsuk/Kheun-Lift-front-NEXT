@@ -1,5 +1,5 @@
 import { AuthPageLink } from "@/features/auth/components/auth-page-link";
-import { RegisterForm } from "@/features/auth/forms/register-form";
+import { SendOtpForm } from "@/features/auth/forms/send-otp-form";
 
 export default function RegisterPage() {
   return (
@@ -8,7 +8,7 @@ export default function RegisterPage() {
       <p className="mt-2 text-sm text-muted">
         Enter your email and we&apos;ll send you a 6-digit OTP.
       </p>
-      <RegisterForm />
+      <SendOtpForm flow="register" />
       <AuthPageLink
         question="Already a member?"
         label="Log in"
