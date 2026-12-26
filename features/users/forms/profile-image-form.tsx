@@ -107,11 +107,7 @@ export function ProfileImageForm({ user }: { user: User }) {
       <p className="mt-3 text-xs text-muted">
         JPEG, PNG or WebP
       </p>
-      {error && (
-        <p className="mt-3 text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
       <div className="mx-auto mt-5 flex max-w-74 gap-2">
         {picked ? (
           <>

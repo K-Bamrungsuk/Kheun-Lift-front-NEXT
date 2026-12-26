@@ -84,11 +84,7 @@ export function PagedLeaderboardTable({
           </button>
         </div>
       )}
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
       {loading && <WorkingOverlay label="Loading" />}
     </div>
   );

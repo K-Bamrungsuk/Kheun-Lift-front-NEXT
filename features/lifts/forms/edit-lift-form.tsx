@@ -58,11 +58,7 @@ export function EditLiftForm({
         </button>
         {pending && <WorkingOverlay label="Saving" />}
       </div>
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </form>
   );
 }

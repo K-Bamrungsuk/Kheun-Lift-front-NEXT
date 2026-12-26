@@ -72,11 +72,7 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
           before creating an account.
         </label>
       </div>
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <SubmitButton pending={pending}>Create account</SubmitButton>
       {pending && <WorkingOverlay label="Creating account" />}
     </form>

@@ -30,11 +30,7 @@ export function ConfirmDialog({
           {title}
         </h2>
         <p className="mt-2 text-sm text-muted">{children}</p>
-        {error && (
-          <p className="mt-4 text-sm text-danger">
-            {error}
-          </p>
-        )}
+        {error && <p className="mt-4 text-sm text-danger">{error}</p>}
         <div className="mt-6 flex gap-2">
           <button
             type="button"

@@ -106,11 +106,7 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
         />
       </div>
       <div className="border-t border-border pt-5">
-        {error && (
-          <p className="mb-4 text-sm text-danger">
-            {error}
-          </p>
-        )}
+        {error && <p className="mb-4 text-sm text-danger">{error}</p>}
         <SubmitButton pending={pending}>
           <Icon name="shieldCheck" />
           Submit lift

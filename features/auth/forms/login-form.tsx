@@ -39,11 +39,7 @@ export function LoginForm() {
           Forgot password?
         </Link>
       </div>
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <SubmitButton pending={pending}>Log in</SubmitButton>
       {pending && <WorkingOverlay label="Logging in" />}
     </form>

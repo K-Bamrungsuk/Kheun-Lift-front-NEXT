@@ -48,11 +48,7 @@ export function ResetPasswordForm() {
         minLength={6}
         maxLength={1024}
       />
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <SubmitButton pending={pending}>Update password</SubmitButton>
       {pending && <WorkingOverlay label="Updating password" />}
     </form>

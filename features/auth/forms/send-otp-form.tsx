@@ -29,11 +29,7 @@ export function SendOtpForm({ flow }: { flow: "register" | "reset" }) {
   return (
     <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-5">
       <Field id="email" label="Email" type="email" autoComplete="email" />
-      {error && (
-        <p className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger">{error}</p>}
       <SubmitButton pending={pending}>Send OTP</SubmitButton>
       {pending && <WorkingOverlay label="Sending OTP" />}
     </form>

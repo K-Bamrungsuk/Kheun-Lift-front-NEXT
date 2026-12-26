@@ -95,11 +95,7 @@ export function ProfileForm({ user }: { user: User }) {
         required={false}
         defaultValue={saved.dateOfBirth}
       />
-      {error && (
-        <p className="text-sm text-danger sm:col-span-2">
-          {error}
-        </p>
-      )}
+      {error && <p className="text-sm text-danger sm:col-span-2">{error}</p>}
       <SubmitButton pending={pending} className="sm:col-span-2">
         Save profile
       </SubmitButton>
