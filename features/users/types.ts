@@ -6,8 +6,6 @@ export const weightClassSchema = z.object({
   id: z.number(),
   gender: genderSchema,
   name: z.string(),
-  minWeight: z.number(),
-  maxWeight: z.number().nullable(),
 });
 export type WeightClass = z.infer<typeof weightClassSchema>;
 

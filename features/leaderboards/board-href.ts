@@ -1,4 +1,10 @@
-import type { LeaderboardQuery, Standing } from "./types";
+import type { Standing } from "./types";
+
+type LeaderboardQuery = {
+  exercise?: string | number;
+  gender?: string;
+  weightClass?: string | number;
+};
 
 export function leaderboardHref(query: LeaderboardQuery) {
   const params = new URLSearchParams();

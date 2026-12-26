@@ -3,20 +3,12 @@ import { serverFetch } from "@/lib/api-server";
 import { byExerciseOrder } from "@/features/lifts/exercise-order";
 import { weightClassSchema } from "@/features/users/types";
 import { leaderboardPath } from "./api";
-import { leaderboardEntrySchema, standingSchema } from "./types";
+import { leaderboardEntrySchema, standingSchema, type LeaderboardParams } from "./types";
 
 // weightClassId and gender come straight from the URL, and Go validates them with a 400 or 404 answer.
-export const getLeaderboard = ({
-  exerciseId,
-  weightClassId,
-  gender,
-}: {
-  exerciseId: number;
-  weightClassId?: string;
-  gender?: string;
-}) =>
+export const getLeaderboard = (params: LeaderboardParams) =>
   serverFetch(
-    leaderboardPath({ exerciseId, weightClassId, gender }),
+    leaderboardPath(params),
     z.object({ data: z.array(leaderboardEntrySchema), myStanding: standingSchema }),
     { whole: true },
   );

@@ -3,9 +3,9 @@ import { getPersonalRecords } from "./get-personal-records";
 import type { Exercise, Lift, LiftStatus } from "./types";
 
 const exercises: Exercise[] = [
-  { id: 1, name: "Squat", description: null },
-  { id: 2, name: "Bench Press", description: null },
-  { id: 3, name: "Deadlift", description: null },
+  { id: 1, name: "Squat" },
+  { id: 2, name: "Bench Press" },
+  { id: 3, name: "Deadlift" },
 ];
 
 const exerciseIds = Object.fromEntries(exercises.map(({ id, name }) => [name, id]));

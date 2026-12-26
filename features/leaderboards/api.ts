@@ -1,13 +1,6 @@
 import { z } from "zod";
 import { clientFetch } from "@/lib/api";
-import { leaderboardEntrySchema } from "./types";
-
-type LeaderboardParams = {
-  exerciseId: number;
-  weightClassId?: string;
-  gender?: string;
-  page?: number;
-};
+import { leaderboardEntrySchema, type LeaderboardParams } from "./types";
 
 export function leaderboardPath({ exerciseId, weightClassId, gender, page = 1 }: LeaderboardParams) {
   const query = new URLSearchParams({ page: String(page) });

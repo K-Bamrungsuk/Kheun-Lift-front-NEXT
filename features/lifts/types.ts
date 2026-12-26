@@ -41,7 +41,6 @@ export type Lift = z.infer<typeof liftSchema>;
 export const exerciseSchema = z.object({
   id: z.number(),
   name: z.string(),
-  description: z.string().nullable(),
 });
 export type Exercise = z.infer<typeof exerciseSchema>;
 
