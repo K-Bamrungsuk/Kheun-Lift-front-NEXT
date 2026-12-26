@@ -10,7 +10,7 @@ export function LiftButton({ lift, isOwner }: { lift: LeaderboardEntry; isOwner:
       wide
       className="ml-auto flex min-h-11 w-36 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-low transition-colors hover:border-accent/60 hover:bg-surface-high"
       trigger={
-        <span className="whitespace-nowrap">
+        <span className="whitespace-nowrap font-display text-xl">
           <LiftValue lift={lift} />
           <span className="ml-1 text-xs text-muted">{lift.reps === 1 ? "rep" : "reps"}</span>
         </span>

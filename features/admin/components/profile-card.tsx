@@ -22,7 +22,7 @@ export function ProfileCard({
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-widest text-muted">{label}</p>
           <div className="mt-1 flex items-center gap-2">
-            <h1 className="truncate text-xl font-semibold">{user.username}</h1>
+            <h1 className="truncate font-sans! text-xl font-semibold">{user.username}</h1>
             {user.role === "admin" && <AdminBadge />}
           </div>
           <p className="truncate text-sm text-muted">{user.email}</p>

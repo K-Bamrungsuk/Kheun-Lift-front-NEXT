@@ -39,7 +39,7 @@ function StandingRow({ standing }: { standing: Standing }) {
         </span>
       </span>
       <span className="text-right text-sm leading-tight text-muted tabular-nums">
-        <strong className="block text-xl font-semibold text-accent">
+        <strong className="block font-display text-xl text-accent">
           {me ? `#${me.rank}` : "—"}
         </strong>
         {me ? `of ${total}` : `${total} ${total === 1 ? "lifter" : "lifters"}`}
