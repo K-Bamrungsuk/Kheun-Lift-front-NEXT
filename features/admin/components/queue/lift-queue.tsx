@@ -6,30 +6,21 @@ import {
   useEffect,
   useLayoutEffect,
   useState,
-  useSyncExternalStore,
   ViewTransition,
 } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { Dialog } from "@/components/ui/modal";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { applyReview } from "../../apply-review";
 import { queueHref, userLiftsHref } from "../../queue-href";
 import type { AdminLiftParams, LiftForAdmin, LiftPageForAdmin } from "../../types";
-import { LiftReview } from "../review/lift-review";
 import { Pagination } from "../pagination";
-import { cellGrid, QueueRow } from "./queue-row";
 import { QuickActions } from "../review/review-actions";
+import { ReviewPanel } from "../review/review-panel";
+import { cellGrid, QueueRow } from "./queue-row";
 
 const onReviewOnly = { "lift-reviewed": "auto", default: "none" };
-const desktopQuery = "(min-width: 64rem)";
 const actionCell = "w-44 shrink-0 pr-4 max-md:hidden";
-
-function subscribeToDesktop(onChange: () => void) {
-  const query = window.matchMedia(desktopQuery);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
 
 export function LiftQueue({
   liftPage,
@@ -45,11 +36,6 @@ export function LiftQueue({
   const [reviewed, setReviewed] = useState<LiftForAdmin[]>([]);
   const [reloads, setReloads] = useState(0);
   const [selection, setSelection] = useState<{ id: number; rejecting: boolean } | null>(null);
-  const isDesktop = useSyncExternalStore(
-    subscribeToDesktop,
-    () => window.matchMedia(desktopQuery).matches,
-    () => true,
-  );
 
   // Refreshing in the same tick as setReviewed would hold the row until the refresh ends.
   useEffect(() => {
@@ -84,17 +70,6 @@ export function LiftQueue({
     setReloads(reloads + 1);
     router.refresh();
   }
-
-  const panel = selected && selection && (
-    <LiftReview
-      lift={selected}
-      rejecting={selection.rejecting}
-      onRejectingChange={(rejecting) => setSelection({ id: selected.id, rejecting })}
-      onReviewed={handleReviewed}
-      onReload={handleReload}
-      linkUser={!userId}
-    />
-  );
 
   return (
     <>
@@ -153,16 +128,15 @@ export function LiftQueue({
           />
         )}
       </div>
-      <aside key={selected?.id} className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
-        {(isDesktop && panel) || (
-          <p className="p-5 text-sm text-muted">Select a lift to review.</p>
-        )}
-      </aside>
-      {!isDesktop && panel && (
-        <Dialog key={selected.id} wide onClose={() => setSelection(null)}>
-          <div className="pt-12">{panel}</div>
-        </Dialog>
-      )}
+      <ReviewPanel
+        lift={selected}
+        rejecting={selection?.rejecting ?? false}
+        onRejectingChange={(rejecting) => setSelection((current) => current && { ...current, rejecting })}
+        onReviewed={handleReviewed}
+        onReload={handleReload}
+        onClose={() => setSelection(null)}
+        linkUser={!userId}
+      />
     </>
   );
 }
