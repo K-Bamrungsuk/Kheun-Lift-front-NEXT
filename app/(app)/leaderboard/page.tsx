@@ -1,9 +1,9 @@
 import { Fragment } from "react";
-import { ExerciseBoard } from "@/features/leaderboards/components/exercise-board";
 import { ExerciseSwitcher } from "@/features/leaderboards/components/exercise-switcher";
 import { LeaderboardFilters } from "@/features/leaderboards/components/leaderboard-filters";
 import { LeaderboardHeader } from "@/features/leaderboards/components/leaderboard-header";
 import { MyRank } from "@/features/leaderboards/components/my-rank";
+import { PagedLeaderboardTable } from "@/features/leaderboards/components/paged-leaderboard-table";
 import { loadLeaderboard } from "@/features/leaderboards/load-leaderboard";
 import { getMe } from "@/features/users/api-server";
 
@@ -38,12 +38,13 @@ export default async function LeaderboardPage({
         ))}
       >
         {boards.map((board, index) => (
-          <ExerciseBoard
-            key={exercises[index].id}
-            {...board}
-            exercise={exercises[index]}
+          <PagedLeaderboardTable
+            key={`${exercises[index].id}-${gender}-${weightClass}`}
+            initialEntries={board.entries}
+            total={board.standing.total}
+            exerciseId={exercises[index].id}
             gender={gender}
-            weightClass={weightClass}
+            weightClassId={weightClass}
             meId={me.id}
           />
         ))}

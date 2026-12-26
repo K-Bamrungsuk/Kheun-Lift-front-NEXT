@@ -59,6 +59,7 @@ export function PagedLeaderboardTable({
   return (
     <div ref={top} className="scroll-mt-24 space-y-5">
       {page === 1 && <Podium entries={entries} meId={meId} />}
+      {total === 0 && <p className="text-center text-sm text-muted">No verified lifts yet</p>}
       {listed.length > 0 && <LeaderboardTable entries={listed} meId={meId} />}
       {pageCount > 1 && (
         <div className="flex items-center justify-between gap-3">
