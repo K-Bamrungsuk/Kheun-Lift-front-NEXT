@@ -3,6 +3,7 @@ import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
 import { LiftValue } from "@/features/lifts/components/lift-value";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LiftForAdmin } from "../../types";
+import { AiFlagBadge } from "../ai-flag-badge";
 import { WeightClassBadge } from "@/features/lifts/components/weight-class-badge";
 
 export const cellGrid =
@@ -48,6 +49,7 @@ export function QueueRow({
           {formatLiftDateTime(lift.createdAt)}
         </time>
         {showStatus && <LiftStatusBadge status={lift.status} />}
+        <AiFlagBadge lift={lift} />
         {lift.deletedAt && (
           <span className="block text-xs tabular-nums text-muted">
             Deleted {formatLiftDateTime(lift.deletedAt)}
