@@ -13,11 +13,40 @@ export type LiftCountKey = z.infer<typeof liftCountKeySchema>;
 export const userLiftFilterSchema = z.enum(["all", ...liftCountKeySchema.options]);
 export type UserLiftFilter = z.infer<typeof userLiftFilterSchema>;
 
+export const aiFlagSchema = z.enum([
+  "unrelated_video",
+  "video_unclear",
+  "exercise_mismatch",
+  "reps_mismatch",
+  "weight_mismatch",
+  "spotter_touch",
+]);
+export type AiFlag = z.infer<typeof aiFlagSchema>;
+
+export const videoCheckSchema = z.object({
+  status: z.enum(["queued", "done", "failed", "skipped"]),
+  flags: z.array(aiFlagSchema),
+  observation: z
+    .object({
+      summary: z.string(),
+      liftVisible: z.boolean(),
+      exercise: z.enum(["squat", "bench_press", "deadlift", "other", "unclear"]),
+      reps: z.number().nullable(),
+      weightKg: z.number().nullable(),
+      spotterTouch: z.enum(["yes", "no", "unclear"]),
+    })
+    .nullable(),
+  errorCode: z.string().nullable(),
+  autoRejected: z.boolean(),
+});
+export type VideoCheck = z.infer<typeof videoCheckSchema>;
+
 export const liftForAdminSchema = liftSchema.extend({
   user: liftSchema.shape.user.extend({ email: z.string() }),
   reviewer: z.object({ id: z.number(), username: z.string() }).nullable(),
   reviewedAt: z.string().nullable(),
   deletedAt: z.string().nullable(),
+  videoCheck: videoCheckSchema.nullable(),
 });
 export type LiftForAdmin = z.infer<typeof liftForAdminSchema>;
 
