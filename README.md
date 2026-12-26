@@ -20,6 +20,7 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `/users/[id]` shows another lifter's verified lifts.
 - `/admin` is the lift queue: verify, reject or revoke. Admins only.
 - `/admin/users` finds lifters, and `/admin/users/[id]` shows one lifter's lifts.
+- `/admin/ai-logs` lists every AI video check, with the lifts the AI rejected by itself.
 - `/admin/profile` changes the admin's image, logs out or deletes the account.
 - Log lift, edit profile, profile image, lift detail and the User Agreement open as modals
   (`ModalButton` in `components/ui/modal.tsx`). They have no URL, so a refresh
