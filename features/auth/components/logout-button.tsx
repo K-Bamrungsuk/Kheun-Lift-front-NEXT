@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
-import { ApiError, errorMessage } from "@/lib/api";
+import { useSubmit } from "@/hooks/use-submit";
 import { logout } from "../api";
 
 const menuItemClass =
@@ -11,24 +10,14 @@ const buttonClass =
   "min-w-34 shrink-0 justify-center gap-2 rounded-xl border border-border px-4 font-medium hover:border-accent hover:bg-accent hover:text-background";
 
 export function LogoutButton({ inMenu = false }: { inMenu?: boolean }) {
-  const [error, setError] = useState("");
-  const [pending, setPending] = useState(false);
+  const { error, pending, run } = useSubmit();
 
-  async function handleClick() {
-    setPending(true);
-    setError("");
-    try {
+  function handleClick() {
+    run(async () => {
       await logout();
-    } catch (err) {
-      const alreadyLoggedOut = err instanceof ApiError && err.status === 401;
-      if (!alreadyLoggedOut) {
-        setError(errorMessage(err));
-        setPending(false);
-        return;
-      }
-    }
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load drops the old user's state that Activity keeps
-    window.location.href = "/login";
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load drops the old user's state that Activity keeps
+      window.location.href = "/login";
+    });
   }
 
   return (
