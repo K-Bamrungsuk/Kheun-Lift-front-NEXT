@@ -8,12 +8,14 @@ import { WorkingOverlay } from "./working-overlay";
 export function ConfirmDialog({
   title,
   confirmLabel = "Delete",
+  pendingLabel = "Deleting",
   onConfirm,
   onCancel,
   children,
 }: {
   title: string;
   confirmLabel?: string;
+  pendingLabel?: string;
   onConfirm: () => Promise<void>;
   onCancel: () => void;
   children: React.ReactNode;
@@ -49,7 +51,7 @@ export function ConfirmDialog({
           >
             {confirmLabel}
           </button>
-          {pending && <WorkingOverlay label="Deleting" />}
+          {pending && <WorkingOverlay label={pendingLabel} />}
         </div>
       </div>
     </Dialog>

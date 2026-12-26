@@ -1,23 +1,31 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Field } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { useSubmit } from "@/hooks/use-submit";
 import { updateMe } from "../api";
 import { profileChanges, profileDefaults } from "../profile-changes";
-import type { User } from "../types";
+import type { UpdateUserRequest, User } from "../types";
 
 export function ProfileForm({ user }: { user: User }) {
   const router = useRouter();
   const close = useCloseModal();
   const uid = useId();
   const { error, pending, run } = useSubmit();
+  const [unconfirmed, setUnconfirmed] = useState<UpdateUserRequest>();
   const saved = profileDefaults(user);
+
+  async function save(changes: UpdateUserRequest) {
+    await updateMe(changes);
+    close();
+    toast.success("Profile saved");
+    router.refresh();
+  }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,12 +36,12 @@ export function ProfileForm({ user }: { user: User }) {
       return;
     }
 
-    run(async () => {
-      await updateMe(changes);
-      close();
-      toast.success("Profile saved");
-      router.refresh();
-    });
+    if (user.weightClass && (changes.gender || changes.bodyWeight !== undefined)) {
+      setUnconfirmed(changes);
+      return;
+    }
+
+    run(() => save(changes));
   }
 
   return (
@@ -99,7 +107,17 @@ export function ProfileForm({ user }: { user: User }) {
       <SubmitButton pending={pending} className="sm:col-span-2">
         Save profile
       </SubmitButton>
-      {pending && <WorkingOverlay label="Saving" />}
+      {unconfirmed && (
+        <ConfirmDialog
+          title="Your weight class may change"
+          confirmLabel="Save"
+          pendingLabel="Saving"
+          onConfirm={() => save(unconfirmed)}
+          onCancel={() => setUnconfirmed(undefined)}
+        >
+          If you move to another weight class, all your old lifts leave the leaderboard.
+        </ConfirmDialog>
+      )}
     </form>
   );
 }

@@ -31,7 +31,13 @@ export function ConfirmReviewDialog({
   const { title, confirmLabel, effect } = confirmText[status];
 
   return (
-    <ConfirmDialog title={title} confirmLabel={confirmLabel} onConfirm={onConfirm} onCancel={onCancel}>
+    <ConfirmDialog
+      title={title}
+      confirmLabel={confirmLabel}
+      pendingLabel="Saving"
+      onConfirm={onConfirm}
+      onCancel={onCancel}
+    >
       {effect} <strong className="text-danger">This cannot be undone.</strong>
     </ConfirmDialog>
   );
