@@ -3,11 +3,13 @@ import { getMe } from "@/features/users/api-server";
 import { serverFetch } from "@/lib/api-server";
 import { adminQuery } from "./queue-href";
 import {
+  aiLogPageSchema,
   liftPageForAdminSchema,
   userForAdminSchema,
   userLiftPageForAdminSchema,
   userPageForAdminSchema,
   type AdminLiftParams,
+  type AiLogParams,
 } from "./types";
 
 export async function requireAdmin() {
@@ -17,6 +19,9 @@ export async function requireAdmin() {
 
 export const getLiftsForAdmin = (params: AdminLiftParams) =>
   serverFetch(`/admin/lifts?${adminQuery(params)}`, liftPageForAdminSchema);
+
+export const getAiLogs = (params: AiLogParams) =>
+  serverFetch(`/admin/video-check-logs?${adminQuery(params)}`, aiLogPageSchema);
 
 export const getUsersForAdmin = (params: Partial<AdminLiftParams>) =>
   serverFetch(`/admin/users?${adminQuery(params)}`, userPageForAdminSchema);

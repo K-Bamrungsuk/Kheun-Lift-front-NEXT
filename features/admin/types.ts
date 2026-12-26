@@ -77,6 +77,25 @@ export const userLiftPageForAdminSchema = liftPageForAdminSchema.extend({
   counts: z.record(liftCountKeySchema, z.number()),
 });
 
+export const aiLogSchema = z.object({
+  id: z.number(),
+  attempt: z.number(),
+  outcome: z.string(),
+  durationMs: z.number(),
+  model: z.string().nullable(),
+  createdAt: z.string(),
+  lift: liftForAdminSchema,
+});
+export type AiLog = z.infer<typeof aiLogSchema>;
+
+export const aiLogPageSchema = z.object({
+  logs: z.array(aiLogSchema),
+  total: z.number(),
+  pageSize: z.number(),
+  counts: z.object({ checked: z.number(), autoRejected: z.number(), failed: z.number() }),
+});
+export type AiLogPage = z.infer<typeof aiLogPageSchema>;
+
 export const adminLiftQuerySchema = z.object({
   status: statusFilterSchema.default("pending"),
   exerciseId: z.coerce.number().int().positive().optional(),
@@ -89,6 +108,18 @@ export const adminUserQuerySchema = adminLiftQuerySchema.pick({ search: true, pa
 export const userLiftQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({
   status: userLiftFilterSchema.default("all"),
 });
+
+export const aiLogFilterSchema = z.enum(["all", "checked", "auto_rejected", "failed"]);
+export type AiLogFilter = z.infer<typeof aiLogFilterSchema>;
+
+export const aiLogQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({
+  outcome: aiLogFilterSchema.default("all"),
+});
+
+export type AiLogParams = {
+  outcome: AiLogFilter;
+  page?: number;
+};
 
 export type AdminLiftParams = {
   status: UserLiftFilter;
