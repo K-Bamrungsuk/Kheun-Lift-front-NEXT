@@ -61,11 +61,11 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="flex w-fit items-center gap-2 font-bold"
+      className="flex w-fit items-center gap-3"
       aria-label="Kheun Lift home"
     >
-      <Image src={logo} alt="" className="size-9 rounded-xl" />
-      <span>
+      <Image src={logo} alt="" className="size-11 rounded-xl" />
+      <span className="font-display text-3xl leading-none">
         KHEUN <span className="text-accent">LIFT</span>
       </span>
     </Link>
