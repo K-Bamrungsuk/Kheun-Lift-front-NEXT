@@ -41,7 +41,7 @@ export function MobileNav({ logLift }: { logLift: React.ReactNode }) {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="mobile-nav fixed inset-x-0 bottom-0 z-50 border-t border-border/60 bg-surface-low/95 backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 pb-[env(safe-area-inset-bottom)] border-t border-border/60 bg-surface-low/95 backdrop-blur-xl md:hidden"
     >
       <div className="mx-auto flex min-h-18 max-w-xl items-center justify-around gap-1 px-2">
         {navigation.slice(0, 2).map(item)}

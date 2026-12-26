@@ -10,15 +10,14 @@ import { LiftStatusFilter } from "./lift-status-filter";
 export function LiftLedger({
   lifts,
   isOwner,
-  empty = "No lifts yet. Log your first one.",
 }: {
   lifts: Lift[];
   isOwner: boolean;
-  empty?: string;
 }) {
   const [filter, setFilter] = useState<StatusFilter>("all");
   const shown = lifts.filter((lift) => matchesStatusFilter(lift, filter));
-  const emptyMessage = lifts.length === 0 ? empty : `No ${filter} lifts.`;
+  const noLifts = isOwner ? "No lifts yet. Log your first one." : "No verified lifts yet.";
+  const emptyMessage = lifts.length === 0 ? noLifts : `No ${filter} lifts.`;
 
   return (
     <section

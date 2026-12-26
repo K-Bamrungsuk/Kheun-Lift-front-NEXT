@@ -22,7 +22,7 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
       </div>
       <div className="space-y-6">
         <PersonalRecords lifts={lifts} />
-        <LiftLedger lifts={lifts} isOwner={false} empty="No verified lifts yet." />
+        <LiftLedger lifts={lifts} isOwner={false} />
       </div>
     </div>
   );

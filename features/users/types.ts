@@ -25,7 +25,6 @@ export const userSchema = z.object({
 });
 export type User = z.infer<typeof userSchema>;
 
-// GET /users/:id leaves out email, birthday and timestamps.
 export const publicUserSchema = userSchema.pick({
   id: true,
   username: true,
@@ -35,7 +34,7 @@ export const publicUserSchema = userSchema.pick({
   height: true,
   weightClass: true,
 });
-export type PublicUser = z.infer<typeof publicUserSchema>;
+type PublicUser = z.infer<typeof publicUserSchema>;
 
 // Only the profile page has dateOfBirth and email, because GET /users/:id leaves them out.
 export type UserProfile = PublicUser & Partial<Pick<User, "dateOfBirth" | "email">>;

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { boardHref } from "@/features/leaderboards/board-href";
 import type { Standing } from "@/features/leaderboards/types";
-import { closestTargetIndex } from "../slide-position";
+import { closestTargetIndex } from "../closest-target";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { TargetBody } from "./target-body";
 import { TargetCard } from "./target-card";

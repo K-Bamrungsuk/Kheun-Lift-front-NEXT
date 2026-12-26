@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
-:root { color-scheme: dark; }
-
 :root {
+  color-scheme: dark;
   --toastify-font-family: inherit;
   --toastify-color-dark: color-mix(in srgb, var(--color-surface-low) 80%, transparent);
   --toastify-text-color-dark: var(--color-foreground);
@@ -59,7 +58,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 ::selection { background: var(--color-accent); color: var(--color-background); }
 section[id] { scroll-margin-top: 100px; }
-.mobile-nav { padding-bottom: env(safe-area-inset-bottom); }
 body:has(dialog[open]) { overflow: hidden; }
 input::-ms-reveal { display: none; }
 .spinner { animation: spinner-spin 1s linear infinite, spinner-in 200ms ease-out 150ms backwards; }
