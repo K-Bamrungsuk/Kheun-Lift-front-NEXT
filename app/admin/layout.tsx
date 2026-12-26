@@ -8,6 +8,7 @@ import { getMe } from "@/features/users/api-server";
 const links = [
   { name: "Lift Queue", href: "/admin", icon: "dumbbell", className: "md:hidden" },
   { name: "Lifters", href: "/admin/users", icon: "users", className: "md:hidden" },
+  { name: "AI Logs", href: "/admin/ai-logs", icon: "eye", className: "md:hidden" },
 ] as const;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
