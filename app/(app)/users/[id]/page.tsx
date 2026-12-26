@@ -17,7 +17,7 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
       <div className="space-y-6">
-        <UserCard user={user} label="Lifter profile" heading="h1" />
+        <UserCard user={user} heading="h1" />
         <AchievementsCard />
       </div>
       <div className="space-y-6">

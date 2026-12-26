@@ -13,11 +13,11 @@ const exerciseImages: Record<string, StaticImageData> = {
 export function ExerciseImage({
   name,
   className,
-  sizes = "(min-width: 640px) 540px, 100vw",
+  sizes,
 }: {
   name: string;
   className: string;
-  sizes?: string;
+  sizes: string;
 }) {
   const image = exerciseImages[name];
   if (!image) return null;

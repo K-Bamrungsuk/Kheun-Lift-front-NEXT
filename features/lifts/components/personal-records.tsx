@@ -1,6 +1,5 @@
 import { SectionHeader } from "@/components/ui/section-header";
 import { getExercises } from "../api-server";
-import { bodyWeightMultiple } from "../body-weight-multiple";
 import { getPersonalRecords } from "../get-personal-records";
 import type { Lift } from "../types";
 import { ExerciseImage } from "./exercise-image";
@@ -21,7 +20,7 @@ export async function PersonalRecords({ lifts }: { lifts: Lift[] }) {
 }
 
 function RecordCard({ name, best }: { name: string; best: Lift | undefined }) {
-  const bodyWeightRatio = best && bodyWeightMultiple(best);
+  const bodyWeightRatio = best?.bodyWeight ? (best.weight / best.bodyWeight).toFixed(2) : null;
 
   return (
     <li className="min-w-0 rounded-xl bg-surface p-2.5 md:p-4">

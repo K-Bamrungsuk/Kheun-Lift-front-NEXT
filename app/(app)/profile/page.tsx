@@ -18,7 +18,6 @@ export default async function ProfilePage() {
         <div className="space-y-6">
           <UserCard
             user={user}
-            label="Lifter profile"
             action={<EditProfileButton user={user} />}
             avatar={<ProfileImageButton user={user} />}
           />
