@@ -6,6 +6,7 @@ import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
 import { LiftVideo } from "@/features/lifts/components/lift-video";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
 import type { LiftForAdmin, ReviewProps } from "../../types";
+import { AiCheck } from "./ai-check";
 import { ReviewActions } from "./review-actions";
 
 const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
@@ -44,6 +45,12 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
           <LiftVideo lift={lift} />
         </div>
       )}
+      {lift.videoCheck && lift.videoCheck.status !== "skipped" && (
+        <div className="space-y-3 rounded-xl border border-border bg-surface-low p-4 text-sm">
+          <p className={heading}>AI check</p>
+          <AiCheck lift={lift} check={lift.videoCheck} />
+        </div>
+      )}
       {lift.caption && (
         <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
           <p className={heading}>Lifter notes</p>
@@ -62,9 +69,11 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
 }
 
 function ReviewRecord({ lift }: { lift: LiftForAdmin }) {
+  const reviewer = lift.videoCheck?.autoRejected ? "AI" : lift.reviewer?.username;
+
   return (
     <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
-      <p>Reviewed by {lift.reviewer?.username ?? "Unknown"}</p>
+      <p>Reviewed by {reviewer ?? "Unknown"}</p>
       {lift.reviewedAt && (
         <time dateTime={lift.reviewedAt} className="block tabular-nums text-muted">
           {formatLiftDateTime(lift.reviewedAt)}
