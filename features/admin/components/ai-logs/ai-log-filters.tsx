@@ -1,6 +1,7 @@
 import { FilterPill } from "@/components/ui/filter-pill";
 import { aiLogsHref } from "../../queue-href";
 import type { AiLogFilter, AiLogPage } from "../../types";
+import { tabStrip } from "../admin-page-header";
 
 export function AiLogFilters({
   outcome,
@@ -18,7 +19,7 @@ export function AiLogFilters({
 
   return (
     <div className="rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
-      <div className="relative flex w-fit max-w-full overflow-x-auto rounded-xl border border-border bg-surface-low p-1.5 [scrollbar-width:none]">
+      <div className={tabStrip}>
         {tabs.map(({ value, label, count }) => (
           <FilterPill
             key={value}

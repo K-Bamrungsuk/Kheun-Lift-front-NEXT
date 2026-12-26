@@ -68,7 +68,7 @@ function ClipThumbnail({ log: { outcome, lift } }: { log: AiLog }) {
   return (
     <span className="relative row-span-2 grid aspect-video w-full place-items-center overflow-hidden rounded-lg border border-border bg-background text-muted">
       {src && outcome !== "unsupported_video" ? (
-        <Image src={src} alt="" fill unoptimized sizes="7rem" className="object-cover" />
+        <Image src={src} alt="" fill unoptimized className="object-cover" />
       ) : (
         <Icon name="eyeOff" className="size-5" />
       )}

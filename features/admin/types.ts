@@ -13,7 +13,7 @@ export type LiftCountKey = z.infer<typeof liftCountKeySchema>;
 export const userLiftFilterSchema = z.enum(["all", ...liftCountKeySchema.options]);
 export type UserLiftFilter = z.infer<typeof userLiftFilterSchema>;
 
-export const aiFlagSchema = z.enum([
+const aiFlagSchema = z.enum([
   "unrelated_video",
   "video_unclear",
   "exercise_mismatch",
@@ -23,7 +23,7 @@ export const aiFlagSchema = z.enum([
 ]);
 export type AiFlag = z.infer<typeof aiFlagSchema>;
 
-export const videoCheckSchema = z.object({
+const videoCheckSchema = z.object({
   status: z.enum(["queued", "done", "failed", "skipped"]),
   flags: z.array(aiFlagSchema),
   observation: z
@@ -77,7 +77,7 @@ export const userLiftPageForAdminSchema = liftPageForAdminSchema.extend({
   counts: z.record(liftCountKeySchema, z.number()),
 });
 
-export const aiLogSchema = z.object({
+const aiLogSchema = z.object({
   id: z.number(),
   attempt: z.number(),
   outcome: z.string(),
@@ -138,7 +138,7 @@ export const userLiftQuerySchema = adminLiftQuerySchema.pick({ page: true }).ext
   status: userLiftFilterSchema.default("all"),
 });
 
-export const aiLogFilterSchema = z.enum(["all", "checked", "auto_rejected", "failed"]);
+const aiLogFilterSchema = z.enum(["all", "checked", "auto_rejected", "failed"]);
 export type AiLogFilter = z.infer<typeof aiLogFilterSchema>;
 
 export const aiLogQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({

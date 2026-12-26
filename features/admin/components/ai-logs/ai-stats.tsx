@@ -18,8 +18,10 @@ const flagOutcomes = [
   { label: "Waiting", color: "bg-muted/30" },
 ];
 
+const formatCount = (count: number) => count.toLocaleString("en");
+
 const plural = (count: number, word: string) =>
-  `${count.toLocaleString("en")} ${word}${count === 1 ? "" : "s"}`;
+  `${formatCount(count)} ${word}${count === 1 ? "" : "s"}`;
 
 const formatPercent = (part: number, whole: number) =>
   whole === 0 ? "—" : `${Math.round((part / whole) * 100)}%`;
@@ -35,8 +37,8 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
       label: "Flagged",
       count: flagged.lifts,
       detail: isFlaggedReviewed
-        ? `${flagged.rejected.toLocaleString("en")}\u00a0rejected · ${flagged.verified.toLocaleString("en")}\u00a0verified`
-        : `${flagged.pending.toLocaleString("en")} waiting for an admin`,
+        ? `${formatCount(flagged.rejected)}\u00a0rejected · ${formatCount(flagged.verified)}\u00a0verified`
+        : `${formatCount(flagged.pending)} waiting for an admin`,
       glyph: <Icon name="flag" className="size-4" />,
       card: "border-warning/30 bg-warning/10",
       color: "text-warning",
@@ -52,7 +54,7 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
     {
       label: "Auto-rejected",
       count: autoRejected,
-      detail: `${overturned.toLocaleString("en")} may be wrong`,
+      detail: `${formatCount(overturned)} may be wrong`,
       glyph: statusBadge.rejected.glyph,
       card: "border-danger/30 bg-danger/10",
       color: "text-danger",
@@ -82,8 +84,8 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
       <div className="space-y-2">
         <p className="text-sm tabular-nums text-muted">
           <span className="font-semibold text-foreground">{plural(total, "lift")}</span>
-          {waiting > 0 && ` · ${waiting.toLocaleString("en")} waiting`}
-          {failed > 0 && ` · ${failed.toLocaleString("en")} stopped by errors`}
+          {waiting > 0 && ` · ${formatCount(waiting)} waiting`}
+          {failed > 0 && ` · ${formatCount(failed)} stopped by errors`}
         </p>
         <ul className={resultCardGrid}>
           {results.map(({ label, count, detail, glyph, card, color }) => (
@@ -93,7 +95,7 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
                 {label}
               </p>
               <p className="mt-2 flex items-baseline justify-between gap-2 tabular-nums">
-                <span className="font-display text-3xl leading-9">{count.toLocaleString("en")}</span>
+                <span className="font-display text-3xl leading-9">{formatCount(count)}</span>
                 <span className="text-sm text-muted">{formatPercent(count, total)}</span>
               </p>
               <p className="mt-1 text-xs tabular-nums text-muted">{detail}</p>
@@ -172,10 +174,10 @@ function FlagAccuracy({ flags }: { flags: AiCheckStats["flags"] }) {
                       ))}
                     </div>
                     <p className="text-xs tabular-nums text-muted">
-                      {plural(lifts, "lift")} · {confirmed.toLocaleString("en")} confirmed ·{" "}
+                      {plural(lifts, "lift")} · {formatCount(confirmed)} confirmed ·{" "}
                       {plural(verified, "false alarm")}
-                      {otherReason > 0 && ` · ${otherReason.toLocaleString("en")} other`}
-                      {pending > 0 && ` · ${pending.toLocaleString("en")} waiting`}
+                      {otherReason > 0 && ` · ${formatCount(otherReason)} other`}
+                      {pending > 0 && ` · ${formatCount(pending)} waiting`}
                     </p>
                   </div>
                 </li>
@@ -217,7 +219,7 @@ function CountRow({ label, part, whole }: { label: string; part: number; whole: 
       <p className="grid grid-cols-[minmax(0,1fr)_auto_3rem] items-baseline gap-x-3 text-sm tabular-nums">
         {label}
         <span className="text-xs text-muted">
-          {part.toLocaleString("en")} of {whole.toLocaleString("en")}
+          {formatCount(part)} of {formatCount(whole)}
         </span>
         <span className="text-right font-display text-xl leading-6 text-foreground">{formatPercent(part, whole)}</span>
       </p>

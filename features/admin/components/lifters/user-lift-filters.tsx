@@ -1,6 +1,7 @@
 import { FilterPill } from "@/components/ui/filter-pill";
 import { userLiftsHref } from "../../queue-href";
 import { userLiftFilterSchema, type LiftCountKey, type UserLiftFilter } from "../../types";
+import { tabStrip } from "../admin-page-header";
 import { countBadge } from "./count-badge";
 
 export function UserLiftFilters({
@@ -16,7 +17,7 @@ export function UserLiftFilters({
 
   return (
     <div className="rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
-      <div className="relative flex w-fit max-w-full overflow-x-auto rounded-xl border border-border bg-surface-low p-1.5 [scrollbar-width:none]">
+      <div className={tabStrip}>
         {userLiftFilterSchema.options.map((value) => (
           <FilterPill
             key={value}

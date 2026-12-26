@@ -10,6 +10,7 @@ import { AiCheck } from "./ai-check";
 import { ReviewActions } from "./review-actions";
 
 const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
+const box = "rounded-xl border border-border bg-surface-low p-4 text-sm";
 
 export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boolean }) {
   const { lift } = props;
@@ -46,13 +47,13 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
         </div>
       )}
       {lift.videoCheck && lift.videoCheck.status !== "skipped" && (
-        <div className="space-y-3 rounded-xl border border-border bg-surface-low p-4 text-sm">
+        <div className={`space-y-3 ${box}`}>
           <p className={heading}>AI check</p>
           <AiCheck lift={lift} check={lift.videoCheck} />
         </div>
       )}
       {lift.caption && (
-        <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
+        <div className={`space-y-1 ${box}`}>
           <p className={heading}>Lifter notes</p>
           <p className="max-h-40 overflow-y-auto whitespace-pre-line wrap-anywhere">{lift.caption}</p>
         </div>
@@ -72,7 +73,7 @@ function ReviewRecord({ lift }: { lift: LiftForAdmin }) {
   const reviewer = lift.videoCheck?.autoRejected ? "AI" : lift.reviewer?.username;
 
   return (
-    <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
+    <div className={`space-y-1 ${box}`}>
       <p>Reviewed by {reviewer ?? "Unknown"}</p>
       {lift.reviewedAt && (
         <time dateTime={lift.reviewedAt} className="block tabular-nums text-muted">

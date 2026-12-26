@@ -26,20 +26,18 @@ export function ReviewPanel({
     () => true,
   );
 
+  const review = lift && <LiftReview lift={lift} {...props} />;
+
   return (
     <>
-      <aside key={lift?.id} className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
-        {isDesktop && lift ? (
-          <LiftReview lift={lift} {...props} />
-        ) : (
+      <aside key={`panel-${lift?.id}`} className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-xl border border-border bg-surface max-lg:hidden col-start-3 row-span-2 row-start-1">
+        {(isDesktop && review) || (
           <p className="p-5 text-sm text-muted">Select a lift to review.</p>
         )}
       </aside>
       {!isDesktop && lift && (
         <Dialog key={lift.id} wide onClose={onClose}>
-          <div className="pt-12">
-            <LiftReview lift={lift} {...props} />
-          </div>
+          <div className="pt-12">{review}</div>
         </Dialog>
       )}
     </>

@@ -3,6 +3,7 @@ import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { statusFilterSchema, type Exercise } from "@/features/lifts/types";
 import { queueHref } from "../../queue-href";
 import type { AdminLiftParams } from "../../types";
+import { tabStrip } from "../admin-page-header";
 import { AdminSearch } from "../admin-search";
 
 export function LiftQueueFilters({
@@ -16,7 +17,7 @@ export function LiftQueueFilters({
   return (
     <div className="space-y-3 rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative flex w-fit max-w-full overflow-x-auto rounded-xl border border-border bg-surface-low p-1.5 [scrollbar-width:none]">
+        <div className={tabStrip}>
           {statusFilterSchema.options.map((value) => (
             <FilterPill
               key={value}
