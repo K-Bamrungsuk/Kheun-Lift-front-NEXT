@@ -13,6 +13,7 @@ export const standingSchema = z.object({
   exercise: z.object({ id: z.number(), name: z.string() }),
   weightClass: weightClassSchema.pick({ id: true, gender: true }).nullable(),
   total: z.number(),
+  percentAhead: z.number().nullable(),
   me: leaderboardEntrySchema.nullable(),
   above: leaderboardEntrySchema.nullable(),
   below: leaderboardEntrySchema.nullable(),

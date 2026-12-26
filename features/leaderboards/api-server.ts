@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { serverFetch } from "@/lib/api-server";
-import { byExerciseOrder } from "@/features/lifts/exercise-order";
 import { weightClassSchema } from "@/features/users/types";
 import { leaderboardPath } from "./api";
 import { leaderboardEntrySchema, standingSchema, type LeaderboardParams } from "./types";
@@ -13,10 +12,8 @@ export const getLeaderboard = (params: LeaderboardParams) =>
     { whole: true },
   );
 
-export async function getMyStandings() {
-  const standings = await serverFetch("/leaderboards/me", z.array(standingSchema));
-  return standings.sort((a, b) => byExerciseOrder(a.exercise.name, b.exercise.name));
-}
+export const getMyStandings = () =>
+  serverFetch("/leaderboards/me", z.array(standingSchema));
 
 export const getWeightClasses = (gender: string) =>
   serverFetch(

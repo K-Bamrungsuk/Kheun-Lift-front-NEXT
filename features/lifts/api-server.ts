@@ -2,7 +2,6 @@ import { cacheLife } from "next/cache";
 import { z } from "zod";
 import { request } from "@/lib/api";
 import { serverFetch } from "@/lib/api-server";
-import { byExerciseOrder } from "./exercise-order";
 import { exerciseSchema, liftSchema } from "./types";
 
 export const getMyLifts = () => serverFetch("/lifts/me", z.array(liftSchema));
@@ -14,6 +13,5 @@ export const getUserLifts = (userId: string) =>
 export async function getExercises() {
   "use cache";
   cacheLife("hours");
-  const exercises = await request("/exercises", z.array(exerciseSchema));
-  return exercises.sort((a, b) => byExerciseOrder(a.name, b.name));
+  return request("/exercises", z.array(exerciseSchema));
 }
