@@ -82,13 +82,16 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           defaultValue="1"
         />
       </div>
-      <Field
-        id={`${uid}video`}
-        name="videoUrl"
-        label="Verification video URL"
-        type="url"
-        placeholder="https://..."
-      />
+      <div>
+        <Field
+          id={`${uid}video`}
+          name="videoUrl"
+          label="Verification video URL"
+          type="url"
+          placeholder="https://youtu.be/..."
+        />
+        <p className="mt-2 text-xs text-muted">Use a public or unlisted YouTube link.</p>
+      </div>
       <div>
         <label htmlFor={`${uid}caption`} className="text-sm text-muted">
           Caption
