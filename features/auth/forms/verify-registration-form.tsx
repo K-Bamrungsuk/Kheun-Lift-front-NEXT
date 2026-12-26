@@ -5,8 +5,10 @@ import { toast } from "react-toastify";
 import { register, verifyRegistration } from "../api";
 import { OtpField } from "../components/otp-field";
 import { ResendOtpButton } from "../components/resend-otp-button";
+import { UserAgreement } from "../components/user-agreement";
 import { useAuthSubmit } from "../use-auth-submit";
 import { Field } from "@/components/ui/field";
+import { ModalButton } from "@/components/ui/modal";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
@@ -22,6 +24,7 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
       email: String(form.get("email")),
       otp: String(form.get("otp")),
       password: String(form.get("password")),
+      termsAccepted: form.has("termsAccepted"),
     };
     run(async () => {
       await verifyRegistration(body);
@@ -48,6 +51,27 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
         minLength={6}
         maxLength={1024}
       />
+      <div className="flex items-start gap-3 text-sm text-muted">
+        <input
+          id="termsAccepted"
+          name="termsAccepted"
+          type="checkbox"
+          required
+          className="size-5 shrink-0 accent-accent"
+        />
+        <label htmlFor="termsAccepted">
+          Please read and accept the{" "}
+          <ModalButton
+            label="User Agreement"
+            wide
+            className="font-semibold text-accent hover:underline"
+            trigger="User Agreement"
+          >
+            <UserAgreement />
+          </ModalButton>{" "}
+          before creating an account.
+        </label>
+      </div>
       {error && (
         <p className="text-sm text-danger">
           {error}
