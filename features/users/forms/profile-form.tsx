@@ -112,10 +112,10 @@ export function ProfileForm({ user }: { user: User }) {
           title="Your weight class may change"
           confirmLabel="Save"
           pendingLabel="Saving"
-          onConfirm={() => save(unconfirmed)}
+          onConfirm={() => save({ ...unconfirmed, confirmClassChange: true })}
           onCancel={() => setUnconfirmed(undefined)}
         >
-          If you move to another weight class, all your old lifts leave the leaderboard.
+          If you move to another gender or weight class, all your old lifts leave the leaderboard for good, even if you move back.
         </ConfirmDialog>
       )}
     </form>
