@@ -14,10 +14,7 @@ import { LiftCaption } from "./lift-caption";
 import { LiftFacts } from "./lift-facts";
 import { LiftMenu } from "./lift-menu";
 import { LiftRejectReason } from "./lift-reject-reason";
-import { LiftStatusBadge } from "./lift-status-badge";
 import { LiftVideo } from "./lift-video";
-
-const heading = "text-xs font-semibold uppercase tracking-widest text-accent";
 
 export function LiftDetail({
   lift,
@@ -54,13 +51,10 @@ export function LiftDetail({
   }
 
   return (
-    <section className="mt-14 space-y-5 rounded-xl bg-surface p-5 md:p-7">
+    <section className="space-y-5 rounded-xl bg-surface p-5 md:p-7">
       <ViewTransition default="none" update="auto">
         <header className="space-y-5 border-b border-border pb-5">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className={heading}>Lift details</h2>
-            <LiftStatusBadge status={lift.status} />
-          </div>
+          <h2 className="font-display text-2xl leading-7">Lift details</h2>
           <div className="flex items-center justify-between gap-3">
             <LiftAuthor lift={lift} isOwner={isOwner} />
             {isOwner && (
@@ -71,7 +65,7 @@ export function LiftDetail({
               />
             )}
           </div>
-          <LiftFacts lift={lift} />
+          <LiftFacts lift={lift} showStatus />
         </header>
       </ViewTransition>
       {lift.videoUrl && (
@@ -84,7 +78,7 @@ export function LiftDetail({
       <ViewTransition default="none" update="auto">
         {(editing || caption) && (
           <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4">
-            <p className={heading}>Lifter notes</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Lifter notes</p>
             {editing ? (
               <EditLiftForm
                 liftId={lift.id}

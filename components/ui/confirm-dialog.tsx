@@ -28,7 +28,7 @@ export function ConfirmDialog({
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold">
+        <h2 className="mt-4 font-display text-2xl leading-7">
           {title}
         </h2>
         <p className="mt-2 text-sm text-muted">{children}</p>
