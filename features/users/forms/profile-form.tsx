@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Field } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { useCloseModal } from "@/hooks/use-close-modal";
 import { useSubmit } from "@/hooks/use-submit";
 import { updateMe } from "../api";
@@ -107,6 +108,7 @@ export function ProfileForm({ user }: { user: User }) {
       <SubmitButton pending={pending} className="sm:col-span-2">
         Save profile
       </SubmitButton>
+      {pending && <WorkingOverlay label="Saving" />}
       {unconfirmed && (
         <ConfirmDialog
           title="Your weight class may change"
