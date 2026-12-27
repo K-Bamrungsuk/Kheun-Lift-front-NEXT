@@ -108,6 +108,7 @@ export function LiftDetail({
           onCancel={() => setConfirming(false)}
         >
           {lift.status === "verified" &&
+            !lift.retiredAt &&
             "This verified lift counts toward the leaderboard, so your rank may change. "}
           This cannot be undone.
         </ConfirmDialog>

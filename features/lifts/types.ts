@@ -27,9 +27,10 @@ export const liftSchema = z.object({
   caption: z.string().nullable(),
   videoUrl: z.string().nullable(),
   status: liftStatusSchema,
-  // nullish: Go's leaderboard JSON omits both, and leaderboardEntrySchema extends this
+  // nullish: Go's leaderboard JSON omits these, and leaderboardEntrySchema extends this
   rejectCategory: rejectCategorySchema.nullish(),
   rejectReason: z.string().nullish(),
+  retiredAt: z.string().nullish(),
   createdAt: z.string(),
   updatedAt: z.string(),
   user: userSchema.pick({ username: true, profileImage: true }),
