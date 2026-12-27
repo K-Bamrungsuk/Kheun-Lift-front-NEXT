@@ -100,6 +100,7 @@ export function LiftDetail({
       </ViewTransition>
       <ViewTransition default="none" update="auto">
         <LiftRejectReason lift={lift} />
+        <OffLeaderboardNote lift={lift} />
       </ViewTransition>
       {confirming && (
         <ConfirmDialog
@@ -120,6 +121,21 @@ export function LiftDetail({
         hideProgressBar
       />
     </section>
+  );
+}
+
+function OffLeaderboardNote({ lift }: { lift: Lift }) {
+  if (!lift.retiredAt || lift.status === "rejected" || lift.status === "revoked") return null;
+
+  return (
+    <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
+      <p className="font-semibold">This lift is off the leaderboard.</p>
+      <p className="text-muted">
+        The lifter changed weight class after this lift, so it can no longer rank. Moving back to
+        the old class will not restore it.
+      </p>
+      <p className="text-muted">To rank again, the lifter has to log a new lift.</p>
+    </div>
   );
 }
 
