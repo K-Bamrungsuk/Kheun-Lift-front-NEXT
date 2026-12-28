@@ -1,3 +1,4 @@
+import { EstimatedMax } from "@/features/dashboard/components/estimated-max";
 import { NextAttempt } from "@/features/dashboard/components/next-attempt";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getLeaderboard } from "@/features/leaderboards/api-server";
@@ -39,7 +40,10 @@ export default async function DashboardPage() {
         )}
       </header>
       <NextAttempt key={weightClass?.id} exercises={exercises} boards={boards} />
-      <RecentLifts lifts={lifts.slice(0, 3)} />
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
+        <EstimatedMax key={lifts.at(0)?.id} lift={lifts.at(0)} />
+        <RecentLifts lifts={lifts.slice(0, 3)} />
+      </div>
     </>
   );
 }
