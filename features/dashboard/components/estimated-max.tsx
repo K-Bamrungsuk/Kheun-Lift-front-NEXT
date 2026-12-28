@@ -14,13 +14,9 @@ const repFactor = (reps: number) => (reps === 1 ? 1 : 1 + reps / 30);
 
 const withinLimit = (value: string) => (Number(value) > LIMIT ? String(LIMIT) : value);
 
-export function EstimatedMax({
-  lift = { weight: 60, reps: 5 },
-}: {
-  lift?: { weight: number; reps: number };
-}) {
-  const [weight, setWeight] = useState(withinLimit(String(lift.weight)));
-  const [reps, setReps] = useState(String(lift.reps));
+export function EstimatedMax() {
+  const [weight, setWeight] = useState("");
+  const [reps, setReps] = useState("");
 
   const isValid = Number(weight) > 0 && Number(reps) >= 1;
   const max = Math.min(Number(weight) * repFactor(Number(reps)), LIMIT);
@@ -40,6 +36,7 @@ export function EstimatedMax({
             inputMode="decimal"
             min="0.5"
             step="0.5"
+            placeholder="e.g. 100"
             value={weight}
             onChange={(event) => setWeight(withinLimit(event.target.value))}
           />
@@ -49,6 +46,7 @@ export function EstimatedMax({
             type="number"
             inputMode="numeric"
             min="1"
+            placeholder="e.g. 5"
             value={reps}
             onChange={(event) => setReps(withinLimit(event.target.value))}
           />
