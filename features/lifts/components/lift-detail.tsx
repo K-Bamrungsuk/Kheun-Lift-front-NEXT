@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useState, ViewTransition } from "react";
+import { startTransition, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
@@ -29,10 +29,6 @@ export function LiftDetail({
   const [confirming, setConfirming] = useState(false);
   const [caption, setCaption] = useState(lift.caption);
 
-  function changeEditing(next: boolean) {
-    startTransition(() => setEditing(next));
-  }
-
   function handleSaved(newCaption: string | null) {
     startTransition(() => {
       setCaption(newCaption);
@@ -52,50 +48,42 @@ export function LiftDetail({
 
   return (
     <section className="space-y-5 rounded-xl bg-surface p-5 md:p-7">
-      <ViewTransition default="none" update="auto">
-        <header className="space-y-5 border-b border-border pb-5">
-          <h2 className="font-display text-2xl leading-7">Lift details</h2>
-          <div className="flex items-center justify-between gap-3">
-            <LiftAuthor lift={lift} isOwner={isOwner} />
-            {isOwner && (
-              <LiftMenu
-                disabled={editing}
-                onEdit={() => changeEditing(true)}
-                onDelete={() => setConfirming(true)}
-              />
-            )}
-          </div>
-          <LiftFacts lift={lift} showStatus />
-        </header>
-      </ViewTransition>
+      <header className="space-y-5 border-b border-border pb-5">
+        <h2 className="font-display text-2xl leading-7">Lift details</h2>
+        <div className="flex items-center justify-between gap-3">
+          <LiftAuthor lift={lift} isOwner={isOwner} />
+          {isOwner && (
+            <LiftMenu
+              disabled={editing}
+              onEdit={() => setEditing(true)}
+              onDelete={() => setConfirming(true)}
+            />
+          )}
+        </div>
+        <LiftFacts lift={lift} showStatus />
+      </header>
       {lift.videoUrl && (
-        <ViewTransition default="none" update="auto">
-          <div className="overflow-hidden rounded-lg border border-border">
-            <LiftVideo lift={lift} />
-          </div>
-        </ViewTransition>
+        <div className="overflow-hidden rounded-lg border border-border">
+          <LiftVideo lift={lift} />
+        </div>
       )}
-      <ViewTransition default="none" update="auto">
-        {(editing || caption) && (
-          <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Lifter notes</p>
-            {editing ? (
-              <EditLiftForm
-                liftId={lift.id}
-                caption={caption}
-                onSaved={handleSaved}
-                onCancel={() => changeEditing(false)}
-              />
-            ) : (
-              caption && <LiftCaption caption={caption} />
-            )}
-          </div>
-        )}
-      </ViewTransition>
-      <ViewTransition default="none" update="auto">
-        <LiftRejectReason lift={lift} />
-        <OffLeaderboardNote lift={lift} />
-      </ViewTransition>
+      {(editing || caption) && (
+        <div className="relative space-y-2 rounded-xl border border-border bg-surface-low p-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Lifter notes</p>
+          {editing ? (
+            <EditLiftForm
+              liftId={lift.id}
+              caption={caption}
+              onSaved={handleSaved}
+              onCancel={() => setEditing(false)}
+            />
+          ) : (
+            caption && <LiftCaption caption={caption} />
+          )}
+        </div>
+      )}
+      <LiftRejectReason lift={lift} />
+      <OffLeaderboardNote lift={lift} />
       {confirming && (
         <ConfirmDialog
           title="Delete this lift?"
@@ -122,8 +110,8 @@ function OffLeaderboardNote({ lift }: { lift: Lift }) {
   if (!lift.retiredAt || lift.status === "rejected" || lift.status === "revoked") return null;
 
   return (
-    <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
-      <p className="font-semibold">This lift is off the leaderboard.</p>
+    <div className="space-y-1 rounded-xl border border-warning/50 bg-surface-low p-4 text-sm">
+      <p className="font-semibold text-warning">This lift is off the leaderboard.</p>
       <p className="text-muted">
         The lifter changed weight class after this lift, so it can no longer rank. Moving back to
         the old class will not restore it.

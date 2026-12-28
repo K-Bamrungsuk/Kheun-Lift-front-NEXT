@@ -20,7 +20,7 @@ export function LiftCaption({ caption }: { caption: string }) {
     <div>
       <p
         ref={ref}
-        className={`whitespace-pre-line wrap-anywhere text-sm ${expanded ? "" : "line-clamp-3"}`}
+        className={`whitespace-pre-line text-wrap wrap-anywhere text-base md:text-sm ${expanded ? "" : "line-clamp-3"}`}
       >
         {caption}
       </p>
