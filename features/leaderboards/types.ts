@@ -16,7 +16,6 @@ export const standingSchema = z.object({
   topPercent: z.number().nullable(),
   me: leaderboardEntrySchema.nullable(),
   above: leaderboardEntrySchema.nullable(),
-  below: leaderboardEntrySchema.nullable(),
   median: leaderboardEntrySchema.nullable(),
 });
 export type Standing = z.infer<typeof standingSchema>;
