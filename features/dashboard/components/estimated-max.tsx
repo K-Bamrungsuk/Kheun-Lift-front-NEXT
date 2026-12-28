@@ -8,19 +8,22 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { STEP } from "../attempt";
 
 const repTargets = [5, 8, 10];
+const LIMIT = 999;
 
 const repFactor = (reps: number) => (reps === 1 ? 1 : 1 + reps / 30);
+
+const withinLimit = (value: string) => (Number(value) > LIMIT ? String(LIMIT) : value);
 
 export function EstimatedMax({
   lift = { weight: 60, reps: 5 },
 }: {
   lift?: { weight: number; reps: number };
 }) {
-  const [weight, setWeight] = useState(String(lift.weight));
+  const [weight, setWeight] = useState(withinLimit(String(lift.weight)));
   const [reps, setReps] = useState(String(lift.reps));
 
   const isValid = Number(weight) > 0 && Number(reps) >= 1;
-  const max = Number(weight) * repFactor(Number(reps));
+  const max = Math.min(Number(weight) * repFactor(Number(reps)), LIMIT);
 
   return (
     <section>
@@ -38,7 +41,7 @@ export function EstimatedMax({
             min="0.5"
             step="0.5"
             value={weight}
-            onChange={(event) => setWeight(event.target.value)}
+            onChange={(event) => setWeight(withinLimit(event.target.value))}
           />
           <Field
             id="max-reps"
@@ -47,7 +50,7 @@ export function EstimatedMax({
             inputMode="numeric"
             min="1"
             value={reps}
-            onChange={(event) => setReps(event.target.value)}
+            onChange={(event) => setReps(withinLimit(event.target.value))}
           />
         </div>
         <div>
