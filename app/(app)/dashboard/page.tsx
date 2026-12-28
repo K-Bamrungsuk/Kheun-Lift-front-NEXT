@@ -44,7 +44,7 @@ export default async function DashboardPage() {
       {!hasVerifiedLift && <GetStarted user={user} lifts={lifts} />}
       <NextAttempt key={weightClass?.id} exercises={exercises} boards={boards} />
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
-        <EstimatedMax key={lifts.at(0)?.id} lift={lifts.at(0)} />
+        <EstimatedMax />
         <RecentLifts lifts={lifts.slice(0, 3)} />
       </div>
     </>
