@@ -11,8 +11,9 @@ Run `npm install` and `npm run dev`, then open http://localhost:3002.
 - `/register` emails a 6-digit OTP. `/register/verify` takes the OTP, a password and the
   User Agreement, then logs the user in.
 - `/forgot-password` emails an OTP, and `/reset-password` sets the new password.
-- `/dashboard` shows your rank in your weight class for each exercise, and who to pass
-  next. New users see a notice asking for gender and body weight until they fill it in.
+- `/dashboard` lets you pick a weight and see the rank it would get in your weight class,
+  estimates your one-rep max from any set, and shows your recent lifts. New users see
+  the steps to their first verified lift.
 - `/leaderboard` ranks verified lifts by exercise, gender and weight class.
   The URL holds the filters.
 - `/profile` shows details, records and the lift ledger, with log out and
