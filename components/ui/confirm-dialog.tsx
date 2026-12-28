@@ -8,12 +8,14 @@ import { WorkingOverlay } from "./working-overlay";
 export function ConfirmDialog({
   title,
   confirmLabel = "Delete",
+  pendingLabel = "Deleting",
   onConfirm,
   onCancel,
   children,
 }: {
   title: string;
   confirmLabel?: string;
+  pendingLabel?: string;
   onConfirm: () => Promise<void>;
   onCancel: () => void;
   children: React.ReactNode;
@@ -26,7 +28,7 @@ export function ConfirmDialog({
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-danger/10 text-danger">
           <Icon name="alert" className="size-7" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold">
+        <h2 className="mt-4 font-display text-2xl leading-7">
           {title}
         </h2>
         <p className="mt-2 text-sm text-muted">{children}</p>
@@ -49,7 +51,7 @@ export function ConfirmDialog({
           >
             {confirmLabel}
           </button>
-          {pending && <WorkingOverlay label="Deleting" />}
+          {pending && <WorkingOverlay label={pendingLabel} />}
         </div>
       </div>
     </Dialog>

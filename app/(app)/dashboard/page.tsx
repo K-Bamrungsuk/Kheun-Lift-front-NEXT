@@ -1,21 +1,30 @@
-import { getMyStandings } from "@/features/leaderboards/api-server";
-import { UnrankedTarget } from "@/features/dashboard/components/unranked-target";
-import { NextTarget } from "@/features/dashboard/components/next-target";
-import { StandingList } from "@/features/dashboard/components/standing-list";
-import { UnrankedList } from "@/features/dashboard/components/unranked-list";
-import { getExercises, getMyLifts } from "@/features/lifts/api-server";
-import { LogLiftButton } from "@/features/lifts/components/log-lift-button";
+import { EstimatedMax } from "@/features/dashboard/components/estimated-max";
+import { GetStarted } from "@/features/dashboard/components/get-started";
+import { NextAttempt } from "@/features/dashboard/components/next-attempt";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
+import { getLeaderboard } from "@/features/leaderboards/api-server";
+import { getExercises, getMyLifts } from "@/features/lifts/api-server";
 import { getMe } from "@/features/users/api-server";
 
 export default async function DashboardPage() {
-  const [user, lifts, standings, exercises] = await Promise.all([
-    getMe(),
-    getMyLifts(),
-    getMyStandings(),
-    getExercises(),
-  ]);
-  const exerciseNames = exercises.map((exercise) => exercise.name);
+  const [user, lifts, exercises] = await Promise.all([getMe(), getMyLifts(), getExercises()]);
+  const { weightClass } = user;
+  const hasVerifiedLift = lifts.some((lift) => lift.status === "verified");
+  const leaderboards = weightClass
+    ? await Promise.all(
+        exercises.map(({ id }) =>
+          getLeaderboard({ exerciseId: id, weightClassId: String(weightClass.id) }),
+        ),
+      )
+    : [];
+  const boards = leaderboards.map(({ data, myStanding }) => ({
+    standing: myStanding,
+    lifters: data.map((entry) => ({
+      userId: entry.userId,
+      username: entry.user.username,
+      weight: entry.weight,
+    })),
+  }));
 
   return (
     <>
@@ -23,27 +32,19 @@ export default async function DashboardPage() {
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
           Welcome back, {user.username}
         </h1>
-        {user.weightClass && (
+        {weightClass && (
           <p className="text-sm text-muted">
             Your class{" "}
             <b className="font-semibold text-accent">
-              <span className="capitalize">{user.weightClass.gender}</span> · {user.weightClass.name}
+              <span className="capitalize">{weightClass.gender}</span> · {weightClass.name}
             </b>
           </p>
         )}
       </header>
-      <div className="grid gap-4 lg:grid-cols-[7fr_5fr] xl:grid-cols-[5fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-5">
-        {standings.length > 0 ? (
-          <>
-            <NextTarget standings={standings} logLiftButton={<LogLiftButton className="shrink-0" />} />
-            <StandingList standings={standings} />
-          </>
-        ) : (
-          <>
-            <UnrankedTarget exerciseNames={exerciseNames} />
-            <UnrankedList exerciseNames={exerciseNames} />
-          </>
-        )}
+      {!hasVerifiedLift && <GetStarted user={user} lifts={lifts} />}
+      <NextAttempt key={weightClass?.id} exercises={exercises} boards={boards} />
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
+        <EstimatedMax key={lifts.at(0)?.id} lift={lifts.at(0)} />
         <RecentLifts lifts={lifts.slice(0, 3)} />
       </div>
     </>

@@ -29,7 +29,7 @@ export function EditLiftForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 text-sm">
+    <form onSubmit={handleSubmit} className="text-sm">
       <textarea
         aria-label="caption"
         name="caption"
@@ -38,27 +38,27 @@ export function EditLiftForm({
         autoFocus
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        className="w-full min-w-0 rounded-lg border border-border bg-background px-4 py-3 text-base"
+        className="block field-sizing-content min-h-18 max-h-60 w-full min-w-0 resize-none rounded-sm outline-2 outline-offset-4 outline-accent wrap-anywhere text-base md:text-sm"
       />
-      <div className="flex justify-end gap-2">
+      <div className="absolute right-1 top-0.5 flex">
         <button
           type="button"
           disabled={pending}
           onClick={onCancel}
-          className="min-h-11 rounded-xl px-4 text-muted transition-colors hover:bg-surface-high disabled:opacity-60"
+          className="min-h-11 rounded-lg px-3 text-muted transition-colors hover:text-foreground focus-visible:-outline-offset-2! disabled:opacity-60"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={pending || unchanged}
-          className="flex min-h-11 min-w-20 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-background disabled:opacity-60"
+          className="min-h-11 rounded-lg px-3 font-semibold text-accent focus-visible:-outline-offset-2! disabled:opacity-60"
         >
           Save
         </button>
         {pending && <WorkingOverlay label="Saving" />}
       </div>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && <p className="mt-3 text-danger">{error}</p>}
     </form>
   );
 }

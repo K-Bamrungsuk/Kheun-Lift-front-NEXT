@@ -56,7 +56,7 @@ function Place({ rank, entry, meId }: { rank: number; entry?: LeaderboardEntry; 
         wide
         className="flex min-h-11 w-full items-center justify-center rounded-lg tabular-nums transition-colors hover:bg-foreground/5"
         trigger={
-          <span className="flex flex-col items-center whitespace-nowrap md:flex-row md:items-baseline md:gap-2">
+          <span className="flex flex-col items-center whitespace-nowrap font-display md:flex-row md:items-baseline md:gap-2">
             <span className={isFirst ? "text-2xl text-accent md:text-4xl" : "text-xl md:text-3xl"}>
               {entry.weight}
               <span className="ml-0.5 text-xs">kg</span>

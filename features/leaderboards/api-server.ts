@@ -12,9 +12,6 @@ export const getLeaderboard = (params: LeaderboardParams) =>
     { whole: true },
   );
 
-export const getMyStandings = () =>
-  serverFetch("/leaderboards/me", z.array(standingSchema));
-
 export const getWeightClasses = (gender: string) =>
   serverFetch(
     `/weight-classes?gender=${encodeURIComponent(gender)}`,

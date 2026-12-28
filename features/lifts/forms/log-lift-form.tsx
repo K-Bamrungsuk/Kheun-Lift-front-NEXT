@@ -12,6 +12,14 @@ import { useSubmit } from "@/hooks/use-submit";
 import { createLift } from "../api";
 import type { Exercise } from "../types";
 
+const reviewRules = [
+  "Full range of motion on every rep",
+  "Every rep is locked out",
+  "Nobody touches you or the bar",
+  "Exercise, weight and reps match the video",
+  "The video shows the whole lift clearly",
+];
+
 export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
   const router = useRouter();
   const close = useCloseModal();
@@ -104,6 +112,17 @@ export function LogLiftForm({ exercises }: { exercises: Exercise[] }) {
           placeholder="How did it feel? Technique, equipment, or a new personal best."
           className="mt-3 w-full resize-y rounded-lg border border-border bg-background p-4 text-base leading-6 placeholder:text-muted/60"
         />
+      </div>
+      <div className="rounded-xl border border-border bg-surface-low p-4 text-sm">
+        <h3 className="font-semibold">Before you submit</h3>
+        <ul className="mt-2 space-y-1.5 text-muted">
+          {reviewRules.map((rule) => (
+            <li key={rule} className="flex gap-2">
+              <span className="text-accent">✓</span>
+              {rule}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="border-t border-border pt-5">
         {error && <p className="mb-4 text-sm text-danger">{error}</p>}

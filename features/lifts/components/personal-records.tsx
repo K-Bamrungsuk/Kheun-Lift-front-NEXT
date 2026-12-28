@@ -32,7 +32,7 @@ function RecordCard({ name, best }: { name: string; best: Lift | undefined }) {
         />
         {name}
       </h3>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight md:text-3xl text-accent">
+      <p className="mt-1 font-display text-2xl tabular-nums text-accent md:text-3xl">
         {best ? (
           <>
             {best.weight}
@@ -47,7 +47,7 @@ function RecordCard({ name, best }: { name: string; best: Lift | undefined }) {
       </p>
       {bodyWeightRatio && (
         <p className="mt-3 border-t border-border pt-3">
-          <span className="block text-lg font-semibold tabular-nums text-accent md:text-xl">
+          <span className="block font-display text-lg tabular-nums text-accent md:text-xl">
             {bodyWeightRatio}
             <span className="ml-0.5 text-sm font-normal text-muted">×</span>
           </span>

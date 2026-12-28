@@ -8,10 +8,10 @@ export default function Loading() {
         <Skeleton className="h-9 w-64 md:h-10" />
         <Skeleton className="h-5 w-44" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-[7fr_5fr] xl:grid-cols-[5fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-5">
-        <Skeleton className="h-[34rem] rounded-[20px] lg:row-span-2 lg:h-[40.5rem]" />
-        <Skeleton className="h-72 rounded-[20px]" />
-        <Skeleton className="h-72 rounded-[20px]" />
+      <Skeleton className="h-[41rem] rounded-[20px] md:h-[34rem]" />
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
+        <Skeleton className="h-85 rounded-[20px]" />
+        <Skeleton className="h-100 rounded-[20px]" />
       </div>
     </div>
   );

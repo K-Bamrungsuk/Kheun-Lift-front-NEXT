@@ -115,6 +115,7 @@ function useReview(lift: LiftForAdmin, onReviewed: (lift: LiftForAdmin) => void)
   const confirmDialog = review && (
     <ConfirmReviewDialog
       status={review.status}
+      retired={Boolean(lift.retiredAt)}
       onConfirm={() => save(review)}
       onCancel={() => setReview(null)}
     />

@@ -21,7 +21,7 @@ export function UserCard({
         {avatar ?? <Avatar src={user.profileImage} alt="" className="size-16" />}
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-widest text-muted">Lifter profile</p>
-          <Heading className="mt-1 truncate text-xl font-semibold">
+          <Heading className="mt-1 truncate font-sans! text-xl font-semibold">
             {user.username}
           </Heading>
           {user.weightClass && (

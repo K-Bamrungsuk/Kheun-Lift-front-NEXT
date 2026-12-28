@@ -1,4 +1,5 @@
 import type { Lift, RejectCategory } from "../types";
+import { statusBadge } from "./lift-status-badge";
 
 export const rejectCategoryLabels = {
   range_of_motion: "Range of motion",
@@ -12,9 +13,11 @@ export const rejectCategoryLabels = {
 export function LiftRejectReason({ lift }: { lift: Lift }) {
   if (lift.status !== "rejected" && lift.status !== "revoked") return null;
 
+  const border = lift.status === "rejected" ? "border-danger/50" : "border-warning/50";
+
   return (
-    <div className="space-y-1 rounded-xl border border-border bg-surface-low p-4 text-sm">
-      <p className="font-semibold">
+    <div className={`space-y-1 rounded-xl border bg-surface-low p-4 text-sm ${border}`}>
+      <p className={`font-semibold ${statusBadge[lift.status].color}`}>
         {lift.status === "rejected"
           ? "This lift was not verified."
           : "This lift was removed from the leaderboard."}

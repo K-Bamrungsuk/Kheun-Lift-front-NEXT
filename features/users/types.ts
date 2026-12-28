@@ -45,4 +45,5 @@ export type UpdateUserRequest = {
   bodyWeight?: number;
   height?: number | null;
   dateOfBirth?: string | null;
+  confirmClassChange?: boolean;
 };
