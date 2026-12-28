@@ -9,10 +9,7 @@ export default function Loading() {
         <Skeleton className="h-5 w-44" />
       </div>
       <Skeleton className="h-[41rem] rounded-[20px] md:h-[34rem]" />
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
-        <Skeleton className="h-72 rounded-[20px]" />
-        <Skeleton className="h-72 rounded-[20px]" />
-      </div>
+      <Skeleton className="h-100 rounded-[20px]" />
     </div>
   );
 }

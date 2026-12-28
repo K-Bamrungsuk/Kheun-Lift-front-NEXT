@@ -1,7 +1,5 @@
 import { NextAttempt } from "@/features/dashboard/components/next-attempt";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
-import { StandingList } from "@/features/dashboard/components/standing-list";
-import { UnrankedList } from "@/features/dashboard/components/unranked-list";
 import { getLeaderboard } from "@/features/leaderboards/api-server";
 import { getExercises, getMyLifts } from "@/features/lifts/api-server";
 import { getMe } from "@/features/users/api-server";
@@ -41,14 +39,7 @@ export default async function DashboardPage() {
         )}
       </header>
       <NextAttempt key={weightClass?.id} exercises={exercises} boards={boards} />
-      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
-        {weightClass ? (
-          <StandingList standings={boards.map((board) => board.standing)} />
-        ) : (
-          <UnrankedList exerciseNames={exercises.map((exercise) => exercise.name)} />
-        )}
-        <RecentLifts lifts={lifts.slice(0, 3)} />
-      </div>
+      <RecentLifts lifts={lifts.slice(0, 3)} />
     </>
   );
 }
