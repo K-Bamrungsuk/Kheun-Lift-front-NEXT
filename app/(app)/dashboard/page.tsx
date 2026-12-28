@@ -1,4 +1,5 @@
 import { EstimatedMax } from "@/features/dashboard/components/estimated-max";
+import { GetStarted } from "@/features/dashboard/components/get-started";
 import { NextAttempt } from "@/features/dashboard/components/next-attempt";
 import { RecentLifts } from "@/features/dashboard/components/recent-lifts";
 import { getLeaderboard } from "@/features/leaderboards/api-server";
@@ -8,6 +9,7 @@ import { getMe } from "@/features/users/api-server";
 export default async function DashboardPage() {
   const [user, lifts, exercises] = await Promise.all([getMe(), getMyLifts(), getExercises()]);
   const { weightClass } = user;
+  const hasVerifiedLift = lifts.some((lift) => lift.status === "verified");
   const leaderboards = weightClass
     ? await Promise.all(
         exercises.map(({ id }) =>
@@ -39,6 +41,7 @@ export default async function DashboardPage() {
           </p>
         )}
       </header>
+      {!hasVerifiedLift && <GetStarted user={user} lifts={lifts} />}
       <NextAttempt key={weightClass?.id} exercises={exercises} boards={boards} />
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         <EstimatedMax key={lifts.at(0)?.id} lift={lifts.at(0)} />
