@@ -49,7 +49,7 @@ function StandingRow({ standing }: { standing: Standing }) {
 }
 
 function RowNote({ standing }: { standing: Standing }) {
-  const { me, median, percentAhead, total } = standing;
+  const { me, median, topPercent, total } = standing;
 
   if (total === 0) return "No verified lifts yet";
   if (!me) {
@@ -63,7 +63,7 @@ function RowNote({ standing }: { standing: Standing }) {
   return (
     <>
       Best <LiftValue lift={me} />
-      {percentAhead !== null && <> · ahead of {percentAhead}%</>}
+      {topPercent !== null && <> · top {topPercent}%</>}
     </>
   );
 }
