@@ -126,10 +126,20 @@ The goal is code a new developer can read quickly. Keep each change small.
   `{message, data}`; `request` returns the parsed `data`.
 - Admins (`role: "admin"` in `/users/me`, set by SQL in the Neon console) use
   only `/admin/*` pages; the `(app)` layout redirects them there. Everyone else
-  gets `notFound()` from `requireAdmin()`; Go enforces the real check (403).
+  gets a 404 page; Go enforces the real check (403). `/admin` and `/admin/users`
+  turn that 403 into `notFound()`, so they skip the extra `requireAdmin()` call.
+- On those two pages every filter, sort and search control sits in
+  `FilterProvider` and uses `FilterLink` or `FilterOption`: they show the choice
+  before the data arrives and keep earlier choices when clicked in quick succession.
 - Admin endpoints: `GET /admin/lifts`, `GET /admin/users`, `GET /admin/users/:id`
   and `GET /admin/users/:id/lifts`. Lists take `?page=` (50 per page) and return
-  `total` and `pageSize`. `PATCH /admin/lifts/:id/status` allows only
+  `total` and `pageSize`. `/admin/lifts` also takes `status`, `exerciseId`,
+  `search`, `sort`, `gender`, `weightClassId`, `ai` and `retired`;
+  `/admin/users` takes `search`, `sort`, `gender`, `weightClassId` (or `none`),
+  `liftStatus` and `role`. Without a `sort` Go lists pending lifts oldest first,
+  so `getLiftsForAdmin` sends `newest`. Both return `weightClassCounts`. Class ids are per
+  gender, so changing gender clears the class; with a class chosen, the counts
+  cover only that class. `PATCH /admin/lifts/:id/status` allows only
   pending → verified, pending → rejected and verified → revoked, and answers 409
   when `currentStatus` is out of date.
 - A rejected or revoked lift carries `rejectCategory` and maybe `rejectReason`.
