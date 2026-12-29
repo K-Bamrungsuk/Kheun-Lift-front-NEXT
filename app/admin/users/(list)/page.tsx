@@ -14,8 +14,6 @@ import { notFoundOnBadRequest } from "@/lib/api-server";
 const sortOptions = [
   { label: "Newest", value: "newest" },
   { label: "Oldest", value: "oldest" },
-  { label: "Most pending", value: "pending" },
-  { label: "Name", value: "name" },
 ];
 
 export default async function AdminUsersPage({ searchParams }: PageProps<"/admin/users">) {
