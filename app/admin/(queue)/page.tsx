@@ -40,8 +40,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <div className={queueGrid}>
         <LiftQueueFilters
           status={params.status}
-          exercises={exercises}
-          groups={liftFilterGroups(classes)}
+          groups={liftFilterGroups(exercises, classes)}
         />
         {/* The key resets the selected lift when the filters or page change. */}
         <LiftQueue key={queueHref(params)} liftPage={liftPage} params={params} />

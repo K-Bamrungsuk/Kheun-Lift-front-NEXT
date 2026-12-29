@@ -1,4 +1,3 @@
-import type { Exercise } from "@/features/lifts/types";
 import { userLiftFilterSchema, type AdminLiftParams, type FilterGroup } from "../../types";
 import { tabStrip } from "../admin-page-header";
 import { AdminToolbar } from "../admin-toolbar";
@@ -14,11 +13,9 @@ const sortOptions = [...pendingSortOptions, { label: "Last reviewed", value: "re
 
 export function LiftQueueFilters({
   status,
-  exercises,
   groups,
 }: {
   status: AdminLiftParams["status"];
-  exercises: Exercise[];
   groups: FilterGroup[];
 }) {
   // Pills use replace: Back would restore an old tab that still lists reviewed lifts.
@@ -39,16 +36,6 @@ export function LiftQueueFilters({
           sortOptions={status === "pending" ? pendingSortOptions : sortOptions}
           groups={groups}
         />
-      </div>
-      <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none]">
-        <FilterOption variant="chip" name="exerciseId">
-          All lifts
-        </FilterOption>
-        {exercises.map((exercise) => (
-          <FilterOption key={exercise.id} variant="chip" name="exerciseId" value={exercise.id}>
-            {exercise.name}
-          </FilterOption>
-        ))}
       </div>
       <FilterChips groups={groups} />
     </div>

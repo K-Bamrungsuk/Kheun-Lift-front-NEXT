@@ -1,3 +1,4 @@
+import type { Exercise } from "@/features/lifts/types";
 import type { WeightClass } from "@/features/users/types";
 import { aiFlagLabels } from "./components/ai-flag-badge";
 import type { AdminLiftParams, FilterGroup, QueryParams } from "./types";
@@ -22,8 +23,13 @@ function weightClassGroup(classes: WeightClass[], withNoClass = false): FilterGr
   return { heading: "Weight class", key: "weightClassId", options };
 }
 
-export function liftFilterGroups(classes: WeightClass[]): FilterGroup[] {
+export function liftFilterGroups(exercises: Exercise[], classes: WeightClass[]): FilterGroup[] {
   return [
+    {
+      heading: "Exercise",
+      key: "exerciseId",
+      options: exercises.map(({ id, name }) => ({ label: name, value: String(id) })),
+    },
     genderGroup,
     weightClassGroup(classes),
     {
