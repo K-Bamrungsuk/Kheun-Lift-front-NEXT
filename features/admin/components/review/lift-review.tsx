@@ -48,8 +48,8 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
         </div>
       )}
       {lift.videoCheck && lift.videoCheck.status !== "skipped" && (
-        <div className={`space-y-3 ${box}`}>
-          <p className={`flex items-center gap-2 ${heading}`}>
+        <div className={`space-y-3 ${box} border-ai/40!`}>
+          <p className={`flex items-center gap-2 ${heading} text-ai!`}>
             <Icon name="bot" className="size-4" />
             AI check
           </p>

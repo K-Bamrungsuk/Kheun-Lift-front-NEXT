@@ -15,7 +15,7 @@ export function AiFlagBadge({ lift }: { lift: LiftForAdmin }) {
   if (flags.length === 0) return null;
 
   return (
-    <span className="flex items-center gap-1.5 text-xs text-warning">
+    <span className="flex items-center gap-1.5 text-xs text-ai">
       <Icon name="flag" className="size-3.5 shrink-0" />
       AI: {flags.length === 1 ? aiFlagLabels[flags[0]] : `${flags.length} flags`}
     </span>

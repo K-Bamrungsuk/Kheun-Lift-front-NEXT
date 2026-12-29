@@ -121,7 +121,7 @@ function AiSaw({ log: { outcome, lift } }: { log: AiLog }) {
   }
 
   const flags = lift.videoCheck?.flags ?? [];
-  const color = (flag: AiFlag) => (flags.includes(flag) ? "text-warning" : "");
+  const color = (flag: AiFlag) => (flags.includes(flag) ? "text-ai" : "");
 
   return (
     <span className="flex flex-wrap items-baseline gap-x-2">

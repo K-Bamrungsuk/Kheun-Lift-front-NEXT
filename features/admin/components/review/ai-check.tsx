@@ -47,9 +47,9 @@ export function AiCheck({ lift, check }: { lift: LiftForAdmin; check: VideoCheck
         <ul className="space-y-2">
           {flags.map((flag) => (
             <li key={flag} className="flex gap-2">
-              <Icon name="flag" className="mt-0.5 size-4 shrink-0 text-warning" />
+              <Icon name="flag" className="mt-0.5 size-4 shrink-0 text-ai" />
               <div className="min-w-0">
-                <p className="font-semibold text-warning">{aiFlagLabels[flag]}</p>
+                <p className="font-semibold text-ai">{aiFlagLabels[flag]}</p>
                 <p className="tabular-nums">{details[flag]}</p>
               </div>
             </li>

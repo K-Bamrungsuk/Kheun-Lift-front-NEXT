@@ -40,8 +40,8 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
         ? `${formatCount(flagged.rejected)}\u00a0rejected · ${formatCount(flagged.verified)}\u00a0verified`
         : `${formatCount(flagged.pending)} waiting for an admin`,
       glyph: <Icon name="flag" className="size-4" />,
-      card: "border-warning/30 bg-warning/10",
-      color: "text-warning",
+      card: "border-ai/30 bg-ai/10",
+      color: "text-ai",
     },
     {
       label: "No flags",
