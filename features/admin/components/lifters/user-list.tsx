@@ -6,7 +6,7 @@ import { countBadge } from "./count-badge";
 import { Pagination } from "../pagination";
 import { UserSummary } from "./user-summary";
 
-const rowGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_repeat(5,5.5rem)_7rem] lg:items-center lg:gap-x-3";
+const rowGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_repeat(5,6rem)_7rem] lg:items-center lg:gap-x-3";
 
 export function UserList({
   userPage: { users, total, pageSize },
@@ -17,10 +17,13 @@ export function UserList({
 }) {
   return (
     <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface transition-opacity in-data-pending:opacity-50">
-      <div className={`${rowGrid} border-b border-border bg-surface-low px-4 py-3 text-[10px] font-medium uppercase tracking-widest text-muted max-lg:hidden`}>
+      <div className={`${rowGrid} border-b border-border bg-surface-low px-4 py-4 text-xs font-medium uppercase tracking-widest text-muted max-lg:hidden`}>
         <span>Lifter</span>
         {liftCountKeySchema.options.map((key) => (
-          <span key={key} className="text-right">{key}</span>
+          <span key={key} className={`flex items-center justify-center gap-1.5 ${countBadge[key].color}`}>
+            <span className="grid size-4 place-items-center leading-none">{countBadge[key].glyph}</span>
+            {key}
+          </span>
         ))}
         <span className="text-right">Joined</span>
       </div>
@@ -36,9 +39,9 @@ export function UserList({
                 {liftCountKeySchema.options.map((key) => (
                   <span
                     key={key}
-                    className={`flex items-center gap-1.5 lg:justify-end ${user.liftCounts[key] === 0 ? "opacity-40" : ""}`}
+                    className={`flex items-center gap-1.5 lg:justify-center ${countBadge[key].color} ${user.liftCounts[key] === 0 ? "opacity-40" : ""}`}
                   >
-                    <span className={`lg:hidden ${countBadge[key].color}`}>{countBadge[key].glyph}</span>
+                    <span className="lg:hidden">{countBadge[key].glyph}</span>
                     <span className="font-display text-xl tabular-nums">
                       {user.liftCounts[key].toLocaleString("en")}
                     </span>
