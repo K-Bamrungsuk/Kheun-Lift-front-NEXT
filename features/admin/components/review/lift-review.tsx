@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
+import { Icon } from "@/components/ui/icon";
 import { LiftFacts } from "@/features/lifts/components/lift-facts";
 import { LiftRejectReason } from "@/features/lifts/components/lift-reject-reason";
 import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
@@ -48,7 +49,10 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
       )}
       {lift.videoCheck && lift.videoCheck.status !== "skipped" && (
         <div className={`space-y-3 ${box}`}>
-          <p className={heading}>AI check</p>
+          <p className={`flex items-center gap-2 ${heading}`}>
+            <Icon name="bot" className="size-4" />
+            AI check
+          </p>
           <AiCheck lift={lift} check={lift.videoCheck} />
         </div>
       )}
