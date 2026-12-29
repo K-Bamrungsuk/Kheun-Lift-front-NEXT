@@ -2,7 +2,6 @@ import { z } from "zod";
 import {
   liftSchema,
   liftStatusSchema,
-  statusFilterSchema,
   type LiftStatus,
   type RejectCategory,
 } from "@/features/lifts/types";
@@ -126,7 +125,7 @@ export const aiCheckStatsSchema = z.object({
 export type AiCheckStats = z.infer<typeof aiCheckStatsSchema>;
 
 export const adminLiftQuerySchema = z.object({
-  status: statusFilterSchema.default("pending"),
+  status: userLiftFilterSchema.default("pending"),
   exerciseId: z.coerce.number().int().positive().optional(),
   search: z.string().trim().optional(),
   page: z.coerce.number().int().positive().default(1),

@@ -92,7 +92,7 @@ export function LiftQueue({
                 <QueueRow
                   lift={lift}
                   showUser={!userId}
-                  showStatus={!!userId || status === "all"}
+                  showStatus={!!userId || status === "all" || status === "deleted"}
                   onSelect={() => {
                     if (lift.id !== selected?.id) setSelection({ id: lift.id, rejecting: false });
                   }}
