@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { getUserForAdmin, getUserLiftsForAdmin, requireAdmin } from "@/features/admin/api-server";
+import { getUserForAdmin, getUserLiftsForAdmin } from "@/features/admin/api-server";
 import { queueGrid } from "@/features/admin/components/admin-page-header";
 import { Fact } from "@/components/ui/fact";
+import { FilterProvider } from "@/features/admin/components/filter-provider";
 import { LiftQueue } from "@/features/admin/components/queue/lift-queue";
 import { ProfileCard } from "@/features/admin/components/profile-card";
 import { UserLiftFilters } from "@/features/admin/components/lifters/user-lift-filters";
@@ -12,8 +13,6 @@ import { userLiftQuerySchema } from "@/features/admin/types";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 
 export default async function AdminUserPage({ params, searchParams }: PageProps<"/admin/users/[id]">) {
-  await requireAdmin();
-
   const query = userLiftQuerySchema.safeParse(await searchParams);
   if (!query.success) notFound();
 
@@ -27,7 +26,7 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
   if (query.data.page > lastPage) redirect(userLiftsHref(user.id, { ...query.data, page: lastPage }));
 
   return (
-    <div className="space-y-6">
+    <FilterProvider path={`/admin/users/${user.id}`} params={query.data} className="space-y-6">
       <div className="space-y-3">
         <ArrowLink back href="/admin/users">Lifters</ArrowLink>
         <ProfileCard user={user} label="Lifter profile">
@@ -37,7 +36,7 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
         </ProfileCard>
       </div>
       <div className={queueGrid}>
-        <UserLiftFilters userId={user.id} status={query.data.status} counts={liftPage.counts} />
+        <UserLiftFilters counts={liftPage.counts} />
         {/* The key resets the selected lift when the filter or page changes. */}
         <LiftQueue
           key={userLiftsHref(user.id, query.data)}
@@ -46,6 +45,6 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
           userId={user.id}
         />
       </div>
-    </div>
+    </FilterProvider>
   );
 }
