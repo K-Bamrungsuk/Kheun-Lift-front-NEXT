@@ -37,7 +37,7 @@ export function FilterButton({ groups }: { groups: FilterGroup[] }) {
               Clear
             </FilterLink>
             <CloseModalButton className="min-h-12 flex-1 rounded-xl bg-accent px-4 font-semibold text-background">
-              Save
+              Done
             </CloseModalButton>
           </div>
         </div>
