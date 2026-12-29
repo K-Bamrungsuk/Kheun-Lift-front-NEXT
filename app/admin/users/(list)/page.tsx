@@ -23,17 +23,20 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
   if (!query.success) notFound();
   const params = query.data;
 
-  const [userPage, classes] = await Promise.all([
+  const [userPage, men, women] = await Promise.all([
     getUsersForAdmin(params),
-    params.gender ? getWeightClasses(params.gender) : [],
+    getWeightClasses("male"),
+    getWeightClasses("female"),
   ]).catch(notFoundOnBadRequest);
+  const classes = [...men, ...women];
+  const chosenClass = classes.find(({ id, gender }) => id === params.weightClassId && gender === params.gender);
 
-  if (typeof params.weightClassId === "number" && !classes.some((item) => item.id === params.weightClassId)) notFound();
+  if (typeof params.weightClassId === "number" && !chosenClass) notFound();
 
   const lastPage = Math.max(1, Math.ceil(userPage.total / userPage.pageSize));
   if (params.page > lastPage) redirect(userListHref({ ...params, page: lastPage }));
 
-  const groups = userFilterGroups(params, classes, userPage.weightClassCounts);
+  const groups = userFilterGroups(classes);
 
   return (
     <FilterProvider path="/admin/users" params={params} className="space-y-6">

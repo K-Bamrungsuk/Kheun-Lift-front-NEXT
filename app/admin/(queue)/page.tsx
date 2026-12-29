@@ -17,14 +17,17 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   if (!query.success) notFound();
   const params = query.data;
 
-  const [liftPage, exercises, classes] = await Promise.all([
+  const [liftPage, exercises, men, women] = await Promise.all([
     getLiftsForAdmin(params),
     getExercises(),
-    params.gender ? getWeightClasses(params.gender) : [],
+    getWeightClasses("male"),
+    getWeightClasses("female"),
   ]).catch(notFoundOnBadRequest);
+  const classes = [...men, ...women];
+  const chosenClass = classes.find(({ id, gender }) => id === params.weightClassId && gender === params.gender);
 
   if (params.exerciseId && !exercises.some((item) => item.id === params.exerciseId)) notFound();
-  if (params.weightClassId && !classes.some((item) => item.id === params.weightClassId)) notFound();
+  if (params.weightClassId && !chosenClass) notFound();
 
   // Past the last page, for example after reviewing every lift on it: go to the last one.
   const lastPage = Math.max(1, Math.ceil(liftPage.total / liftPage.pageSize));
@@ -38,7 +41,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <LiftQueueFilters
           status={params.status}
           exercises={exercises}
-          groups={liftFilterGroups(params, classes, liftPage.weightClassCounts)}
+          groups={liftFilterGroups(classes)}
         />
         {/* The key resets the selected lift when the filters or page change. */}
         <LiftQueue key={queueHref(params)} liftPage={liftPage} params={params} />

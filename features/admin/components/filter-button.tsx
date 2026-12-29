@@ -8,6 +8,11 @@ import type { FilterGroup } from "../types";
 import { FilterLink, FilterOption } from "./filter-link";
 import { useFilters } from "./filter-provider";
 
+const genderRows = [
+  { label: "Men", gender: "male" },
+  { label: "Women", gender: "female" },
+];
+
 export function FilterButton({ groups }: { groups: FilterGroup[] }) {
   const { params } = useFilters();
   const count = activeFilters(groups, params).length;
@@ -46,24 +51,33 @@ export function FilterButton({ groups }: { groups: FilterGroup[] }) {
   );
 }
 
-function FilterOptions({ group: { heading, key, options, note } }: { group: FilterGroup }) {
+function FilterOptions({ group: { heading, key, options } }: { group: FilterGroup }) {
   return (
     <div>
       <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">{heading}</h3>
-      {options.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          <FilterOption variant="chip" name={key}>
-            Any
-          </FilterOption>
-          {options.map(({ label, value, count }) => (
-            <FilterOption key={value} variant="chip" name={key} value={value}>
-              {label}
-              {count !== undefined && <span className="ml-1.5 text-xs opacity-70">{count.toLocaleString("en")}</span>}
-            </FilterOption>
-          ))}
-        </div>
-      )}
-      {note && <p className="mt-2 text-sm text-muted">{note}</p>}
+      <div className="flex flex-wrap gap-2">
+        <FilterOption variant="chip" name={key}>
+          Any
+        </FilterOption>
+        <OptionChips name={key} options={options.filter(({ gender }) => !gender)} />
+      </div>
+      {options.some(({ gender }) => gender) &&
+        genderRows.map((row) => (
+          <div key={row.gender} className="mt-3">
+            <p className="mb-1.5 text-sm text-muted">{row.label}</p>
+            <div className="grid grid-cols-3 gap-2">
+              <OptionChips name={key} options={options.filter(({ gender }) => gender === row.gender)} />
+            </div>
+          </div>
+        ))}
     </div>
   );
+}
+
+function OptionChips({ name, options }: { name: string; options: FilterGroup["options"] }) {
+  return options.map(({ label, value, gender }) => (
+    <FilterOption key={value} variant="chip" name={name} value={value} gender={gender}>
+      {label}
+    </FilterOption>
+  ));
 }

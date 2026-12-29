@@ -1,12 +1,6 @@
 import type { WeightClass } from "@/features/users/types";
 import { aiFlagLabels } from "./components/ai-flag-badge";
-import type {
-  AdminLiftParams,
-  AdminUserParams,
-  FilterGroup,
-  QueryParams,
-  WeightClassCounts,
-} from "./types";
+import type { AdminLiftParams, FilterGroup, QueryParams } from "./types";
 
 const genderGroup = {
   heading: "Gender",
@@ -17,35 +11,21 @@ const genderGroup = {
   ],
 };
 
-function weightClassGroup(
-  classes: WeightClass[],
-  counts: WeightClassCounts,
-  { gender, weightClassId }: AdminLiftParams | AdminUserParams,
-  withNoClass = false,
-): FilterGroup {
-  const options = classes.map(({ id, name }) => ({ label: name, value: String(id), classId: id }));
-  const all = withNoClass ? [...options, { label: "No class yet", value: "none", classId: null }] : options;
+function weightClassGroup(classes: WeightClass[], withNoClass = false): FilterGroup {
+  const options: FilterGroup["options"] = classes.map(({ id, name, gender }) => ({
+    label: name,
+    value: String(id),
+    gender,
+  }));
+  if (withNoClass) options.push({ label: "No class yet", value: "none" });
 
-  return {
-    heading: "Weight class",
-    key: "weightClassId",
-    note: gender ? undefined : "Choose a gender to see its classes.",
-    options: all.map(({ label, value, classId }) => {
-      const counted = weightClassId === undefined || String(weightClassId) === value;
-      const match = counts.find((item) => (item.weightClass?.id ?? null) === classId);
-      return { label, value, count: counted ? (match?.count ?? 0) : undefined };
-    }),
-  };
+  return { heading: "Weight class", key: "weightClassId", options };
 }
 
-export function liftFilterGroups(
-  params: AdminLiftParams,
-  classes: WeightClass[],
-  counts: WeightClassCounts,
-): FilterGroup[] {
+export function liftFilterGroups(classes: WeightClass[]): FilterGroup[] {
   return [
     genderGroup,
-    weightClassGroup(classes, counts, params),
+    weightClassGroup(classes),
     {
       heading: "AI check",
       key: "ai",
@@ -68,14 +48,10 @@ export function liftFilterGroups(
   ];
 }
 
-export function userFilterGroups(
-  params: AdminUserParams,
-  classes: WeightClass[],
-  counts: WeightClassCounts,
-): FilterGroup[] {
+export function userFilterGroups(classes: WeightClass[]): FilterGroup[] {
   return [
     genderGroup,
-    weightClassGroup(classes, counts, params, true),
+    weightClassGroup(classes, true),
     {
       heading: "Has lifts",
       key: "liftStatus",

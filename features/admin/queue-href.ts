@@ -13,7 +13,7 @@ export function adminQuery(params: QueryParams) {
 
 export function applyFilters(params: QueryParams, changes: QueryParams) {
   const next: QueryParams = { ...params, page: undefined, ...changes };
-  if ("gender" in changes) next.weightClassId = undefined;
+  if ("gender" in changes && !("weightClassId" in changes)) next.weightClassId = undefined;
   return next;
 }
 

@@ -6,7 +6,7 @@ import {
   type LiftStatus,
   type RejectCategory,
 } from "@/features/lifts/types";
-import { genderSchema, userSchema, weightClassSchema } from "@/features/users/types";
+import { genderSchema, userSchema, weightClassSchema, type WeightClass } from "@/features/users/types";
 
 export const liftCountKeySchema = z.enum([...liftStatusSchema.options, "deleted"]);
 export type LiftCountKey = z.infer<typeof liftCountKeySchema>;
@@ -58,15 +58,6 @@ export const liftPageForAdminSchema = z.object({
 });
 export type LiftPageForAdmin = z.infer<typeof liftPageForAdminSchema>;
 
-const weightClassCountsSchema = z.array(
-  z.object({ weightClass: weightClassSchema.nullable(), count: z.number() }),
-);
-export type WeightClassCounts = z.infer<typeof weightClassCountsSchema>;
-
-export const liftQueuePageSchema = liftPageForAdminSchema.extend({
-  weightClassCounts: weightClassCountsSchema,
-});
-
 export const userForAdminSchema = userSchema
   .pick({ id: true, username: true, email: true, profileImage: true, role: true, createdAt: true })
   .extend({
@@ -79,7 +70,6 @@ export const userPageForAdminSchema = z.object({
   users: z.array(userForAdminSchema),
   total: z.number(),
   pageSize: z.number(),
-  weightClassCounts: weightClassCountsSchema,
 });
 export type UserPageForAdmin = z.infer<typeof userPageForAdminSchema>;
 
@@ -185,8 +175,7 @@ export type SortOption = { label: string; value: string };
 export type FilterGroup = {
   heading: string;
   key: string;
-  options: { label: string; value: string; count?: number }[];
-  note?: string;
+  options: { label: string; value: string; gender?: WeightClass["gender"] }[];
 };
 
 export type UpdateLiftStatusRequest = {

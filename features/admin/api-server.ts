@@ -5,7 +5,7 @@ import { adminQuery } from "./queue-href";
 import {
   aiLogPageSchema,
   aiCheckStatsSchema,
-  liftQueuePageSchema,
+  liftPageForAdminSchema,
   userForAdminSchema,
   userLiftPageForAdminSchema,
   userPageForAdminSchema,
@@ -22,7 +22,7 @@ export async function requireAdmin() {
 export function getLiftsForAdmin(params: AdminLiftParams) {
   const query = adminQuery(params);
   if (!query.has("sort")) query.set("sort", "newest");
-  return serverFetch(`/admin/lifts?${query}`, liftQueuePageSchema);
+  return serverFetch(`/admin/lifts?${query}`, liftPageForAdminSchema);
 }
 
 export const getAiLogs = (params: AiLogParams) =>
