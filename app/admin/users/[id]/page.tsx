@@ -35,8 +35,8 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
           </Fact>
         </ProfileCard>
       </div>
+      <UserLiftFilters counts={liftPage.counts} />
       <div className={queueGrid}>
-        <UserLiftFilters counts={liftPage.counts} />
         {/* The key resets the selected lift when the filter or page changes. */}
         <LiftQueue
           key={userLiftsHref(user.id, query.data)}

@@ -7,18 +7,16 @@ export function UserLiftFilters({ counts }: { counts: Record<LiftCountKey, numbe
   const all = Object.values(counts).reduce((sum, count) => sum + count, 0);
 
   return (
-    <div className="rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
-      <div className={tabStrip}>
-        {userLiftFilterSchema.options.map((value) => (
-          <FilterOption key={value} variant="segment" name="status" value={value}>
-            {value !== "all" && (
-              <span className={countBadge[value].color}>{countBadge[value].glyph}</span>
-            )}
-            <span className="capitalize">{value}</span>
-            <span className="font-display tabular-nums">{value === "all" ? all : counts[value]}</span>
-          </FilterOption>
-        ))}
-      </div>
+    <div className={tabStrip}>
+      {userLiftFilterSchema.options.map((value) => (
+        <FilterOption key={value} variant="segment" name="status" value={value}>
+          {value !== "all" && (
+            <span className={countBadge[value].color}>{countBadge[value].glyph}</span>
+          )}
+          <span className="capitalize">{value}</span>
+          <span className="font-display tabular-nums">{value === "all" ? all : counts[value]}</span>
+        </FilterOption>
+      ))}
     </div>
   );
 }

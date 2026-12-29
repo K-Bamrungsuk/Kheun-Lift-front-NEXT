@@ -74,7 +74,7 @@ export function LiftQueue({
 
   return (
     <>
-      <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface transition-opacity in-data-pending:opacity-50 lg:col-span-2">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface transition-opacity in-data-pending:opacity-50 lg:col-span-2">
         <div className="flex border-b border-border bg-surface-low text-[10px] font-medium uppercase tracking-widest text-muted max-md:hidden">
           <div className={`${cellGrid} py-3`}>
             <span>{userId ? "Weight class" : "Lifter"}</span>

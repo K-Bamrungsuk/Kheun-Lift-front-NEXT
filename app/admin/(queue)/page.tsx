@@ -37,11 +37,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
     <FilterProvider path="/admin" params={params} className="space-y-6">
       <AdminPageHeader eyebrow="Moderation &amp; verification" title="Lift Verification Queue" />
       <StatusCards counts={liftPage.counts} />
+      <LiftQueueFilters status={params.status} groups={liftFilterGroups(exercises, classes)} />
       <div className={queueGrid}>
-        <LiftQueueFilters
-          status={params.status}
-          groups={liftFilterGroups(exercises, classes)}
-        />
         {/* The key resets the selected lift when the filters or page change. */}
         <LiftQueue key={queueHref(params)} liftPage={liftPage} params={params} />
       </div>

@@ -20,7 +20,7 @@ export function LiftQueueFilters({
 }) {
   // Pills use replace: Back would restore an old tab that still lists reviewed lifts.
   return (
-    <div className="space-y-3 rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
+    <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
         <div className={tabStrip}>
           {userLiftFilterSchema.options.map((value) => (

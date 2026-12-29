@@ -15,6 +15,7 @@ export default function Loading() {
           ))}
         </div>
       </div>
+      <Skeleton className="h-43 sm:h-29 xl:h-14.5" />
       <div className={queueGrid}>
         <Skeleton className="h-160 lg:col-span-2 lg:row-span-2" />
         <Skeleton className="h-96 max-lg:hidden" />
