@@ -38,7 +38,7 @@ export function ReviewActions({
               type="button"
               disabled={pending}
               onClick={() => setReview({ status: "verified" })}
-              className="min-h-12 w-full rounded-xl bg-accent px-4 font-semibold text-background disabled:opacity-60"
+              className="min-h-12 w-full cursor-pointer rounded-xl bg-accent px-4 font-semibold text-background transition-colors hover:bg-accent/80 disabled:pointer-events-none disabled:opacity-60"
             >
               Verify lift
             </button>
