@@ -10,7 +10,7 @@ export const rejectCategoryLabels = {
   other: "Other",
 } satisfies Record<RejectCategory, string>;
 
-export function LiftRejectReason({ lift }: { lift: Lift }) {
+export function LiftRejectReason({ lift, children }: { lift: Lift; children: React.ReactNode }) {
   if (lift.status !== "rejected" && lift.status !== "revoked") return null;
 
   const border = lift.status === "rejected" ? "border-danger/50" : "border-warning/50";
@@ -32,7 +32,7 @@ export function LiftRejectReason({ lift }: { lift: Lift }) {
           {lift.rejectReason}
         </p>
       )}
-      <p className="text-muted">Log a new lift to try again.</p>
+      {children}
     </div>
   );
 }

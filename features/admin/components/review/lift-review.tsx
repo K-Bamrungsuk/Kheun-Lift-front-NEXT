@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { LiftFacts } from "@/features/lifts/components/lift-facts";
-import { rejectCategoryLabels } from "@/features/lifts/components/lift-reject-reason";
+import { LiftRejectReason } from "@/features/lifts/components/lift-reject-reason";
 import { LiftStatusBadge } from "@/features/lifts/components/lift-status-badge";
 import { LiftVideo } from "@/features/lifts/components/lift-video";
 import { formatLiftDateTime } from "@/features/lifts/format-lift-date";
@@ -72,20 +72,17 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
 function ReviewRecord({ lift }: { lift: LiftForAdmin }) {
   const reviewer = lift.videoCheck?.autoRejected ? "AI" : lift.reviewer?.username;
 
-  return (
-    <div className={`space-y-1 ${box}`}>
+  const record = (
+    <>
       <p>Reviewed by {reviewer ?? "Unknown"}</p>
       {lift.reviewedAt && (
         <time dateTime={lift.reviewedAt} className="block tabular-nums text-muted">
           {formatLiftDateTime(lift.reviewedAt)}
         </time>
       )}
-      {lift.rejectCategory && (
-        <p className="text-muted">Reason: {rejectCategoryLabels[lift.rejectCategory]}</p>
-      )}
-      {lift.rejectReason && (
-        <p className="whitespace-pre-line wrap-anywhere text-muted">{lift.rejectReason}</p>
-      )}
-    </div>
+    </>
   );
+
+  if (lift.status === "verified") return <div className={`space-y-1 ${box}`}>{record}</div>;
+  return <LiftRejectReason lift={lift}>{record}</LiftRejectReason>;
 }

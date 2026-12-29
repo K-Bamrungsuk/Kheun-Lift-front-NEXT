@@ -82,7 +82,9 @@ export function LiftDetail({
           )}
         </div>
       )}
-      <LiftRejectReason lift={lift} />
+      <LiftRejectReason lift={lift}>
+        <p className="text-muted">Log a new lift to try again.</p>
+      </LiftRejectReason>
       <OffLeaderboardNote lift={lift} />
       {confirming && (
         <ConfirmDialog
