@@ -59,16 +59,6 @@ export function userFilterGroups(classes: WeightClass[]): FilterGroup[] {
     genderGroup,
     weightClassGroup(classes, true),
     {
-      heading: "Has lifts",
-      key: "liftStatus",
-      options: [
-        { label: "Pending", value: "pending" },
-        { label: "Verified", value: "verified" },
-        { label: "Rejected", value: "rejected" },
-        { label: "Revoked", value: "revoked" },
-      ],
-    },
-    {
       heading: "Role",
       key: "role",
       options: [

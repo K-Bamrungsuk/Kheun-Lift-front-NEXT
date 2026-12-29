@@ -139,7 +139,6 @@ export const adminLiftQuerySchema = z.object({
 export const adminUserQuerySchema = adminLiftQuerySchema.pick({ search: true, page: true, gender: true }).extend({
   sort: z.enum(["newest", "oldest"]).optional(),
   weightClassId: z.union([z.literal("none"), z.coerce.number().int().positive()]).optional(),
-  liftStatus: liftStatusSchema.optional(),
   role: userSchema.shape.role.optional(),
 });
 export type AdminUserParams = Partial<z.infer<typeof adminUserQuerySchema>>;
