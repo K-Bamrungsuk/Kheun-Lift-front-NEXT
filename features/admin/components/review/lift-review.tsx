@@ -60,9 +60,12 @@ export function LiftReview({ linkUser, ...props }: ReviewProps & { linkUser: boo
       )}
       {lift.status !== "pending" && <ReviewRecord lift={lift} />}
       {lift.deletedAt && (
-        <p className="text-sm text-muted">
-          Deleted <time dateTime={lift.deletedAt}>{formatLiftDateTime(lift.deletedAt)}</time>
-        </p>
+        <div className="space-y-1 px-4.25 text-sm">
+          <p className={heading}>Deleted</p>
+          <time dateTime={lift.deletedAt} className="block tabular-nums">
+            {formatLiftDateTime(lift.deletedAt)}
+          </time>
+        </div>
       )}
       <ReviewActions key={lift.status} {...props} />
     </section>
