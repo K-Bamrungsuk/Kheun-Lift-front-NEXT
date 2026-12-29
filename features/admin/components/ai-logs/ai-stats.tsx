@@ -4,19 +4,14 @@ import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { aiLogsHref } from "../../queue-href";
 import type { AiCheckStats, AiLogFilter } from "../../types";
 import { aiFlagLabels } from "../ai-flag-badge";
+import { StatCard, statCardGrid } from "../stat-card";
 
-export const resultCardGrid = "grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-6";
 export const statsGrid = "grid gap-4 lg:grid-cols-3 lg:gap-6";
 
 const panel = "rounded-xl border border-border bg-surface p-4 md:p-5";
 const heading = "font-display text-xl leading-7";
 
-const flagOutcomes = [
-  { label: "Confirmed", color: "bg-accent" },
-  { label: "False alarm", color: "bg-danger" },
-  { label: "Other reason", color: "bg-silver" },
-  { label: "Waiting", color: "bg-muted/30" },
-];
+const minLiftsForPercent = 10;
 
 const formatCount = (count: number) => count.toLocaleString("en");
 
@@ -24,7 +19,7 @@ const plural = (count: number, word: string) =>
   `${formatCount(count)} ${word}${count === 1 ? "" : "s"}`;
 
 const formatPercent = (part: number, whole: number) =>
-  whole === 0 ? "—" : `${Math.round((part / whole) * 100)}%`;
+  whole < minLiftsForPercent ? "—" : `${Math.round((part / whole) * 100)}%`;
 
 export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLogFilter }) {
   const { flagged, unflagged, autoRejected, overturned, missed, cantOpen, failed, waiting } = stats;
@@ -40,7 +35,6 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
         ? `${formatCount(flagged.rejected)}\u00a0rejected · ${formatCount(flagged.verified)}\u00a0verified`
         : `${formatCount(flagged.pending)} waiting for an admin`,
       glyph: <Icon name="flag" className="size-4" />,
-      card: "border-ai/30 bg-ai/10",
       color: "text-ai",
     },
     {
@@ -48,7 +42,6 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
       count: unflagged.lifts,
       detail: plural(missed, "missed problem"),
       glyph: <Icon name="eye" className="size-4" />,
-      card: "border-border bg-surface",
       color: "text-silver",
     },
     {
@@ -56,7 +49,6 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
       count: autoRejected,
       detail: `${formatCount(overturned)} may be wrong`,
       glyph: statusBadge.rejected.glyph,
-      card: "border-danger/30 bg-danger/10",
       color: "text-danger",
     },
     {
@@ -64,7 +56,6 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
       count: cantOpen,
       detail: "Private, unlisted or deleted",
       glyph: <Icon name="eyeOff" className="size-4" />,
-      card: "border-border bg-surface",
       color: "text-muted",
     },
   ];
@@ -78,33 +69,26 @@ export function AiStats({ stats, outcome }: { stats: AiCheckStats; outcome: AiLo
             <span className="font-semibold">{plural(overturned, "automatic rejection")} may be wrong.</span>{" "}
             {overturned === 1 ? "Check the clip." : "Check the clips."}
           </span>
-          <span className="font-semibold text-accent">View</span>
+          <span className="font-semibold text-muted">View</span>
         </RejectedCallsLink>
       )}
-      <div className="space-y-2">
-        <p className="text-sm tabular-nums text-muted">
-          <span className="font-semibold text-foreground">{plural(total, "lift")}</span>
+      <div className="space-y-3">
+        <p className="text-sm leading-6 tabular-nums text-muted">
+          <span className="font-display text-xl leading-none text-foreground">{formatCount(total)}</span>{" "}
+          {total === 1 ? "lift" : "lifts"} in total
           {waiting > 0 && ` · ${formatCount(waiting)} waiting`}
           {failed > 0 && ` · ${formatCount(failed)} stopped by errors`}
         </p>
-        <ul className={resultCardGrid}>
-          {results.map(({ label, count, detail, glyph, card, color }) => (
-            <li key={label} className={`rounded-xl border p-4 md:p-5 ${card}`}>
-              <p className="flex items-center gap-2 text-sm font-medium">
-                <span className={`grid size-4 shrink-0 place-items-center leading-none ${color}`}>{glyph}</span>
-                {label}
-              </p>
-              <p className="mt-2 flex items-baseline justify-between gap-2 tabular-nums">
-                <span className="font-display text-3xl leading-9">{formatCount(count)}</span>
-                <span className="text-sm text-muted">{formatPercent(count, total)}</span>
-              </p>
-              <p className="mt-1 text-xs tabular-nums text-muted">{detail}</p>
-            </li>
+        <div className={statCardGrid}>
+          {results.map(({ detail, ...card }) => (
+            <StatCard key={card.label} {...card} total={total}>
+              <span className="mt-2 block text-xs tabular-nums text-muted md:text-sm">{detail}</span>
+            </StatCard>
           ))}
-        </ul>
+        </div>
       </div>
       <div className={statsGrid}>
-        <FlagAccuracy flags={stats.flags} />
+        <AdminAgreement flags={stats.flags} />
         <MissedOrUnclear stats={stats} />
       </div>
     </div>
@@ -129,63 +113,45 @@ function RejectedCallsLink({ outcome, children }: { outcome: AiLogFilter; childr
   );
 }
 
-function FlagAccuracy({ flags }: { flags: AiCheckStats["flags"] }) {
-  const mostLifts = Math.max(...flags.map(({ lifts }) => lifts));
-
+function AdminAgreement({ flags }: { flags: AiCheckStats["flags"] }) {
   return (
     <section className={`${panel} lg:col-span-2`}>
-      <h2 className={heading}>Flag accuracy</h2>
-      <p className="text-sm text-muted">An estimate: how often an admin agreed with the flag.</p>
+      <h2 className={heading}>Admin agreement</h2>
+      <p className="text-sm text-muted">When AI flags a lift, how often does an admin agree?</p>
       {flags.length === 0 && <p className="mt-4 text-sm">No flagged lifts yet.</p>}
-      {flags.length > 0 && (
-        <>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-            {flagOutcomes.map(({ label, color }) => (
-              <li key={label} className="flex items-center gap-1.5">
-                <span className={`size-2.5 rounded-xs ${color}`} />
-                {label}
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-5 space-y-4">
-            {flags.map(({ flag, lifts, verified, rejected, confirmed, pending }) => {
-              const otherReason = rejected - confirmed;
-              const counts = [confirmed, verified, otherReason, pending];
+      <ul className="mt-5 space-y-4">
+        {flags.map(({ flag, lifts, verified, rejected, confirmed, pending }) => {
+          const decided = confirmed + verified;
+          const hasPercent = decided >= minLiftsForPercent;
+          const otherReason = rejected - confirmed;
 
-              return (
-                <li
-                  key={flag}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 md:grid-cols-[8rem_3rem_minmax(0,1fr)]"
-                >
-                  <p className="text-sm font-medium leading-6">{aiFlagLabels[flag]}</p>
-                  <p className="text-right font-display text-xl leading-6 tabular-nums">
-                    {formatPercent(confirmed, confirmed + verified)}
-                  </p>
-                  <div className="max-md:col-span-2">
-                    <div className="my-1.5 flex h-3 gap-0.5">
-                      {flagOutcomes.map(({ label, color }, index) => (
-                        counts[index] > 0 && (
-                          <div
-                            key={label}
-                            className={`rounded-xs ${color}`}
-                            style={{ width: `${(counts[index] / mostLifts) * 100}%` }}
-                          />
-                        )
-                      ))}
-                    </div>
-                    <p className="text-xs tabular-nums text-muted">
-                      {plural(lifts, "lift")} · {formatCount(confirmed)} confirmed ·{" "}
-                      {plural(verified, "false alarm")}
-                      {otherReason > 0 && ` · ${formatCount(otherReason)} other`}
-                      {pending > 0 && ` · ${formatCount(pending)} waiting`}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+          return (
+            <li
+              key={flag}
+              className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 md:grid-cols-[8rem_11rem_minmax(0,1fr)]"
+            >
+              <p className="text-sm font-medium leading-6">{aiFlagLabels[flag]}</p>
+              <p className="text-sm leading-6 tabular-nums max-md:text-right">
+                {hasPercent ? `${formatPercent(confirmed, decided)} agreed` : "Not enough to count yet"}
+              </p>
+              <div className="max-md:col-span-2">
+                <div className="my-1.5 h-3 overflow-hidden rounded-full bg-background">
+                  <div
+                    className="h-full rounded-full bg-accent"
+                    style={{ width: hasPercent ? `${(confirmed / decided) * 100}%` : 0 }}
+                  />
+                </div>
+                <p className="text-xs tabular-nums text-muted">
+                  {formatCount(confirmed)} agreed · {formatCount(verified)} disagreed
+                  {otherReason > 0 && ` · ${formatCount(otherReason)} rejected for another reason`}
+                  {pending > 0 && ` · ${formatCount(pending)} waiting`}
+                  {` · ${plural(lifts, "lift")}`}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -193,14 +159,14 @@ function FlagAccuracy({ flags }: { flags: AiCheckStats["flags"] }) {
 function MissedOrUnclear({ stats: { missed, unflagged, unclear } }: { stats: AiCheckStats }) {
   return (
     <section className={panel}>
-      <h2 className={heading}>Missed or unclear</h2>
+      <h2 className={heading}>Problems AI didn&apos;t flag</h2>
       <div className="mt-3">
         <CountRow label="Missed problems" part={missed} whole={unflagged.verified + unflagged.rejected} />
         <p className="mt-2 text-xs text-muted">
           Reviewed lifts with no flag that an admin rejected for something the AI can flag.
         </p>
       </div>
-      <h3 className="mt-5 text-sm font-medium">AI couldn&apos;t tell</h3>
+      <h2 className={`${heading} mt-5`}>What AI couldn&apos;t see</h2>
       <div className="mt-2 space-y-3 text-muted">
         <CountRow label="Weight" part={unclear.weight} whole={unclear.outOf} />
         <CountRow label="Reps" part={unclear.reps} whole={unclear.outOf} />
