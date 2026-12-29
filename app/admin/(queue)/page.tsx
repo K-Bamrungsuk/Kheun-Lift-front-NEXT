@@ -36,7 +36,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <FilterProvider path="/admin" params={params} className="space-y-6">
       <AdminPageHeader eyebrow="Moderation &amp; verification" title="Lift Verification Queue" />
-      <StatusCards counts={liftPage.counts} params={params} />
+      <StatusCards counts={liftPage.counts} />
       <div className={queueGrid}>
         <LiftQueueFilters
           status={params.status}

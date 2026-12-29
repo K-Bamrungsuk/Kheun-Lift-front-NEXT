@@ -1,7 +1,6 @@
 import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { liftStatusSchema } from "@/features/lifts/types";
-import { isLiftFiltered } from "../../filter-groups";
-import type { AdminLiftParams, LiftPageForAdmin } from "../../types";
+import type { LiftPageForAdmin } from "../../types";
 
 export const statusCardGrid = "grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4";
 
@@ -12,23 +11,14 @@ const descriptions = {
   revoked: "Taken off the leaderboard",
 };
 
-export function StatusCards({
-  counts,
-  params,
-}: {
-  counts: LiftPageForAdmin["counts"];
-  params: AdminLiftParams;
-}) {
+export function StatusCards({ counts }: { counts: LiftPageForAdmin["counts"] }) {
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-  const filtered = isLiftFiltered(params);
-  const noun = total === 1 ? "lift" : "lifts";
-  const nonePending = filtered ? "No matches" : "All caught up";
 
   return (
     <div className="space-y-3">
       <p className="text-sm leading-6 text-muted">
         <span className="font-display text-xl leading-none tabular-nums text-foreground">{total.toLocaleString("en")}</span>{" "}
-        {noun} {filtered ? (total === 1 ? "matches" : "match") : "in total"}
+        {total === 1 ? "lift" : "lifts"} in total
       </p>
       <div className={statusCardGrid}>
         {liftStatusSchema.options.map((status) => {
@@ -55,13 +45,13 @@ export function StatusCards({
                 <span className="font-display text-lg leading-none tabular-nums">
                   {percent.toFixed(2)}%
                 </span>
-                of {filtered ? "matches" : "total"}
+                of total
               </span>
               <span className={`mt-3 block h-1.5 overflow-hidden rounded-full bg-background ${color}`}>
                 <span className="block h-full rounded-full bg-current" style={{ width: `${percent}%` }} />
               </span>
               <span className="mt-2 block truncate text-sm text-muted max-md:hidden">
-                {status === "pending" && count === 0 ? nonePending : descriptions[status]}
+                {status === "pending" && count === 0 ? "All caught up" : descriptions[status]}
               </span>
             </div>
           );
