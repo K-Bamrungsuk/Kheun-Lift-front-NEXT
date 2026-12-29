@@ -1,15 +1,8 @@
-import { FilterPill } from "@/components/ui/filter-pill";
-import { aiLogsHref } from "../../queue-href";
-import type { AiLogFilter, AiLogPage } from "../../types";
+import type { AiLogPage } from "../../types";
 import { tabStrip } from "../admin-page-header";
+import { FilterOption } from "../filter-link";
 
-export function AiLogFilters({
-  outcome,
-  counts,
-}: {
-  outcome: AiLogFilter;
-  counts: AiLogPage["counts"];
-}) {
+export function AiLogFilters({ counts }: { counts: AiLogPage["counts"] }) {
   const tabs = [
     { value: "all", label: "All", count: counts.checked + counts.autoRejected + counts.failed },
     { value: "checked", label: "Checked", count: counts.checked },
@@ -21,16 +14,10 @@ export function AiLogFilters({
     <div className="rounded-t-xl border border-border bg-surface p-4 lg:col-span-2">
       <div className={tabStrip}>
         {tabs.map(({ value, label, count }) => (
-          <FilterPill
-            key={value}
-            replace
-            variant="segment"
-            href={aiLogsHref({ outcome: value })}
-            active={outcome === value}
-          >
+          <FilterOption key={value} variant="segment" name="outcome" value={value}>
             <span className="whitespace-nowrap">{label}</span>
             <span className="font-display tabular-nums">{count.toLocaleString("en")}</span>
-          </FilterPill>
+          </FilterOption>
         ))}
       </div>
     </div>

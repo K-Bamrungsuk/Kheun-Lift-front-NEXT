@@ -34,7 +34,7 @@ export function AiLogList({
 
   return (
     <>
-      <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface lg:col-span-2">
+      <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface transition-opacity in-data-pending:opacity-50 lg:col-span-2">
         <div className={`${logGrid} border-b border-border bg-surface-low py-3! pl-4.5! text-xs font-medium text-muted max-md:hidden`}>
           <span>Clip</span>
           <span>Lifter &amp; lift</span>
