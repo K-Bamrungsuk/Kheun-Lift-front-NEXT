@@ -6,7 +6,7 @@ import {
   type LiftStatus,
   type RejectCategory,
 } from "@/features/lifts/types";
-import { userSchema, weightClassSchema } from "@/features/users/types";
+import { genderSchema, userSchema, weightClassSchema } from "@/features/users/types";
 
 export const liftCountKeySchema = z.enum([...liftStatusSchema.options, "deleted"]);
 export type LiftCountKey = z.infer<typeof liftCountKeySchema>;
@@ -58,6 +58,15 @@ export const liftPageForAdminSchema = z.object({
 });
 export type LiftPageForAdmin = z.infer<typeof liftPageForAdminSchema>;
 
+const weightClassCountsSchema = z.array(
+  z.object({ weightClass: weightClassSchema.nullable(), count: z.number() }),
+);
+export type WeightClassCounts = z.infer<typeof weightClassCountsSchema>;
+
+export const liftQueuePageSchema = liftPageForAdminSchema.extend({
+  weightClassCounts: weightClassCountsSchema,
+});
+
 export const userForAdminSchema = userSchema
   .pick({ id: true, username: true, email: true, profileImage: true, role: true, createdAt: true })
   .extend({
@@ -70,6 +79,7 @@ export const userPageForAdminSchema = z.object({
   users: z.array(userForAdminSchema),
   total: z.number(),
   pageSize: z.number(),
+  weightClassCounts: weightClassCountsSchema,
 });
 export type UserPageForAdmin = z.infer<typeof userPageForAdminSchema>;
 
@@ -130,9 +140,20 @@ export const adminLiftQuerySchema = z.object({
   exerciseId: z.coerce.number().int().positive().optional(),
   search: z.string().trim().optional(),
   page: z.coerce.number().int().positive().default(1),
+  sort: z.enum(["newest", "oldest", "reviewed"]).optional(),
+  gender: genderSchema.optional(),
+  weightClassId: z.coerce.number().int().positive().optional(),
+  ai: z.enum(["flagged", "unflagged", "failed", "none", ...aiFlagSchema.options]).optional(),
+  retired: z.enum(["true", "false"]).optional(),
 });
 
-export const adminUserQuerySchema = adminLiftQuerySchema.pick({ search: true, page: true });
+export const adminUserQuerySchema = adminLiftQuerySchema.pick({ search: true, page: true, gender: true }).extend({
+  sort: z.enum(["newest", "oldest", "pending", "name"]).optional(),
+  weightClassId: z.union([z.literal("none"), z.coerce.number().int().positive()]).optional(),
+  liftStatus: liftStatusSchema.optional(),
+  role: userSchema.shape.role.optional(),
+});
+export type AdminUserParams = Partial<z.infer<typeof adminUserQuerySchema>>;
 
 export const userLiftQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({
   status: userLiftFilterSchema.default("all"),
@@ -155,6 +176,17 @@ export type AdminLiftParams = {
   exerciseId?: number;
   search?: string;
   page?: number;
+} & Pick<z.infer<typeof adminLiftQuerySchema>, "sort" | "gender" | "weightClassId" | "ai" | "retired">;
+
+export type QueryParams = Record<string, string | number | undefined>;
+
+export type SortOption = { label: string; value: string };
+
+export type FilterGroup = {
+  heading: string;
+  key: string;
+  options: { label: string; value: string; count?: number }[];
+  note?: string;
 };
 
 export type UpdateLiftStatusRequest = {

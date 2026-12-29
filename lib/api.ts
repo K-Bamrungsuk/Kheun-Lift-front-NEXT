@@ -54,9 +54,9 @@ export async function clientFetch<Schema extends z.ZodType>(path: string, schema
   }
 }
 
-// Go answers 400 for a malformed id or query and 404 for a missing row; both mean the page does not exist.
+// Go answers 400 for a malformed id or query, 403 to a non-admin and 404 for a missing row; all mean the page does not exist.
 export const isNotFound = (error: unknown) =>
-  error instanceof ApiError && [400, 404].includes(error.status);
+  error instanceof ApiError && [400, 403, 404].includes(error.status);
 
 export function errorMessage(error: unknown) {
   return error instanceof ApiError ? error.message : "Cannot reach the server. Please try again.";

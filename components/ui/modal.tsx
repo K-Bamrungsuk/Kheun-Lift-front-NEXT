@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CloseModal } from "@/hooks/use-close-modal";
+import { CloseModal, useCloseModal } from "@/hooks/use-close-modal";
 import { Icon } from "./icon";
 
 type DialogProps = {
@@ -33,6 +33,15 @@ export function ModalButton({
       </button>
       {open && <Dialog {...props} onClose={() => setOpen(false)} />}
     </>
+  );
+}
+
+export function CloseModalButton({ className, children }: { className: string; children: React.ReactNode }) {
+  const close = useCloseModal();
+  return (
+    <button type="button" className={className} onClick={close}>
+      {children}
+    </button>
   );
 }
 

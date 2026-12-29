@@ -1,29 +1,30 @@
+"use client";
+
 import Form from "next/form";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { adminQuery } from "../queue-href";
+import { FilterLink } from "./filter-link";
+import { useFilters } from "./filter-provider";
 
 const buttonClass =
   "grid w-11 shrink-0 place-items-center text-muted transition-colors hover:text-foreground focus-visible:-outline-offset-2!";
 
-export function AdminSearch({
-  action,
-  search,
-  clearHref,
-  children,
-}: {
-  action: string;
-  search?: string;
-  clearHref: string;
-  children?: React.ReactNode;
-}) {
+export function AdminSearch() {
+  const { path, params, choose } = useFilters();
+  const search = params.search?.toString();
+  const query = adminQuery({ ...params, search: undefined, page: undefined });
+
   return (
     <Form
-      action={action}
+      action={path}
       replace
       scroll={false}
-      className="flex min-h-11 min-w-0 grow basis-64 rounded-xl border border-border bg-background"
+      onSubmit={(event) => choose({ search: String(new FormData(event.currentTarget).get("search")) })}
+      className="flex min-h-11 col-span-2 min-w-0 grow rounded-xl border border-border bg-background"
     >
-      {children}
+      {Array.from(query, ([name, value]) => (
+        <input key={name} type="hidden" name={name} value={value} />
+      ))}
       <input
         key={search}
         name="search"
@@ -36,9 +37,9 @@ export function AdminSearch({
         className="min-w-0 grow rounded-l-xl px-4 text-base focus-visible:-outline-offset-2!"
       />
       {search && (
-        <Link href={clearHref} replace scroll={false} aria-label="Clear search" className={buttonClass}>
+        <FilterLink changes={{ search: undefined }} aria-label="Clear search" className={buttonClass}>
           <Icon name="x" />
-        </Link>
+        </FilterLink>
       )}
       <button type="submit" aria-label="Search" className={buttonClass}>
         <Icon name="search" />

@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { WorkingOverlay } from "@/components/ui/working-overlay";
 import { applyReview } from "../../apply-review";
+import { isLiftFiltered } from "../../filter-groups";
 import { queueHref, userLiftsHref } from "../../queue-href";
 import type { AdminLiftParams, LiftForAdmin, LiftPageForAdmin } from "../../types";
 import { Pagination } from "../pagination";
@@ -31,7 +32,7 @@ export function LiftQueue({
   params: AdminLiftParams & { page: number };
   userId?: number;
 }) {
-  const { status, search } = params;
+  const { status } = params;
   const router = useRouter();
   const [reviewed, setReviewed] = useState<LiftForAdmin[]>([]);
   const [reloads, setReloads] = useState(0);
@@ -73,7 +74,7 @@ export function LiftQueue({
 
   return (
     <>
-      <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface lg:col-span-2">
+      <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface transition-opacity in-data-pending:opacity-50 lg:col-span-2">
         <div className="flex border-b border-border bg-surface-low text-[10px] font-medium uppercase tracking-widest text-muted max-md:hidden">
           <div className={`${cellGrid} py-3`}>
             <span>{userId ? "Weight class" : "Lifter"}</span>
@@ -112,9 +113,7 @@ export function LiftQueue({
         {lifts.length === 0 && total > 0 && <WorkingOverlay label="Loading" />}
         {total === 0 && (
           <p className="p-5 text-sm text-muted">
-            {search
-              ? "No lifts match your search."
-              : `No ${status === "all" ? "" : `${status} `}lifts.`}
+            No {status === "all" ? "" : `${status} `}lifts{isLiftFiltered(params) ? " match" : ""}.
           </p>
         )}
         {lifts.length > 0 && (

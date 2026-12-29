@@ -21,12 +21,14 @@ export function FilterPill({
   active,
   variant,
   replace,
+  onNavigate,
   children,
 }: {
   href: string;
   active: boolean;
   variant: keyof typeof styles;
   replace?: boolean;
+  onNavigate?: () => void;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -47,6 +49,7 @@ export function FilterPill({
       scroll={false}
       onNavigate={(event) => {
         if (active) event.preventDefault();
+        else onNavigate?.();
       }}
       className={`flex min-h-11 items-center justify-center rounded-lg text-sm transition-colors ${style.base} ${active ? style.on : style.off}`}
     >

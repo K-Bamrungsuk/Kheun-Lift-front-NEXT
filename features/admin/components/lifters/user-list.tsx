@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatLiftDate } from "@/features/lifts/format-lift-date";
 import { userListHref } from "../../queue-href";
-import { liftCountKeySchema, type UserPageForAdmin } from "../../types";
+import { liftCountKeySchema, type AdminUserParams, type UserPageForAdmin } from "../../types";
 import { countBadge } from "./count-badge";
 import { Pagination } from "../pagination";
 import { UserSummary } from "./user-summary";
@@ -10,15 +10,13 @@ const rowGrid = "lg:grid lg:grid-cols-[minmax(0,1fr)_repeat(5,5.5rem)_7rem] lg:i
 
 export function UserList({
   userPage: { users, total, pageSize },
-  search,
-  page,
+  params,
 }: {
   userPage: UserPageForAdmin;
-  search?: string;
-  page: number;
+  params: AdminUserParams & { page: number };
 }) {
   return (
-    <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface">
+    <div className="overflow-hidden rounded-b-xl border border-t-0 border-border bg-surface transition-opacity in-data-pending:opacity-50">
       <div className={`${rowGrid} border-b border-border bg-surface-low px-4 py-3 text-[10px] font-medium uppercase tracking-widest text-muted max-lg:hidden`}>
         <span>Lifter</span>
         {liftCountKeySchema.options.map((key) => (
@@ -55,13 +53,13 @@ export function UserList({
           </li>
         ))}
       </ul>
-      {total === 0 && <p className="p-5 text-sm text-muted">No lifters match your search.</p>}
+      {total === 0 && <p className="p-5 text-sm text-muted">No lifters match.</p>}
       {users.length > 0 && (
         <Pagination
-          page={page}
+          page={params.page}
           pageSize={pageSize}
           total={total}
-          href={(next) => userListHref({ search, page: next })}
+          href={(next) => userListHref({ ...params, page: next })}
         />
       )}
     </div>

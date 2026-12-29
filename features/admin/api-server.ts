@@ -5,11 +5,12 @@ import { adminQuery } from "./queue-href";
 import {
   aiLogPageSchema,
   aiCheckStatsSchema,
-  liftPageForAdminSchema,
+  liftQueuePageSchema,
   userForAdminSchema,
   userLiftPageForAdminSchema,
   userPageForAdminSchema,
   type AdminLiftParams,
+  type AdminUserParams,
   type AiLogParams,
 } from "./types";
 
@@ -18,15 +19,18 @@ export async function requireAdmin() {
   if (me.role !== "admin") notFound();
 }
 
-export const getLiftsForAdmin = (params: AdminLiftParams) =>
-  serverFetch(`/admin/lifts?${adminQuery(params)}`, liftPageForAdminSchema);
+export function getLiftsForAdmin(params: AdminLiftParams) {
+  const query = adminQuery(params);
+  if (!query.has("sort")) query.set("sort", "newest");
+  return serverFetch(`/admin/lifts?${query}`, liftQueuePageSchema);
+}
 
 export const getAiLogs = (params: AiLogParams) =>
   serverFetch(`/admin/video-check-logs?${adminQuery(params)}`, aiLogPageSchema);
 
 export const getAiCheckStats = () => serverFetch("/admin/video-check-stats", aiCheckStatsSchema);
 
-export const getUsersForAdmin = (params: Partial<AdminLiftParams>) =>
+export const getUsersForAdmin = (params: AdminUserParams) =>
   serverFetch(`/admin/users?${adminQuery(params)}`, userPageForAdminSchema);
 
 export const getUserForAdmin = (id: string) =>

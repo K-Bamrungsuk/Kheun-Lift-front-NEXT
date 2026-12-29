@@ -1,17 +1,25 @@
-import { FilterPill } from "@/components/ui/filter-pill";
 import { statusBadge } from "@/features/lifts/components/lift-status-badge";
 import { statusFilterSchema, type Exercise } from "@/features/lifts/types";
-import { queueHref } from "../../queue-href";
-import type { AdminLiftParams } from "../../types";
+import type { AdminLiftParams, FilterGroup } from "../../types";
 import { tabStrip } from "../admin-page-header";
-import { AdminSearch } from "../admin-search";
+import { AdminToolbar } from "../admin-toolbar";
+import { FilterChips } from "../filter-chips";
+import { FilterOption } from "../filter-link";
+
+const pendingSortOptions = [
+  { label: "Newest", value: "newest" },
+  { label: "Oldest", value: "oldest" },
+];
+const sortOptions = [...pendingSortOptions, { label: "Last reviewed", value: "reviewed" }];
 
 export function LiftQueueFilters({
-  params: { status, exerciseId, search },
+  status,
   exercises,
+  groups,
 }: {
-  params: AdminLiftParams;
+  status: AdminLiftParams["status"];
   exercises: Exercise[];
+  groups: FilterGroup[];
 }) {
   // Pills use replace: Back would restore an old tab that still lists reviewed lifts.
   return (
@@ -19,45 +27,30 @@ export function LiftQueueFilters({
       <div className="flex flex-wrap items-center gap-3">
         <div className={tabStrip}>
           {statusFilterSchema.options.map((value) => (
-            <FilterPill
-              key={value}
-              replace
-              variant="segment"
-              href={queueHref({ status: value, exerciseId, search })}
-              active={status === value}
-            >
+            <FilterOption key={value} variant="segment" name="status" value={value}>
               {value !== "all" && (
                 <span className={statusBadge[value].color}>{statusBadge[value].glyph}</span>
               )}
               <span className="capitalize">{value}</span>
-            </FilterPill>
+            </FilterOption>
           ))}
         </div>
-        <AdminSearch
-          action="/admin"
-          search={search}
-          clearHref={queueHref({ status, exerciseId })}
-        >
-          <input type="hidden" name="status" value={status} />
-          {exerciseId && <input type="hidden" name="exerciseId" value={exerciseId} />}
-        </AdminSearch>
+        <AdminToolbar
+          sortOptions={status === "pending" ? pendingSortOptions : sortOptions}
+          groups={groups}
+        />
       </div>
       <div className="relative -mx-4 flex gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none]">
-        <FilterPill replace variant="chip" href={queueHref({ status, search })} active={!exerciseId}>
+        <FilterOption variant="chip" name="exerciseId">
           All lifts
-        </FilterPill>
+        </FilterOption>
         {exercises.map((exercise) => (
-          <FilterPill
-            key={exercise.id}
-            replace
-            variant="chip"
-            href={queueHref({ status, exerciseId: exercise.id, search })}
-            active={exerciseId === exercise.id}
-          >
+          <FilterOption key={exercise.id} variant="chip" name="exerciseId" value={exercise.id}>
             {exercise.name}
-          </FilterPill>
+          </FilterOption>
         ))}
       </div>
+      <FilterChips groups={groups} />
     </div>
   );
 }
