@@ -22,10 +22,12 @@ export function useFilters() {
 export function FilterProvider({
   path,
   params,
+  className,
   children,
 }: {
   path: string;
   params: QueryParams;
+  className: string;
   children: React.ReactNode;
 }) {
   const [latest, setLatest] = useOptimistic(params);
@@ -40,7 +42,7 @@ export function FilterProvider({
 
   return (
     <Filters value={{ path, params: latest, hrefFor, choose }}>
-      <div data-pending={latest === params ? undefined : ""} className="space-y-6">
+      <div data-pending={latest === params ? undefined : ""} className={className}>
         {children}
       </div>
     </Filters>

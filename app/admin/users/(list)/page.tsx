@@ -36,7 +36,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
   const groups = userFilterGroups(params, classes, userPage.weightClassCounts);
 
   return (
-    <FilterProvider path="/admin/users" params={params}>
+    <FilterProvider path="/admin/users" params={params} className="space-y-6">
       <AdminPageHeader eyebrow="Lifter directory" title="Lifters" />
       <div>
         <div className="space-y-3 rounded-t-xl border border-border bg-surface p-4">

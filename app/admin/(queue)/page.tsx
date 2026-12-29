@@ -31,7 +31,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   if (params.page > lastPage) redirect(queueHref({ ...params, page: lastPage }));
 
   return (
-    <FilterProvider path="/admin" params={params}>
+    <FilterProvider path="/admin" params={params} className="space-y-6">
       <AdminPageHeader eyebrow="Moderation &amp; verification" title="Lift Verification Queue" />
       <StatusCards counts={liftPage.counts} params={params} />
       <div className={queueGrid}>
