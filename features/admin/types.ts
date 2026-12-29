@@ -152,12 +152,13 @@ export type AiLogFilter = z.infer<typeof aiLogFilterSchema>;
 
 export const aiLogQuerySchema = adminLiftQuerySchema.pick({ page: true }).extend({
   outcome: aiLogFilterSchema.default("all"),
+  sort: z.enum(["newest", "oldest"]).optional(),
 });
 
 export type AiLogParams = {
   outcome: AiLogFilter;
   page?: number;
-};
+} & Pick<z.infer<typeof aiLogQuerySchema>, "sort">;
 
 export type AdminLiftParams = {
   status: UserLiftFilter;
