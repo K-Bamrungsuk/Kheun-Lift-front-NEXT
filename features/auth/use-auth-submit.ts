@@ -17,5 +17,5 @@ export function useAuthSubmit() {
     });
   }
 
-  return { error, pending, run };
+  return { error, setError, pending, run };
 }

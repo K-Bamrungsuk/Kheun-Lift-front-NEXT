@@ -14,7 +14,7 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 export function ResetPasswordForm() {
   const router = useRouter();
   const email = useSearchParams().get("email") ?? "";
-  const { error, pending, run } = useAuthSubmit();
+  const { error, setError, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,6 +24,7 @@ export function ResetPasswordForm() {
       otp: String(form.get("otp")),
       password: String(form.get("password")),
     };
+    if (body.password !== form.get("confirmPassword")) return setError("Passwords do not match.");
     run(async () => {
       await resetPassword(body);
       toast.success("Password updated. Please log in.");
@@ -48,6 +49,7 @@ export function ResetPasswordForm() {
         minLength={6}
         maxLength={1024}
       />
+      <PasswordField id="confirmPassword" label="Confirm new password" autoComplete="new-password" />
       {error && <p className="text-sm text-danger">{error}</p>}
       <SubmitButton pending={pending}>Update password</SubmitButton>
       {pending && <WorkingOverlay label="Updating password" />}

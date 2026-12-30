@@ -15,7 +15,7 @@ import { WorkingOverlay } from "@/components/ui/working-overlay";
 
 export function VerifyRegistrationForm({ email }: { email: string }) {
   const router = useRouter();
-  const { error, pending, run } = useAuthSubmit();
+  const { error, setError, pending, run } = useAuthSubmit();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,6 +26,7 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
       password: String(form.get("password")),
       termsAccepted: form.has("termsAccepted"),
     };
+    if (body.password !== form.get("confirmPassword")) return setError("Passwords do not match.");
     run(async () => {
       await verifyRegistration(body);
       toast.success("Account created");
@@ -51,6 +52,7 @@ export function VerifyRegistrationForm({ email }: { email: string }) {
         minLength={6}
         maxLength={1024}
       />
+      <PasswordField id="confirmPassword" label="Confirm password" autoComplete="new-password" />
       <div className="flex items-start gap-3 text-sm text-muted">
         <input
           id="termsAccepted"
