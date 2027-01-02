@@ -7,7 +7,7 @@ export function ProfileSkeleton({ cardClass }: { cardClass: string }) {
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
       <div className="space-y-6">
         <Skeleton className={cardClass} />
-        <Skeleton className="h-53.5 md:h-55.5" />
+        <Skeleton className="h-57 md:h-55.5" />
       </div>
       <div className="space-y-6">
         <div className="space-y-3">

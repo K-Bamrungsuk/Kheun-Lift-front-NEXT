@@ -35,7 +35,11 @@ export function AchievementsCard({
           <AchievementList achievements={achievements} total={total} isOwner={isOwner} />
         </ModalButton>
       </SectionHeader>
-      <div ref={menuRef} className="relative flex gap-6 self-center md:gap-4" onKeyDown={closeOnEscape}>
+      <div
+        ref={menuRef}
+        className="relative grid w-full max-w-84 grid-cols-3 gap-5 self-center md:flex md:w-auto md:gap-4"
+        onKeyDown={closeOnEscape}
+      >
         {shown.map((achievement) => (
           <button
             key={achievement.id}
@@ -50,14 +54,14 @@ export function AchievementsCard({
             onClick={() => showBubble(achievement.id)}
             className={`relative rounded-md outline-offset-2 ${achievement === active ? "outline-2 outline-foreground" : ""}`}
           >
-            <AchievementImage name={achievement.name} className="w-19.5" />
+            <AchievementImage name={achievement.name} className="w-full md:w-19.5" />
             {achievement === active && (
               <span className="absolute left-1/2 top-full z-20 mt-2.5 size-3 -translate-x-1/2 rotate-45 border-l border-t border-border bg-surface-high" />
             )}
           </button>
         ))}
         {Array.from({ length: SHOWN_ACHIEVEMENTS - shown.length }, (_, i) => (
-          <AchievementImage key={i} className="w-19.5" />
+          <AchievementImage key={i} className="w-full md:w-19.5" />
         ))}
         {active && (
           <div className="pointer-events-none absolute inset-x-0 top-full z-10 mt-4 rounded-lg border border-border bg-surface-high p-3 shadow-xl">
