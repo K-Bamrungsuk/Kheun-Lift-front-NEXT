@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
+import { getUserAchievements } from "@/features/achievements/api-server";
+import { AchievementsCard } from "@/features/achievements/components/achievements-card";
 import { getUserLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
-import { getMe, getUser, getUserAchievements } from "@/features/users/api-server";
-import { AchievementsCard } from "@/features/users/components/achievements-card";
+import { getMe, getUser } from "@/features/users/api-server";
 import { UserCard } from "@/features/users/components/user-card";
 import { notFoundOnBadRequest } from "@/lib/api-server";
 

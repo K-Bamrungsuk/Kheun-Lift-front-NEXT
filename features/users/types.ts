@@ -39,21 +39,6 @@ type PublicUser = z.infer<typeof publicUserSchema>;
 // Only the profile page has dateOfBirth and email, because GET /users/:id leaves them out.
 export type UserProfile = PublicUser & Partial<Pick<User, "dateOfBirth" | "email">>;
 
-const achievementSchema = z.object({
-  id: z.number(),
-  name: z.string(),
-  description: z.string(),
-  unlockedAt: z.string(),
-});
-export type Achievement = z.infer<typeof achievementSchema>;
-
-export const userAchievementsSchema = z.object({
-  achievements: z.array(achievementSchema),
-  total: z.number(),
-});
-export const SHOWN_ACHIEVEMENTS = 3;
-export type UserAchievements = z.infer<typeof userAchievementsSchema>;
-
 export type UpdateUserRequest = {
   username?: string;
   gender?: z.infer<typeof genderSchema>;

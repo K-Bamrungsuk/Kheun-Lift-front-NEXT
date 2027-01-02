@@ -1,9 +1,10 @@
+import { getUserAchievements } from "@/features/achievements/api-server";
+import { AchievementsCard } from "@/features/achievements/components/achievements-card";
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
-import { getMe, getUserAchievements } from "@/features/users/api-server";
+import { getMe } from "@/features/users/api-server";
 import { AccountSections } from "@/features/users/components/account-sections";
-import { AchievementsCard } from "@/features/users/components/achievements-card";
 import { UserCard } from "@/features/users/components/user-card";
 import { EditProfileButton } from "@/features/users/components/edit-profile-button";
 import { ProfileHeader } from "@/features/users/components/profile-header";
