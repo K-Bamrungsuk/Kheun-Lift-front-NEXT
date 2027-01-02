@@ -1,7 +1,7 @@
 import { getMyLifts } from "@/features/lifts/api-server";
 import { LiftLedger } from "@/features/lifts/components/lift-ledger";
 import { PersonalRecords } from "@/features/lifts/components/personal-records";
-import { getMe } from "@/features/users/api-server";
+import { getMe, getUserAchievements } from "@/features/users/api-server";
 import { AccountSections } from "@/features/users/components/account-sections";
 import { AchievementsCard } from "@/features/users/components/achievements-card";
 import { UserCard } from "@/features/users/components/user-card";
@@ -10,7 +10,11 @@ import { ProfileHeader } from "@/features/users/components/profile-header";
 import { ProfileImageButton } from "@/features/users/components/profile-image-button";
 
 export default async function ProfilePage() {
-  const [user, lifts] = await Promise.all([getMe(), getMyLifts()]);
+  const [user, lifts, userAchievements] = await Promise.all([
+    getMe(),
+    getMyLifts(),
+    getMe().then((me) => getUserAchievements(me.id)),
+  ]);
   return (
     <>
       <ProfileHeader />
@@ -21,7 +25,7 @@ export default async function ProfilePage() {
             action={<EditProfileButton user={user} />}
             avatar={<ProfileImageButton user={user} />}
           />
-          <AchievementsCard />
+          <AchievementsCard {...userAchievements} isOwner />
         </div>
         <div className="space-y-6">
           <PersonalRecords lifts={lifts} />
